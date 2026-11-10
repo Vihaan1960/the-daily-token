@@ -1,0 +1,32 @@
+:root {
+  --f-black: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+  --f-head: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --f-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --f-sans: 'Oswald Variable', 'Oswald', 'Arial Narrow', sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--c-night, #0b0806);
+  color: var(--c-cream, #f3ead6);
+  font-family: var(--f-body);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--c-cream); outline-offset: 3px; border-radius: 3px; }
+.page :focus-visible { outline-color: var(--c-accent); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Proof view (#/proof/N): a single page at fit scale, for checking the print. */
+.proof { position: fixed; inset: 0; display: grid; place-items: center; background: #2a180e var(--tx-wood); overflow: auto; }
+.proof__sheet { transform-origin: top left; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }

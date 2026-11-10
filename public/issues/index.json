@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-11-10",
+    "number": 4,
+    "publishedAt": "2026-11-09T23:30:00.000Z",
+    "headline": "Context Windows Keep Growing. The Bills Keep Pace."
+  },
+  {
+    "date": "2026-11-09",
+    "number": 3,
+    "publishedAt": "2026-11-08T23:30:00.000Z",
+    "headline": "The Long Prompt Era Arrives With the Meter Running"
+  },
+  {
+    "date": "2026-11-08",
+    "number": 2,
+    "publishedAt": "2026-11-07T23:30:00.000Z",
+    "headline": "Bigger Windows, Same Old Discipline"
+  },
+  {
+    "date": "2026-11-07",
+    "number": 1,
+    "publishedAt": "2026-11-06T23:30:00.000Z",
+    "headline": "A Million Tokens of Room, and Still No Free Lunch"
+  }
+]
