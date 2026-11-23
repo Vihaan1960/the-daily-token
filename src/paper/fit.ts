@@ -13,6 +13,7 @@ export function fitText(el: HTMLElement, key: string, min: number, max: number, 
     set(hit);
     return hit;
   }
+  if (!el.clientWidth || el.offsetParent === null) return max; // not laid out yet: never cache a guess
   let result: number;
   set(max);
   if (!over()) result = max;

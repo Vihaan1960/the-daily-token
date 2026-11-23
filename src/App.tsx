@@ -1,23 +1,87 @@
-import { useEffect, useState } from 'react';
-import type { Issue } from './lib/types';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { IndexEntry, Issue } from './lib/types';
+import { deepLinkDate, loadIndex, loadIssue } from './lib/issues';
+import { fileIssue, store } from './lib/store';
 import { buildTextures, loadFonts } from './lib/textures';
 import { InkDefs } from './paper/InkDefs';
+import { Cursor } from './scene/Cursor';
+import { Desk } from './scene/Desk';
+import { Intro } from './scene/Intro';
 import { Proof } from './scene/Proof';
+import { Stacked } from './scene/Stacked';
+
+interface Boot {
+  status: 'loading' | 'ready' | 'error';
+  entries: IndexEntry[];
+  offline: boolean;
+  error: string | null;
+}
+
+const NARROW = '(max-width: 899px)';
+const proofMatch = () => /#\/proof\/(\d)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
+
+/** Older editions that were never filed go straight to the drawer, marked unread. */
+function autoArchive(entries: IndexEntry[]) {
+  const { filed } = store.get();
+  entries.slice(1).forEach((e) => {
+    if (!filed[e.date]) fileIssue(e.date, true);
+  });
+}
 
 export function App() {
-  const [issue, setIssue] = useState<Issue | null>(null);
-  useEffect(() => {
-    (async () => {
-      await Promise.all([loadFonts(), buildTextures()]);
-      const index = await (await fetch('./issues/index.json')).json();
-      setIssue(await (await fetch(`./issues/${index[0].date}.json`)).json());
-    })();
+  const [boot, setBoot] = useState<Boot>({ status: 'loading', entries: [], offline: false, error: null });
+  const [assets, setAssets] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
+  const [proofIssue, setProofIssue] = useState<Issue | null>(null);
+  const initialDate = useRef(deepLinkDate()).current;
+  const proof = useRef(proofMatch()).current;
+
+  const refresh = useCallback(async () => {
+    try {
+      const { entries, offline } = await loadIndex();
+      autoArchive(entries);
+      setBoot((prev) => {
+        const same = prev.status === 'ready' && prev.offline === offline && prev.entries.map((e) => e.date).join() === entries.map((e) => e.date).join();
+        return same ? prev : { status: 'ready', entries, offline, error: null };
+      });
+      return entries;
+    } catch (err) {
+      setBoot((prev) => (prev.status === 'ready' ? (prev.offline ? prev : { ...prev, offline: true }) : { status: 'error', entries: [], offline: !navigator.onLine, error: err instanceof Error ? err.message : 'Could not load the editions.' }));
+      return [];
+    }
   }, []);
-  const m = /#\/proof\/(\d)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
+
+  useEffect(() => {
+    void Promise.all([loadFonts(), buildTextures()]).then(() => setAssets(true));
+    void refresh().then((entries) => {
+      if (proof && entries[0]) void loadIssue(entries[0].date).then(setProofIssue);
+    });
+    const mq = window.matchMedia(NARROW);
+    const onMq = () => setNarrow(mq.matches);
+    mq.addEventListener('change', onMq);
+    return () => mq.removeEventListener('change', onMq);
+  }, [refresh, proof]);
+
+  const ready = assets && boot.status !== 'loading';
+  const onIntroDone = useCallback(() => setIntroDone(true), []);
+
+  if (proof) {
+    return (
+      <>
+        <InkDefs />
+        {assets && proofIssue && <Proof issue={proofIssue} index={Number(proof[1])} zoom={proof[2] ? Number(proof[2]) : 1} />}
+      </>
+    );
+  }
+
   return (
     <>
       <InkDefs />
-      {issue && <Proof issue={issue} index={m ? Number(m[1]) : 0} zoom={m?.[2] ? Number(m[2]) : 1} />}
+      {assets && narrow && boot.status !== 'loading' && <Stacked entries={boot.entries} initialDate={initialDate} error={boot.error} />}
+      {assets && !narrow && <Desk entries={boot.entries} offline={boot.offline} initialDate={initialDate} revealed={introDone && boot.status !== 'loading'} bootError={boot.error} onRefresh={refresh} />}
+      {!introDone && <Intro ready={ready} onDone={onIntroDone} />}
+      {!narrow && <Cursor />}
     </>
   );
 }

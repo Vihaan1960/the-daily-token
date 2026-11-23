@@ -1,0 +1,308 @@
+import { forwardRef, memo, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { PAGE_COUNT, type Issue } from '../lib/types';
+import { clamp01, reading } from '../lib/bus';
+import { play } from '../lib/sound';
+import { PAGE_W, prefersReducedMotion } from '../tokens';
+import { Page } from '../paper/Page';
+
+/**
+ * The reader: eight leaves stacked, one visible. Turning is a vertical-fold peel:
+ * a fold line travels from the outer edge to the spine; right of it the next page shows,
+ * left of it the back of the leaf lies mirrored over the page, with a moving cast shadow.
+ * Everything is driven by one number per leaf, p in 0..1, using only transforms and opacity.
+ */
+export interface ReaderHandle {
+  turn(dir: 1 | -1): void;
+}
+
+interface LeafEls {
+  root: HTMLDivElement;
+  clip: HTMLDivElement;
+  page: HTMLDivElement;
+  flap: HTMLDivElement;
+  edge: HTMLDivElement;
+  fold: HTMLDivElement;
+  cast: HTMLDivElement;
+}
+
+const Leaf = memo(function Leaf({ issue, k, far, register }: { issue: Issue; k: number; far: boolean; register: (k: number, els: LeafEls | null) => void }) {
+  const root = useRef<HTMLDivElement>(null);
+  const clip = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLDivElement>(null);
+  const flap = useRef<HTMLDivElement>(null);
+  const edge = useRef<HTMLDivElement>(null);
+  const fold = useRef<HTMLDivElement>(null);
+  const cast = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    register(k, { root: root.current!, clip: clip.current!, page: page.current!, flap: flap.current!, edge: edge.current!, fold: fold.current!, cast: cast.current! });
+    return () => register(k, null);
+  }, [k, register]);
+  return (
+    <div className={`leaf${far ? ' leaf--far' : ''}`} ref={root} style={{ zIndex: PAGE_COUNT - k }}>
+      <div className="leaf__clip" ref={clip}>
+        <div className="leaf__page" ref={page}>
+          <Page issue={issue} index={k} />
+        </div>
+        <div className="leaf__edge" ref={edge} />
+        <div className="leaf__flap" ref={flap} />
+        <div className="leaf__fold" ref={fold} />
+      </div>
+      <div className="leaf__cast" ref={cast} />
+    </div>
+  );
+});
+
+interface ReaderProps {
+  issue: Issue;
+  hidden: boolean;
+  locked: boolean;
+  crisp: boolean;
+  onIndex(index: number): void;
+  onZoom(x: number, y: number): void;
+}
+
+export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ issue, hidden, locked, crisp, onIndex, onZoom }, ref) {
+  const [index, setIndex] = useState(0);
+  const [mounted, setMounted] = useState(1);
+  const els = useRef(new Map<number, LeafEls>());
+  const el = useRef<HTMLDivElement>(null);
+  const s = useRef({
+    index: 0,
+    leaf: -1,
+    p: 0,
+    tween: null as gsap.core.Tween | null,
+    peek: null as { leaf: number; rest: number } | null,
+    drag: null as null | { id: number; x0: number; scale: number; base: number; leaf: number; active: boolean; v: number; t: number; moved: boolean },
+    swallowClick: false,
+  });
+  const props = useRef({ locked, onIndex, onZoom });
+  props.current = { locked, onIndex, onZoom };
+
+  const register = useRef((k: number, e: LeafEls | null) => {
+    if (e) els.current.set(k, e);
+    else els.current.delete(k);
+  }).current;
+
+  const setP = (k: number, p: number) => {
+    const e = els.current.get(k);
+    if (!e) return;
+    const f = PAGE_W * (1 - p);
+    e.clip.style.transform = `translate3d(${f - PAGE_W}px,0,0)`;
+    e.page.style.transform = `translate3d(${PAGE_W - f}px,0,0)`;
+    e.flap.style.transform = `translate3d(${f}px,0,0)`;
+    e.edge.style.transform = `translate3d(${f - 110}px,0,0)`;
+    e.cast.style.transform = `translate3d(${f}px,0,0)`;
+    const mid = p > 0.0005 && p < 0.9995;
+    const k2 = mid ? (0.3 + 0.7 * Math.sin(Math.PI * p)).toFixed(3) : '0';
+    e.edge.style.opacity = e.fold.style.opacity = e.cast.style.opacity = k2;
+    e.root.style.visibility = p >= 0.9995 ? 'hidden' : 'visible';
+  };
+
+  const publish = (leaf: number, p: number, v = 0) => {
+    s.current.leaf = leaf;
+    s.current.p = p;
+    setP(leaf, p);
+    reading.set((leaf + p) / (PAGE_COUNT - 1), v);
+  };
+
+  const commit = (next: number) => {
+    const st = s.current;
+    st.leaf = -1;
+    st.tween = null;
+    if (next !== st.index) {
+      st.index = next;
+      setIndex(next);
+      props.current.onIndex(next);
+    }
+    reading.set(next / (PAGE_COUNT - 1), 0);
+  };
+
+  const unpeek = () => {
+    const st = s.current;
+    if (st.peek) {
+      setP(st.peek.leaf, st.peek.rest);
+      st.peek = null;
+    }
+  };
+
+  const animate = (leaf: number, from: number, to: number, velocity = 0) => {
+    const st = s.current;
+    st.tween?.kill();
+    const o = { p: from };
+    const dist = Math.abs(to - from);
+    const duration = prefersReducedMotion() ? 0.01 : gsap.utils.clamp(0.2, 0.72, velocity ? dist / Math.max(Math.abs(velocity), 1.4) : 0.2 + dist * 0.5);
+    const rate = (to - from) / duration;
+    st.tween = gsap.to(o, {
+      p: to,
+      duration,
+      ease: velocity ? 'power2.out' : 'power2.inOut',
+      onUpdate: () => publish(leaf, o.p, rate * (1 - (st.tween?.progress() ?? 1))),
+      onComplete: () => {
+        setP(leaf, to);
+        commit(to === 1 ? leaf + 1 : leaf);
+      },
+    });
+  };
+
+  const turn = (dir: 1 | -1) => {
+    const st = s.current;
+    if (st.tween || st.drag?.active || props.current.locked) return;
+    unpeek();
+    if (dir > 0 && st.index < PAGE_COUNT - 1) {
+      play('turn');
+      animate(st.index, 0, 1);
+    } else if (dir < 0 && st.index > 0) {
+      play('turn');
+      animate(st.index - 1, 1, 0);
+    }
+  };
+  useImperativeHandle(ref, () => ({ turn }));
+
+  // Rest positions whenever the page changes: earlier leaves are turned (p = 1), the rest lie flat.
+  useLayoutEffect(() => {
+    for (const k of els.current.keys()) if (k !== s.current.leaf) setP(k, k < index ? 1 : 0);
+  }, [index, mounted]);
+
+  // Mount the remaining pages one at a time while idle, so no turn ever waits on layout.
+  useEffect(() => {
+    if (mounted >= PAGE_COUNT) return;
+    let cancelled = false;
+    const step = () => {
+      if (cancelled) return;
+      if (gsap.globalTimeline.getChildren(false, true, false).some((t) => t.isActive()) || s.current.drag) {
+        id = window.setTimeout(step, 250);
+        return;
+      }
+      setMounted((m) => Math.min(PAGE_COUNT, m + 1));
+    };
+    let id = window.setTimeout(step, mounted < 2 ? 60 : 260);
+    return () => {
+      cancelled = true;
+      clearTimeout(id);
+    };
+  }, [mounted]);
+
+  useEffect(() => () => void s.current.tween?.kill(), []);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0 || props.current.locked) return;
+    if ((e.target as Element).closest('a')) return;
+    const st = s.current;
+    const rect = el.current!.getBoundingClientRect();
+    const drag = { id: e.pointerId, x0: e.clientX, scale: rect.width / PAGE_W, base: 0, leaf: -1, active: false, v: 0, t: performance.now(), moved: false };
+    if (st.tween) {
+      st.tween.kill();
+      st.tween = null;
+      drag.active = true;
+      drag.leaf = st.leaf;
+      drag.base = st.p;
+    }
+    st.drag = drag;
+    el.current!.setPointerCapture(e.pointerId);
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const st = s.current;
+    const drag = st.drag;
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = (e.clientX - drag.x0) / drag.scale;
+    if (!drag.active) {
+      if (Math.abs(dx) < 6) return;
+      unpeek();
+      if (dx < 0 && st.index < PAGE_COUNT - 1) {
+        drag.leaf = st.index;
+        drag.base = 0;
+      } else if (dx > 0 && st.index > 0) {
+        drag.leaf = st.index - 1;
+        drag.base = 1;
+      } else {
+        st.drag = null;
+        return;
+      }
+      drag.active = true;
+      drag.x0 = e.clientX;
+      play('rustle');
+      return;
+    }
+    drag.moved = true;
+    const p = clamp01(drag.base - dx / (PAGE_W * 0.82));
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.t) / 1000;
+    drag.v = drag.v * 0.6 + ((p - st.p) / dt) * 0.4;
+    drag.t = now;
+    publish(drag.leaf, p, drag.v);
+  };
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    const st = s.current;
+    const drag = st.drag;
+    if (!drag || drag.id !== e.pointerId) return;
+    st.drag = null;
+    if (!drag.active) {
+      // A plain click: the outer eighth of the page turns it.
+      const rect = el.current!.getBoundingClientRect();
+      const rel = (e.clientX - rect.left) / rect.width;
+      if (rel > 0.875) turn(1);
+      else if (rel < 0.125) turn(-1);
+      return;
+    }
+    st.swallowClick = drag.moved;
+    const stale = performance.now() - drag.t > 120;
+    const v = stale ? 0 : drag.v;
+    const to = v > 0.7 ? 1 : v < -0.7 ? 0 : st.p > 0.5 ? 1 : 0;
+    if (to === 1) play('turn');
+    animate(drag.leaf, st.p, to, v || (to - st.p) * 3);
+  };
+
+  const peek = (dir: 1 | -1, on: boolean) => {
+    const st = s.current;
+    if (st.tween || st.drag || props.current.locked || prefersReducedMotion()) return;
+    const leaf = dir > 0 ? st.index : st.index - 1;
+    if (leaf < 0 || leaf >= PAGE_COUNT - 1) return;
+    const rest = dir > 0 ? 0 : 1;
+    const target = on ? (dir > 0 ? 0.045 : 0.95) : rest;
+    const o = { p: st.peek?.leaf === leaf ? st.p : rest };
+    st.peek = on ? { leaf, rest } : null;
+    gsap.to(o, {
+      p: target,
+      duration: 0.35,
+      ease: 'power3.out',
+      onUpdate: () => {
+        if (st.tween || st.drag?.active || st.leaf === leaf) return;
+        st.p = o.p;
+        setP(leaf, o.p);
+      },
+    });
+  };
+
+  const lo = Math.max(0, index - 1);
+  const hi = Math.min(PAGE_COUNT - 1, index + 1);
+  return (
+    <div
+      className={`reader${hidden ? ' reader--hidden' : ''}${crisp ? ' reader--crisp' : ''}`}
+      ref={el}
+      data-cursor={crisp ? 'zoom' : 'drag'}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onClickCapture={(e) => {
+        if (s.current.swallowClick) {
+          s.current.swallowClick = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onDoubleClick={(e) => {
+        if (!(e.target as Element).closest('a')) props.current.onZoom(e.clientX, e.clientY);
+      }}
+    >
+      {Array.from({ length: Math.max(mounted, Math.min(PAGE_COUNT, index + 2)) }, (_, k) => (
+        <Leaf key={k} issue={issue} k={k} far={k < lo || k > hi} register={register} />
+      ))}
+      {!crisp && index > 0 && <div className="reader__zone reader__zone--prev" data-cursor="prev" onPointerEnter={() => peek(-1, true)} onPointerLeave={() => peek(-1, false)} />}
+      {!crisp && index < PAGE_COUNT - 1 && <div className="reader__zone reader__zone--next" data-cursor="next" onPointerEnter={() => peek(1, true)} onPointerLeave={() => peek(1, false)} />}
+    </div>
+  );
+});
