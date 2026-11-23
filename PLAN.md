@@ -47,7 +47,7 @@ halftone screen). The bottom boxed strip becomes "Briefly". The right-hand runni
 - [x] 2. Page-turn drag + desk scene with coffee cup tied to reading progress
 - [x] 3. Unfold on scroll, file-to-archive gesture, archive drawer, delivery state logic
 - [x] 4. Intro, custom cursor, micro-interactions, sound toggle, empty/error states
-- [ ] 5. Generator pipeline, workflow, Electron shell, share link, README
+- [x] 5. Generator pipeline, workflow, Electron shell, share link, README
 
 ## Cut order if short on budget
 OG image → sound → time-of-day lighting → refold-on-scroll-up → cursor flourishes.

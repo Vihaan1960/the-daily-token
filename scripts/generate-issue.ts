@@ -5,6 +5,7 @@
  *   npm run generate -- --mock       write a specimen issue with no network or API call
  *   npm run generate -- --mock --days 4      specimen issues for the last 4 days (fills the archive)
  *   npm run generate -- --date 2026-11-10    generate for a specific IST date
+ *   npm run generate -- --check-sources      fetch every source and report, no model call
  *
  * On any failure the process exits non-zero and writes nothing, so a broken run is never published.
  */
@@ -71,6 +72,14 @@ async function main() {
       const d = addDays(date, -i);
       index = write(buildMockIssue(d, numberFor(d, index)), index);
     }
+    return;
+  }
+
+  if (flag('check-sources')) {
+    const { gather } = await import('./pipeline');
+    const { items, clusters } = await gather(ROOT);
+    console.log(`  ${items.length} recent items in ${clusters.length} stories. Top ten:`);
+    clusters.slice(0, 10).forEach((c) => console.log(`    ${c.score.toFixed(1).padStart(4)}  ${c.items[0].title}  [${c.sources.map((x) => x.name).join(', ')}]`));
     return;
   }
 

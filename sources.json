@@ -1,0 +1,206 @@
+{
+  "_help": "Sources the generator reads. `kind` is rss | hn | hf | youtube. `candidates` are feed URLs to try; `feed` is the last URL that worked (written back by the generator). `primary` marks first-party sources (ranking bonus). `group` steers which page an item suits. `maxAgeHours` overrides the default 36h window (weekly context sources).",
+  "sources": [
+    {
+      "name": "TLDR AI",
+      "group": "newsletter",
+      "kind": "rss",
+      "home": "https://tldr.tech/ai",
+      "candidates": [
+        "https://tldr.tech/api/rss/ai"
+      ],
+      "feed": "https://tldr.tech/api/rss/ai",
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "The Rundown AI",
+      "group": "newsletter",
+      "kind": "rss",
+      "home": "https://www.therundown.ai",
+      "candidates": [
+        "https://www.therundown.ai/feed"
+      ],
+      "feed": "https://www.therundown.ai/feed",
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "Superhuman AI",
+      "group": "newsletter",
+      "kind": "rss",
+      "home": "https://www.superhuman.ai",
+      "candidates": [
+        "https://www.superhuman.ai/feed"
+      ],
+      "feed": null
+    },
+    {
+      "name": "The Neuron",
+      "group": "newsletter",
+      "kind": "rss",
+      "home": "https://www.theneurondaily.com",
+      "candidates": [
+        "https://www.theneurondaily.com/feed"
+      ],
+      "feed": null
+    },
+    {
+      "name": "Ben's Bites",
+      "group": "newsletter",
+      "kind": "rss",
+      "home": "https://www.bensbites.com",
+      "candidates": [
+        "https://www.bensbites.com/feed"
+      ],
+      "feed": "https://www.bensbites.com/feed",
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "AI News (smol.ai)",
+      "group": "newsletter",
+      "kind": "rss",
+      "home": "https://news.smol.ai",
+      "candidates": [
+        "https://news.smol.ai/rss.xml"
+      ],
+      "feed": "https://news.smol.ai/rss.xml",
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "Techmeme",
+      "group": "aggregator",
+      "kind": "rss",
+      "home": "https://www.techmeme.com",
+      "candidates": [
+        "https://www.techmeme.com/feed.xml"
+      ],
+      "feed": "https://www.techmeme.com/feed.xml",
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "Hacker News",
+      "group": "community",
+      "kind": "hn",
+      "home": "https://news.ycombinator.com",
+      "candidates": [
+        "https://hn.algolia.com/api/v1/search_by_date"
+      ],
+      "feed": "https://hn.algolia.com/api/v1/search_by_date",
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "The Verge",
+      "group": "aggregator",
+      "kind": "rss",
+      "home": "https://www.theverge.com/ai-artificial-intelligence",
+      "candidates": [
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+      ],
+      "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "Reuters",
+      "group": "industry",
+      "kind": "rss",
+      "home": "https://www.reuters.com/technology/",
+      "candidates": [
+        "https://www.reuters.com/technology/rss"
+      ],
+      "feed": null
+    },
+    {
+      "name": "Hugging Face Papers",
+      "group": "research",
+      "kind": "hf",
+      "home": "https://huggingface.co/papers",
+      "candidates": [
+        "https://huggingface.co/api/daily_papers"
+      ],
+      "feed": "https://huggingface.co/api/daily_papers",
+      "primary": true,
+      "lastOk": "2026-11-23",
+      "maxAgeHours": 96
+    },
+    {
+      "name": "OpenAI",
+      "group": "lab",
+      "kind": "rss",
+      "home": "https://openai.com/news",
+      "candidates": [
+        "https://openai.com/news/rss.xml"
+      ],
+      "feed": "https://openai.com/news/rss.xml",
+      "primary": true,
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "Anthropic",
+      "group": "lab",
+      "kind": "rss",
+      "home": "https://www.anthropic.com/news",
+      "candidates": [
+        "https://www.anthropic.com/rss.xml"
+      ],
+      "feed": null,
+      "primary": true
+    },
+    {
+      "name": "Google DeepMind",
+      "group": "lab",
+      "kind": "rss",
+      "home": "https://deepmind.google/discover/blog",
+      "candidates": [
+        "https://deepmind.google/blog/rss.xml"
+      ],
+      "feed": "https://deepmind.google/blog/rss.xml",
+      "primary": true,
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "Meta AI",
+      "group": "lab",
+      "kind": "rss",
+      "home": "https://ai.meta.com/blog",
+      "candidates": [
+        "https://ai.meta.com/blog/rss/"
+      ],
+      "feed": null,
+      "primary": true
+    },
+    {
+      "name": "Import AI",
+      "group": "context",
+      "kind": "rss",
+      "home": "https://importai.substack.com",
+      "candidates": [
+        "https://importai.substack.com/feed"
+      ],
+      "feed": "https://importai.substack.com/feed",
+      "maxAgeHours": 192,
+      "lastOk": "2026-11-23"
+    },
+    {
+      "name": "The Batch",
+      "group": "context",
+      "kind": "rss",
+      "home": "https://www.deeplearning.ai/the-batch",
+      "candidates": [
+        "https://www.deeplearning.ai/the-batch/feed/"
+      ],
+      "feed": null,
+      "maxAgeHours": 192
+    },
+    {
+      "name": "AI Explained",
+      "group": "context",
+      "kind": "youtube",
+      "home": "https://www.youtube.com/@aiexplained-official",
+      "candidates": [
+        "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw"
+      ],
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "maxAgeHours": 192,
+      "lastOk": "2026-11-23"
+    }
+  ]
+}
