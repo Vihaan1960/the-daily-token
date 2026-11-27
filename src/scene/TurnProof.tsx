@@ -42,6 +42,18 @@ export function TurnProof({ issue }: { issue: Issue }) {
         draw(t, grab);
         return true;
       };
+      const mean = (c: HTMLCanvasElement) => {
+        const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+        let r = 0, g = 0, b = 0;
+        for (let i = 0; i < d.length; i += 4 * 97) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+        const n = d.length / (4 * 97);
+        return [r / n, g / n, b / n].map((x) => Math.round(x)).join(',');
+      };
+      w.__front = () => front.toDataURL('image/png');
+      w.__mean = async () => {
+        const again = await rasterPage(pages[0], k);
+        return { first: mean(front), second: mean(again) };
+      };
       w.__perf = () => {
         const n = 120;
         const s = performance.now();

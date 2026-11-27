@@ -72,10 +72,10 @@
 .fold__q:hover { filter: none; }
 
 /* ── reader: stacked leaves with a travelling fold ────────────────────────── */
-.reader { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; touch-action: none; }
+.reader { position: absolute; inset: 0; overflow: visible; pointer-events: auto; touch-action: none; }
 .reader--hidden { pointer-events: none; }
 .reader--hidden .leaf, .leaf--far { visibility: hidden !important; }
-.leaf { position: absolute; inset: 0; }
+.leaf { position: absolute; inset: 0; overflow: hidden; }
 .leaf__clip { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
 .leaf__page { position: absolute; inset: 0; will-change: transform; }
 .reader--crisp .leaf__clip, .reader--crisp .leaf__page, .leaf--far .leaf__clip, .leaf--far .leaf__page { will-change: auto; }
@@ -274,3 +274,18 @@
 .turnproof__src { position: absolute; inset: 0; }
 .turnproof__src > .page { position: absolute; inset: 0; }
 .turnproof__src > .page:first-child { visibility: hidden; }
+
+/* WebGL turning sheet: drawn over the leaves, never takes pointer events */
+.reader__curl { position: absolute; z-index: 20; pointer-events: none; visibility: hidden; }
+/* turned pages, tucked under the current one: a stack of edges at the left */
+.reader__stack {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #c9bb9a 0 5.5px, #e4d9bf 5.5px 6.6px, rgba(70, 48, 20, 0.6) 6.6px 8px);
+  box-shadow: -6px 4px 14px rgba(0, 0, 0, 0.35);
+  transition: width var(--d-short) var(--e-out), left var(--d-short) var(--e-out);
+}
+.reader--hidden .reader__stack, .reader--hidden .reader__curl { display: none; }

@@ -33,7 +33,9 @@
   display: flex;
   flex-direction: column;
   mix-blend-mode: multiply;
-  filter: url(#ink-bleed);
+  /* Ink bleed: a soft halo under the type. (An SVG displacement filter did this before, but
+     repainting it stalled page turns by 50-140 ms a frame; a text-shadow costs nothing.) */
+  text-shadow: 0 0 0.8px rgba(28, 24, 20, 0.5);
 }
 
 .page__wear {

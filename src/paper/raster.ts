@@ -6,6 +6,7 @@
  * The live DOM page is swapped back in at rest, so text stays sharp and links keep working.
  */
 import { PAGE_H, PAGE_W } from '../tokens';
+import { textureData } from '../lib/textures';
 
 const toDataUrl = (blob: Blob) =>
   new Promise<string>((res, rej) => {
@@ -55,27 +56,69 @@ function collectCss(): Promise<string> {
 
 let varsPromise: Promise<string> | null = null;
 
-/** The generated paper textures live in blob: URLs on :root; an SVG image needs data: URLs. */
+/** Tokens live on :root as inline custom properties; copy them in (textures excepted, see below). */
 function collectVars(): Promise<string> {
   varsPromise ??= (async () => {
     const root = getComputedStyle(document.documentElement);
     const decls: string[] = [];
-    for (const name of ['--tx-paper', '--tx-aging', '--tx-speck']) {
-      const v = root.getPropertyValue(name).trim();
-      const m = /url\("?([^")]+)"?\)/.exec(v);
-      if (m) decls.push(`${name}: url("${await inline(m[1], document.baseURI)}");`);
-    }
     for (let i = 0; i < root.length; i++) {
       const n = root[i];
       if (n.startsWith('--') && !n.startsWith('--tx-')) decls.push(`${n}: ${root.getPropertyValue(n)};`);
     }
-    return `:root, .raster { ${decls.join(' ')} }`;
+    // Large nested images do not render reliably inside an SVG image, so the paper layers are
+    // painted straight onto the canvas instead and the SVG carries only ink and wear.
+    return `:root, .raster { ${decls.join(' ')} --tx-paper: none; --tx-aging: none; --tx-speck: none; }
+.raster .page { background: transparent !important; }
+.raster .page__paper { display: none !important; }
+.raster .page__ink { mix-blend-mode: normal !important; }`;
   })();
   return varsPromise;
 }
 
-/** Warms the caches (call while idle so the first turn is not the slow one). */
-export const prepareRaster = () => Promise.all([collectCss(), collectVars()]).then(() => undefined);
+const images = new Map<string, Promise<HTMLImageElement | null>>();
+function texture(name: string): Promise<HTMLImageElement | null> {
+  let p = images.get(name);
+  if (!p) {
+    p = (async () => {
+      const v = textureData[name] ?? /url\("?([^")]+)"?\)/.exec(getComputedStyle(document.documentElement).getPropertyValue(name))?.[1];
+      if (!v) return null;
+      const img = new Image();
+      img.src = v;
+      try {
+        await img.decode();
+        return img;
+      } catch {
+        return null;
+      }
+    })();
+    images.set(name, p);
+  }
+  return p;
+}
+
+/** The paper itself: base colour, fibre tile and ageing, mirrored on odd pages like the CSS. */
+async function paintPaper(ctx: CanvasRenderingContext2D, odd: boolean) {
+  const [paper, aging, speck] = await Promise.all([texture('--tx-paper'), texture('--tx-aging'), texture('--tx-speck')]);
+  ctx.save();
+  if (odd) {
+    ctx.translate(PAGE_W, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--c-paper').trim() || '#ebe2cd';
+  ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+  if (paper) {
+    ctx.fillStyle = ctx.createPattern(paper, 'repeat')!;
+    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+  }
+  if (aging) ctx.drawImage(aging, 0, 0, PAGE_W, PAGE_H);
+  ctx.restore();
+  if (speck) {
+    ctx.fillStyle = ctx.createPattern(speck, 'repeat')!;
+    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+  }
+}
+
+export const prepareRaster = () => Promise.all([collectCss(), collectVars(), texture('--tx-paper'), texture('--tx-aging'), texture('--tx-speck')]).then(() => undefined);
 
 /**
  * Renders a laid-out `.page` element to a canvas of PAGE_W×PAGE_H × scale pixels.
@@ -98,7 +141,11 @@ export async function rasterPage(page: HTMLElement, scale: number): Promise<HTML
     canvas.width = Math.round(PAGE_W * scale);
     canvas.height = Math.round(PAGE_H * scale);
     const ctx = canvas.getContext('2d')!;
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    ctx.scale(canvas.width / PAGE_W, canvas.height / PAGE_H);
+    await paintPaper(ctx, page.classList.contains('page--odd'));
+    // ink and wear multiply into the paper, exactly as .page__ink does on screen
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(img, 0, 0, PAGE_W, PAGE_H);
     return canvas;
   }
 }

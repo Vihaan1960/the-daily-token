@@ -21,7 +21,7 @@ import { PAGE_H as H, PAGE_W as W } from '../tokens';
 const NU = 40;
 const NV = 24;
 export const CURL_BOX = { left: -1.12 * W, right: 1.12 * W, top: -0.14 * H, bottom: 1.14 * H };
-const CAM = { x: W / 2, y: H / 2, d: 5600 };
+const CAM = { x: W / 2, y: H / 2, d: 8000 };
 
 export interface SheetPose {
   theta: number; // 0 (flat, right) .. π (flat, left)
@@ -32,10 +32,10 @@ export interface SheetPose {
 
 const VS = `
 attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUv; attribute float aShade;
-uniform vec4 uBox; uniform vec3 uCam; uniform float uShadow;
+uniform vec4 uBox; uniform vec3 uCam; uniform float uShadow; uniform float uOffX;
 varying vec2 vUv; varying vec3 vNor; varying vec3 vPos; varying float vShade;
 void main() {
-  vec3 p = aPos;
+  vec3 p = aPos + vec3(uOffX, 0.0, 0.0);
   float k = uCam.z / max(uCam.z - p.z, 1.0);
   vec2 s = uCam.xy + (p.xy - uCam.xy) * k;
   vec2 ndc = vec2((s.x - uBox.x) / (uBox.y - uBox.x), (s.y - uBox.z) / (uBox.w - uBox.z)) * 2.0 - 1.0;
@@ -45,10 +45,11 @@ void main() {
 
 const FS = `
 precision highp float;
-uniform sampler2D uFront; uniform sampler2D uBack; uniform float uShadow; uniform float uHasBack; uniform float uThrough;
+uniform sampler2D uFront; uniform sampler2D uBack; uniform float uShadow; uniform float uHasBack; uniform float uThrough; uniform float uClipX;
 varying vec2 vUv; varying vec3 vNor; varying vec3 vPos; varying float vShade;
 const vec3 L = normalize(vec3(-0.35, -0.55, 1.0));
 void main() {
+  if (vPos.x > uClipX) discard; // tucking under the current page
   if (uShadow > 0.5) {
     // soft-edged shadow: fade at the sheet's borders and with height above the page
     float edge = smoothstep(0.0, 0.08, vUv.x) * smoothstep(0.0, 0.05, vUv.y) * smoothstep(0.0, 0.05, 1.0 - vUv.y) * smoothstep(0.0, 0.10, 1.0 - vUv.x);
@@ -67,9 +68,10 @@ void main() {
     float ink = 1.0 - dot(through, vec3(0.299, 0.587, 0.114)) / dot(paper, vec3(0.299, 0.587, 0.114));
     base = verso * (1.0 - uThrough * clamp(ink, 0.0, 1.0));
   }
-  float diff = 0.66 + 0.40 * max(dot(n, L), 0.0);
+  // normalised so a sheet lying flat is lit exactly like the live page (no pop at the swap)
+  float diff = (0.66 + 0.40 * max(dot(n, L), 0.0)) / (0.66 + 0.40 * L.z);
   vec3 h = normalize(L + vec3(0.0, 0.0, 1.0));
-  float sheen = pow(max(dot(n, h), 0.0), 28.0) * 0.07;
+  float sheen = max(pow(max(dot(n, h), 0.0), 28.0) - pow(h.z, 28.0), 0.0) * 0.09;
   // a little darkening where the sheet faces away from the light: the inside of the curl
   float cav = mix(0.82, 1.0, smoothstep(-0.2, 0.5, dot(n, L)));
   gl_FragColor = vec4(base * diff * cav + sheen, 1.0);
@@ -106,7 +108,7 @@ export class CurlRenderer {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link');
     this.prog = p;
     gl.useProgram(p);
-    for (const n of ['uBox', 'uCam', 'uShadow', 'uFront', 'uBack', 'uHasBack', 'uThrough']) this.u[n] = gl.getUniformLocation(p, n);
+    for (const n of ['uBox', 'uCam', 'uShadow', 'uFront', 'uBack', 'uHasBack', 'uThrough', 'uOffX', 'uClipX']) this.u[n] = gl.getUniformLocation(p, n);
     gl.uniform4f(this.u.uBox, CURL_BOX.left, CURL_BOX.right, CURL_BOX.top, CURL_BOX.bottom);
     gl.uniform3f(this.u.uCam, CAM.x, CAM.y, CAM.d);
     gl.uniform1i(this.u.uFront, 0);
@@ -229,8 +231,10 @@ export class CurlRenderer {
   }
 
   /** Draws one sheet: its projected shadow first, then the sheet. `lift` raises a resting sheet a hair. */
-  sheet(pose: SheetPose, front: HTMLCanvasElement, back: HTMLCanvasElement | null, opts: { shadow?: number; lift?: number } = {}) {
+  sheet(pose: SheetPose, front: HTMLCanvasElement, back: HTMLCanvasElement | null, opts: { shadow?: number; lift?: number; offsetX?: number; clipX?: number } = {}) {
     const gl = this.gl;
+    gl.uniform1f(this.u.uOffX, opts.offsetX ?? 0);
+    gl.uniform1f(this.u.uClipX, opts.clipX ?? 1e6);
     this.shape(pose, opts.lift ?? 0);
     const strength = opts.shadow ?? 1;
     if (strength > 0) {

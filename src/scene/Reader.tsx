@@ -5,12 +5,24 @@ import { clamp01, reading } from '../lib/bus';
 import { play } from '../lib/sound';
 import { PAGE_W, prefersReducedMotion } from '../tokens';
 import { Page } from '../paper/Page';
+import { prepareRaster, rasterPage } from '../paper/raster';
+import { CURL_BOX, CurlRenderer, poseAt } from './curl';
 
 /**
- * The reader: eight leaves stacked, one visible. Turning is a vertical-fold peel:
- * a fold line travels from the outer edge to the spine; right of it the next page shows,
- * left of it the back of the leaf lies mirrored over the page, with a moving cast shadow.
- * Everything is driven by one number per leaf, p in 0..1, using only transforms and opacity.
+ * One turn is a single number P in 0..1 per leaf. Up to TURN the sheet swings over the spine
+ * (theta = pi * P / TURN); after that it tucks under the current page, leaving one more edge on
+ * the stack at the left. Coffee, snapping and dragging all work on P, whatever draws it.
+ */
+const TURN = 0.82;
+const STEP = 8; // page px of stack edge per turned sheet
+const MAX_EDGES = PAGE_COUNT - 1;
+
+/**
+ * The reader: eight leaves stacked, one visible. A turning page is a bitmap of that page bent
+ * on a WebGL mesh (see curl.ts): it lifts where it is held, swings over the spine, lands on the
+ * left and tucks under, so turned pages show as a stack of edges. At rest the live DOM page is
+ * shown, so text is sharp and links work. Without WebGL (or before a page's bitmap is ready,
+ * or with reduced motion) the older flat peel is used.
  */
 export interface ReaderHandle {
   turn(dir: 1 | -1): void;
@@ -75,6 +87,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     peek: null as { leaf: number; rest: number } | null,
     drag: null as null | { id: number; x0: number; scale: number; base: number; leaf: number; active: boolean; v: number; t: number; moved: boolean },
     swallowClick: false,
+    grab: 0.62,
   });
   const props = useRef({ locked, onIndex, onZoom });
   props.current = { locked, onIndex, onZoom };
@@ -84,7 +97,65 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     else els.current.delete(k);
   }).current;
 
+  /* -- WebGL sheet ------------------------------------------------------- */
+  const curlEl = useRef<HTMLCanvasElement>(null);
+  const gl = useRef<CurlRenderer | null | false>(null); // false: unavailable
+  const bitmaps = useRef(new Map<number, HTMLCanvasElement>());
+  const glLeaf = useRef(-1); // the leaf the canvas currently shows
+
+  const renderer = () => {
+    if (gl.current === null && curlEl.current) {
+      try {
+        gl.current = new CurlRenderer(curlEl.current);
+      } catch {
+        gl.current = false;
+      }
+    }
+    return gl.current || null;
+  };
+
+  const usesGl = (k: number) => !prefersReducedMotion() && bitmaps.current.has(k) && !!renderer();
+
+  const hideCurl = () => {
+    if (glLeaf.current < 0) return;
+    glLeaf.current = -1;
+    if (curlEl.current) curlEl.current.style.visibility = 'hidden';
+  };
+
+  const drawGl = (k: number, P: number) => {
+    const r = renderer()!;
+    const e = els.current.get(k)!;
+    if (glLeaf.current !== k) {
+      // entering the sheet: size the buffer for the current on-screen scale
+      const rect = el.current!.getBoundingClientRect();
+      r.resize((rect.width / PAGE_W) * Math.min(2, window.devicePixelRatio || 1));
+      glLeaf.current = k;
+      curlEl.current!.style.visibility = 'visible';
+      e.clip.style.transform = e.page.style.transform = '';
+      e.edge.style.opacity = e.fold.style.opacity = e.cast.style.opacity = '0';
+    }
+    e.root.style.visibility = 'hidden';
+    r.clear();
+    const front = bitmaps.current.get(k)!;
+    if (P <= TURN) {
+      r.sheet(poseAt(P / TURN, s.current.grab), front, null);
+    } else {
+      const tuck = smoothTuck((P - TURN) / (1 - TURN));
+      const rest = PAGE_W - STEP * Math.min(MAX_EDGES, k + 1);
+      r.sheet(poseAt(1), front, null, { shadow: 0, lift: 0.5, offsetX: tuck * rest, clipX: 0 });
+    }
+  };
+
   const setP = (k: number, p: number) => {
+    if (p > 0.0005 && p < 0.9995 && usesGl(k)) {
+      drawGl(k, p);
+      return;
+    }
+    if (glLeaf.current === k) hideCurl();
+    setPdom(k, p);
+  };
+
+  const setPdom = (k: number, p: number) => {
     const e = els.current.get(k);
     if (!e) return;
     const f = PAGE_W * (1 - p);
@@ -149,6 +220,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     const st = s.current;
     if (st.tween || st.drag?.active || props.current.locked) return;
     unpeek();
+    st.grab = 0.62;
     if (dir > 0 && st.index < PAGE_COUNT - 1) {
       play('turn');
       animate(st.index, 0, 1);
@@ -158,6 +230,18 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     }
   };
   useImperativeHandle(ref, () => ({ turn }));
+
+  // Test hook (scripts/drive): pose the current leaf at P without animating, or put it back.
+  useEffect(() => {
+    const node = el.current as (HTMLDivElement & { __pose?: (P: number, back?: boolean) => boolean }) | null;
+    if (!node) return;
+    node.__pose = (P, back = false) => {
+      const k = back ? s.current.index - 1 : s.current.index;
+      if (k < 0) return false;
+      setP(k, P);
+      return usesGl(k);
+    };
+  });
 
   // Rest positions whenever the page changes: earlier leaves are turned (p = 1), the rest lie flat.
   useLayoutEffect(() => {
@@ -184,6 +268,62 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   }, [mounted]);
 
   useEffect(() => () => void s.current.tween?.kill(), []);
+
+  // Bitmaps for the WebGL sheet, made one at a time while idle: nearest pages first.
+  useEffect(() => {
+    if (prefersReducedMotion() || !renderer()) return;
+    let cancelled = false;
+    let id = 0;
+    const step = async () => {
+      if (cancelled) return;
+      const at = s.current.index;
+      const order = [...Array(PAGE_COUNT).keys()].sort((a, b) => Math.abs(a - at) - Math.abs(b - at));
+      const k = order.find((i) => !bitmaps.current.has(i) && els.current.has(i));
+      if (k == null) return;
+      const busy = s.current.tween || s.current.drag || gsap.globalTimeline.getChildren(false, true, false).some((t) => t.isActive());
+      if (busy) {
+        id = window.setTimeout(step, 300);
+        return;
+      }
+      const page = els.current.get(k)!.page.querySelector<HTMLElement>('.page');
+      if (page) {
+        try {
+          await prepareRaster();
+          const rect = el.current!.getBoundingClientRect();
+          const scale = Math.min(1.6, Math.max(0.6, (rect.width / PAGE_W) * Math.min(2, window.devicePixelRatio || 1) * 1.15));
+          const bmp = await rasterPage(page, scale);
+          if (cancelled) return;
+          bitmaps.current.set(k, bmp);
+          // upload now, while idle, so a turn never stalls on its first frame
+          const r = renderer();
+          if (r) {
+            r.resize((rect.width / PAGE_W) * Math.min(2, window.devicePixelRatio || 1));
+            r.texture(bmp);
+          }
+        } catch {
+          gl.current = false; // rasterising is not possible here: keep the flat peel
+          return;
+        }
+      }
+      id = window.setTimeout(step, 120);
+    };
+    id = window.setTimeout(step, 700);
+    return () => {
+      cancelled = true;
+      clearTimeout(id);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, issue]);
+
+  // A new edition: drop the old bitmaps and their textures.
+  useEffect(() => {
+    const maps = bitmaps.current;
+    return () => {
+      const r = gl.current;
+      for (const c of maps.values()) if (r) r.forget(c);
+      maps.clear();
+    };
+  }, [issue]);
 
   /*
    * Dragging. pointerdown always calls preventDefault: otherwise a press on a source link or on
@@ -220,6 +360,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     st.swallowClick = false;
     const rect = el.current!.getBoundingClientRect();
     const drag = { id: e.pointerId, x0: e.clientX, scale: rect.width / PAGE_W, base: 0, leaf: -1, active: false, v: 0, t: performance.now(), moved: false };
+    if (!st.tween) st.grab = clamp01((e.clientY - rect.top) / rect.height);
     if (st.tween) {
       st.tween.kill();
       st.tween = null;
@@ -341,8 +482,9 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     });
   };
 
+  // Pages within reach stay painted (under the current one), so a turn never waits on paint.
   const lo = Math.max(0, index - 1);
-  const hi = Math.min(PAGE_COUNT - 1, index + 1);
+  const hi = Math.min(PAGE_COUNT - 1, index + 2);
   return (
     <div
       className={`reader${hidden ? ' reader--hidden' : ''}${crisp ? ' reader--crisp' : ''}`}
@@ -365,11 +507,24 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
         if (!(e.target as Element).closest('a')) props.current.onZoom(e.clientX, e.clientY);
       }}
     >
+      <div className="reader__stack" style={{ width: STEP * Math.min(MAX_EDGES, index), left: -STEP * Math.min(MAX_EDGES, index) }} aria-hidden="true" />
       {Array.from({ length: Math.max(mounted, Math.min(PAGE_COUNT, index + 2)) }, (_, k) => (
         <Leaf key={k} issue={issue} k={k} far={k < lo || k > hi} register={register} />
       ))}
+      <canvas
+        ref={curlEl}
+        className="reader__curl"
+        aria-hidden="true"
+        style={{ left: CURL_BOX.left, top: CURL_BOX.top, width: CURL_BOX.right - CURL_BOX.left, height: CURL_BOX.bottom - CURL_BOX.top }}
+      />
       {!crisp && index > 0 && <div className="reader__zone reader__zone--prev" data-cursor="prev" onPointerEnter={() => peek(-1, true)} onPointerLeave={() => peek(-1, false)} />}
       {!crisp && index < PAGE_COUNT - 1 && <div className="reader__zone reader__zone--next" data-cursor="next" onPointerEnter={() => peek(1, true)} onPointerLeave={() => peek(1, false)} />}
     </div>
   );
 });
+
+/** Tuck eases in and out so the sheet settles under the page rather than sliding at a constant rate. */
+function smoothTuck(t: number) {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * (3 - 2 * x);
+}

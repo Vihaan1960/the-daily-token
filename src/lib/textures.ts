@@ -77,7 +77,11 @@ const MANILA = svg(
   `<defs>${noise('m', '0.7', 3, 17, tint(0.4, 0.28, 0.1, 0.5, -0.14))}${noise('mf', '0.02 0.7', 2, 6, tint(0.5, 0.36, 0.14, 1.6, -0.9))}</defs>${layer('m')}${layer('mf')}`,
 );
 
-async function raster(markup: string, w: number, h: number): Promise<string> {
+/** data: copies of the paper textures, for the page rasteriser (an SVG image cannot load blob: URLs). */
+export const textureData: Record<string, string> = {};
+const KEEP_DATA = new Set(['--tx-paper', '--tx-aging', '--tx-speck']);
+
+async function raster(markup: string, w: number, h: number, name = ''): Promise<string> {
   const img = new Image();
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
   await img.decode();
@@ -85,6 +89,7 @@ async function raster(markup: string, w: number, h: number): Promise<string> {
   canvas.width = w;
   canvas.height = h;
   canvas.getContext('2d')!.drawImage(img, 0, 0, w, h);
+  if (KEEP_DATA.has(name)) textureData[name] = canvas.toDataURL('image/png');
   const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
   return blob ? URL.createObjectURL(blob) : img.src;
 }
@@ -104,7 +109,7 @@ export function buildTextures(): Promise<void> {
     await Promise.all(
       jobs.map(async ([name, markup, w, h]) => {
         try {
-          set(name, await raster(markup, w, h));
+          set(name, await raster(markup, w, h, name));
         } catch {
           /* a missing texture degrades to flat colour; never block the app on it */
         }
