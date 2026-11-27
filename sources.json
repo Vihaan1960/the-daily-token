@@ -1,5 +1,5 @@
 {
-  "_help": "Sources the generator reads. `kind` is rss | hn | hf | youtube. `candidates` are feed URLs to try; `feed` is the last URL that worked (written back by the generator). `primary` marks first-party sources (ranking bonus). `group` steers which page an item suits. `maxAgeHours` overrides the default 36h window (weekly context sources).",
+  "_help": "Sources the generator reads. `kind` is rss | hn | hf | youtube. `candidates` are feed URLs to try; `feed` is the last URL that worked (written back by the generator). `primary` marks first-party sources (ranking bonus). `group` hints which page an item suits. `maxAgeHours` overrides the default 36h window. `aiOnly` keeps only items about AI (for broad feeds). `disabled` sources are not fetched; `note` says why.",
   "sources": [
     {
       "name": "TLDR AI",
@@ -10,7 +10,7 @@
         "https://tldr.tech/api/rss/ai"
       ],
       "feed": "https://tldr.tech/api/rss/ai",
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "The Rundown AI",
@@ -21,7 +21,7 @@
         "https://www.therundown.ai/feed"
       ],
       "feed": "https://www.therundown.ai/feed",
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "Superhuman AI",
@@ -31,7 +31,9 @@
       "candidates": [
         "https://www.superhuman.ai/feed"
       ],
-      "feed": null
+      "feed": null,
+      "disabled": true,
+      "note": "No working feed (404 on /feed and no feed link on the site)."
     },
     {
       "name": "The Neuron",
@@ -41,7 +43,9 @@
       "candidates": [
         "https://www.theneurondaily.com/feed"
       ],
-      "feed": null
+      "feed": null,
+      "disabled": true,
+      "note": "Feed request fails (connection refused); no alternative feed found."
     },
     {
       "name": "Ben's Bites",
@@ -52,7 +56,7 @@
         "https://www.bensbites.com/feed"
       ],
       "feed": "https://www.bensbites.com/feed",
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "AI News (smol.ai)",
@@ -63,7 +67,7 @@
         "https://news.smol.ai/rss.xml"
       ],
       "feed": "https://news.smol.ai/rss.xml",
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "Techmeme",
@@ -74,7 +78,8 @@
         "https://www.techmeme.com/feed.xml"
       ],
       "feed": "https://www.techmeme.com/feed.xml",
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27",
+      "aiOnly": true
     },
     {
       "name": "Hacker News",
@@ -85,7 +90,7 @@
         "https://hn.algolia.com/api/v1/search_by_date"
       ],
       "feed": "https://hn.algolia.com/api/v1/search_by_date",
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "The Verge",
@@ -96,7 +101,7 @@
         "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
       ],
       "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "Reuters",
@@ -106,7 +111,9 @@
       "candidates": [
         "https://www.reuters.com/technology/rss"
       ],
-      "feed": null
+      "feed": null,
+      "disabled": true,
+      "note": "Reuters blocks feed requests (401)."
     },
     {
       "name": "Hugging Face Papers",
@@ -118,7 +125,7 @@
       ],
       "feed": "https://huggingface.co/api/daily_papers",
       "primary": true,
-      "lastOk": "2026-11-23",
+      "lastOk": "2026-11-27",
       "maxAgeHours": 96
     },
     {
@@ -131,7 +138,7 @@
       ],
       "feed": "https://openai.com/news/rss.xml",
       "primary": true,
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "Anthropic",
@@ -142,7 +149,9 @@
         "https://www.anthropic.com/rss.xml"
       ],
       "feed": null,
-      "primary": true
+      "primary": true,
+      "disabled": true,
+      "note": "Anthropic publishes no official feed; its news reaches the paper through other outlets. Not scraped."
     },
     {
       "name": "Google DeepMind",
@@ -154,7 +163,7 @@
       ],
       "feed": "https://deepmind.google/blog/rss.xml",
       "primary": true,
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "Meta AI",
@@ -165,7 +174,9 @@
         "https://ai.meta.com/blog/rss/"
       ],
       "feed": null,
-      "primary": true
+      "primary": true,
+      "disabled": true,
+      "note": "The AI blog has no feed (404); Meta Newsroom (AI items only) is used instead."
     },
     {
       "name": "Import AI",
@@ -177,7 +188,7 @@
       ],
       "feed": "https://importai.substack.com/feed",
       "maxAgeHours": 192,
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
     },
     {
       "name": "The Batch",
@@ -188,7 +199,9 @@
         "https://www.deeplearning.ai/the-batch/feed/"
       ],
       "feed": null,
-      "maxAgeHours": 192
+      "maxAgeHours": 192,
+      "disabled": true,
+      "note": "No working feed (404)."
     },
     {
       "name": "AI Explained",
@@ -200,7 +213,92 @@
       ],
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
       "maxAgeHours": 192,
-      "lastOk": "2026-11-23"
+      "lastOk": "2026-11-27"
+    },
+    {
+      "name": "TechCrunch",
+      "group": "aggregator",
+      "kind": "rss",
+      "home": "https://techcrunch.com/category/artificial-intelligence/",
+      "candidates": [
+        "https://techcrunch.com/category/artificial-intelligence/feed/"
+      ],
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "lastOk": "2026-11-27"
+    },
+    {
+      "name": "Google AI",
+      "group": "lab",
+      "kind": "rss",
+      "home": "https://blog.google/technology/ai/",
+      "candidates": [
+        "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      ],
+      "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "primary": true,
+      "lastOk": "2026-11-27"
+    },
+    {
+      "name": "Hugging Face Blog",
+      "group": "research",
+      "kind": "rss",
+      "home": "https://huggingface.co/blog",
+      "candidates": [
+        "https://huggingface.co/blog/feed.xml"
+      ],
+      "feed": "https://huggingface.co/blog/feed.xml",
+      "primary": true,
+      "maxAgeHours": 72,
+      "lastOk": "2026-11-27"
+    },
+    {
+      "name": "MIT Technology Review",
+      "group": "aggregator",
+      "kind": "rss",
+      "home": "https://www.technologyreview.com/topic/artificial-intelligence/",
+      "candidates": [
+        "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      ],
+      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "lastOk": "2026-11-27"
+    },
+    {
+      "name": "Simon Willison",
+      "group": "community",
+      "kind": "rss",
+      "home": "https://simonwillison.net",
+      "candidates": [
+        "https://simonwillison.net/atom/everything/"
+      ],
+      "feed": "https://simonwillison.net/atom/everything/",
+      "aiOnly": true,
+      "lastOk": "2026-11-27"
+    },
+    {
+      "name": "Meta Newsroom",
+      "group": "lab",
+      "kind": "rss",
+      "home": "https://about.fb.com/news/",
+      "candidates": [
+        "https://about.fb.com/news/feed/"
+      ],
+      "feed": "https://about.fb.com/news/feed/",
+      "primary": true,
+      "aiOnly": true,
+      "lastOk": "2026-11-27"
+    },
+    {
+      "name": "GitHub Changelog",
+      "group": "tools",
+      "kind": "rss",
+      "home": "https://github.blog/changelog/",
+      "candidates": [
+        "https://github.blog/changelog/feed/"
+      ],
+      "feed": "https://github.blog/changelog/feed/",
+      "primary": true,
+      "aiOnly": true,
+      "lastOk": "2026-11-27"
     }
   ]
 }

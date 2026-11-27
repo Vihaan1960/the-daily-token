@@ -23,6 +23,11 @@ interface SourceDef {
   primary?: boolean;
   maxAgeHours?: number;
   lastOk?: string;
+  /** Broad feed: keep only items about AI. */
+  aiOnly?: boolean;
+  /** Not fetched (see `note`). */
+  disabled?: boolean;
+  note?: string;
 }
 interface SourcesFile {
   _help?: string;
@@ -104,7 +109,16 @@ async function youtubeFeed(home: string): Promise<string> {
 
 /* ── per-kind fetchers ────────────────────────────────────────────────────── */
 
-const AI_RE = /\b(A\.?I\.?|AGI|LLMs?|GPT[-\w]*|ChatGPT|Claude|Gemini|Llama|Mistral|DeepSeek|Qwen|OpenAI|Anthropic|DeepMind|Hugging ?Face|transformers?|neural|diffusion|inference|fine-?tun\w*|RLHF|agents?|agentic|embeddings?|tokens?|chatbots?|machine learning|deep learning|copilot|Nvidia|GPUs?)\b/i;
+/**
+ * AI relevance, for broad feeds (Techmeme, Meta Newsroom, GitHub Changelog, a personal blog).
+ * "AI" must be the capitalised word; generic words such as "tokens" or "GPU" do not count alone.
+ */
+const AI_WORD = /\bA\.?I\b|\bAGI\b|\bLLMs?\b|\bMCP\b/;
+const AI_TERMS = /\b(artificial intelligence|machine learning|deep learning|large language|language models?|generative|GPT[-\w]*|ChatGPT|Claude|Gemini|Llama|Mistral|DeepSeek|Qwen|Grok|OpenAI|Anthropic|DeepMind|Hugging ?Face|transformers?|neural|diffusion models?|inference|fine-?tun\w*|RLHF|embeddings?|chatbots?|copilot|agents?|agentic|model context protocol|Nvidia|GPUs?|TPUs?|AI chips?|accelerators?|data cent(?:er|re)s?)\b/i;
+export const isAI = (title: string, snippet = '') => {
+  const t = `${title} ${snippet.slice(0, 240)}`;
+  return AI_WORD.test(t) || AI_TERMS.test(t);
+};
 
 async function fetchRss(url: string, now: number) {
   const items = parseFeed(await get(url));
@@ -116,7 +130,7 @@ async function fetchHn(url: string, now: number) {
   const since = Math.floor(now / 1000) - MAX_AGE_H * 3600;
   const data = JSON.parse(await get(`${url}?tags=story&hitsPerPage=400&numericFilters=created_at_i>${since},points>25`, 'application/json'));
   return (data.hits as { title?: string; url?: string; objectID: string; created_at: string; points: number; num_comments: number; story_text?: string }[])
-    .filter((h) => h.title && AI_RE.test(h.title))
+    .filter((h) => h.title && isAI(h.title))
     .sort((a, b) => b.points - a.points)
     .slice(0, 25)
     .map((h) => ({
@@ -174,6 +188,7 @@ async function fetchSource(def: SourceDef, now: number): Promise<FetchResult> {
       const maxAge = (def.maxAgeHours ?? MAX_AGE_H) * 3600_000;
       const items: Item[] = raw
         .filter((x) => now - Date.parse(x.date) <= maxAge)
+        .filter((x) => !def.aiOnly || isAI(x.title, x.snippet))
         .map((x) => ({
           title: clip(x.title, 200),
           url: x.url,
@@ -300,8 +315,9 @@ export async function buildMaterial(root: string, date: string, now = Date.now()
 export async function gather(root: string, now = Date.now()) {
   const sourcesPath = join(root, 'sources.json');
   const file = JSON.parse(readFileSync(sourcesPath, 'utf8')) as SourcesFile;
-  console.log(`  fetching ${file.sources.length} sources…`);
-  const results = await Promise.all(file.sources.map((s) => fetchSource(s, now)));
+  const active = file.sources.filter((s) => !s.disabled);
+  console.log(`  fetching ${active.length} sources (${file.sources.length - active.length} disabled)…`);
+  const results = await Promise.all(active.map((s) => fetchSource(s, now)));
   for (const r of results) console.log(`    ${r.error ? '✗' : '✓'} ${r.def.name.padEnd(22)} ${r.error ?? `${r.items.length} recent items`}`);
   writeFileSync(sourcesPath, `${JSON.stringify(file, null, 2)}\n`);
   const items = results.flatMap((r) => r.items);
