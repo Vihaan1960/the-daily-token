@@ -12,6 +12,7 @@ import { Fold, type FoldHandle } from './Fold';
 import { Reader, type ReaderHandle } from './Reader';
 import { DrawerFront, DrawerInside } from './Drawer';
 import { Hud, NextEdition, Notice } from './Hud';
+import { ReadingCard } from './ReadingCard';
 
 /**
  * The desk: one controller for the whole scene.
@@ -57,6 +58,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
   const [pageIndex, setPageIndex] = useState(0);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [card, setCard] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [issueError, setIssueError] = useState<string | null>(null);
   const [toast, setToast] = useState('');
@@ -74,12 +76,12 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
   const S = useRef({
     u: 0, uT: 0, world: 0, drop: 0, arrive: 0,
     zoom: 0, zoomT: 0, zx: 0, zy: 0, zxT: 0, zyT: 0,
-    fileP: 0, fileWheelAt: 0, wheelAt: 0,
+    fileP: 0, fileWheelAt: 0, wheelAt: 0, paperLeft: -1,
     vw: window.innerWidth, vh: window.innerHeight,
     dirty: true, unfolded: false, busy: false, loading: false, booted: false, movingUntil: 0, moving: false,
   }).current;
-  const live = useRef({ onDesk, pageIndex, archiveOpen, zoomed });
-  live.current = { onDesk, pageIndex, archiveOpen, zoomed };
+  const live = useRef({ onDesk, pageIndex, archiveOpen, zoomed, card });
+  live.current = { onDesk, pageIndex, archiveOpen, zoomed, card };
 
   const mark = () => {
     S.dirty = true;
@@ -97,11 +99,12 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
   const apply = () => {
     const { vw, vh, u } = S;
     const sR = Math.max(0.2, Math.min((vh - FRONT_H - 30) / PAGE_H, (vw - 400) / PAGE_W));
-    const sF = sR * 1.26;
-    const e1 = easeInOut(seg(u, 0, 0.42));
-    const e2 = easeInOut(seg(u, 0.42, 0.84));
-    const settle = smooth(seg(u, 0.5, 1));
-    let s = lerp(sF, sR, smooth(seg(u, 0.3, 1)));
+    // Folded once across the middle (masthead and headline face up), then opened, then settled.
+    const sF = sR * 1.06;
+    const e1 = 1;
+    const e2 = easeInOut(seg(u, 0, 0.6));
+    const settle = smooth(seg(u, 0.35, 1));
+    let s = lerp(sF, sR, smooth(seg(u, 0.2, 1)));
     let rot = -5.5 * (1 - settle);
     const wv = 550 * (1 + e1);
     const hv = 850 * (1 + e2);
@@ -135,6 +138,12 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
     }
     const transform = `translate3d(${Tx.toFixed(2)}px,${Ty.toFixed(2)}px,0) rotate(${rot.toFixed(3)}deg) scale(${s.toFixed(5)})`;
     const opacity = S.drop > 0.72 ? (1 - seg(S.drop, 0.72, 1)).toFixed(3) : '1';
+    // Hints live in the margin beside the paper, never over it.
+    const left = Math.max(0, Math.round(Math.min(Tx, Tx - Math.sin(rad) * s * hv)));
+    if (Math.abs(left - S.paperLeft) > 2) {
+      S.paperLeft = left;
+      document.documentElement.style.setProperty('--paper-left', `${left}px`);
+    }
     for (const el of [rig.current, shadowWrap.current]) {
       if (!el) continue;
       el.style.transform = transform;
@@ -393,6 +402,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
         if (!(e.target as Element).closest?.('[data-scroll]')) e.preventDefault();
         return;
       }
+      if (L.card) return; // the reading card scrolls itself
       e.preventDefault();
       if (!L.onDesk || S.busy || S.arrive > 0.05 || L.zoomed) return;
       const dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? S.vh : 1);
@@ -409,6 +419,10 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
     const onKey = (e: KeyboardEvent) => {
       const L = live.current;
       const tag = (e.target as HTMLElement).tagName;
+      if (L.card) {
+        if (e.key === 'Escape') setCard(null);
+        return; // the reading card has the keyboard
+      }
       if (e.key === 'Escape') {
         if (L.zoomed) api.current.setZoom(false);
         else if (L.archiveOpen) api.current.toggleArchive(false);
@@ -464,6 +478,8 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
   const onFile = useCallback(() => api.current.fileIt(false), []);
   const onBack = useCallback(() => api.current.fileIt(true), []);
   const onShare = useCallback(() => void share(), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const onStory = useCallback((path: string) => setCard(path), []);
+  const onCloseCard = useCallback(() => setCard(null), []);
 
   const date = onDesk?.issue.date;
   const idle = !onDesk && !S.loading && revealed && !today;
@@ -505,7 +521,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
                   aria-label={unfolded ? undefined : 'Folded newspaper. Scroll, or press Enter, to unfold it.'}
                 >
                   <Fold key={`f${date}`} ref={fold} issue={onDesk.issue} index={foldIndex} hidden={unfolded} />
-                  <Reader key={`r${date}`} ref={reader} issue={onDesk.issue} hidden={!unfolded} locked={zoomed || busy} crisp={zoomed} onIndex={onIndex} onZoom={onZoom} />
+                  <Reader key={`r${date}`} ref={reader} issue={onDesk.issue} hidden={!unfolded} locked={zoomed || busy || !!card} crisp={zoomed} onIndex={onIndex} onZoom={onZoom} onStory={onStory} />
                 </div>
               </>
             )}
@@ -516,6 +532,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
         {archiveOpen && <button className="surface__return" onClick={onCloseArchive} data-cursor="click" aria-label="Back to the desk" />}
       </div>
 
+      {card && onDesk && <ReadingCard issue={onDesk.issue} path={card} onClose={onCloseCard} />}
       <DrawerFront open={archiveOpen} count={filed.length} unread={unread} onToggle={onToggleArchive} />
       <Hud
         issue={onDesk?.issue ?? null}

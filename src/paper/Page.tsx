@@ -53,9 +53,9 @@ function Paras({ text, dropcap }: { text: string; dropcap?: boolean }) {
   );
 }
 
-function NewsStory({ story, size = 's' }: { story: StoryT; size?: 'm' | 's' }) {
+function NewsStory({ story, size = 's', id }: { story: StoryT; size?: 'm' | 's'; id: string }) {
   return (
-    <section className={`news news--${size}`}>
+    <section className={`news news--${size}`} data-story={id}>
       {story.kicker && <div className="kicker">{story.kicker}</div>}
       <h3 className="news__hl">{story.headline}</h3>
       <Paras text={story.body} />
@@ -64,9 +64,9 @@ function NewsStory({ story, size = 's' }: { story: StoryT; size?: 'm' | 's' }) {
   );
 }
 
-function UpdateLine({ update }: { update: Update }) {
+function UpdateLine({ update, id }: { update: Update; id: string }) {
   return (
-    <li className="upd">
+    <li className="upd" data-story={id}>
       <span className="upd__text">{hyphenate(update.text)}</span> <Sources sources={update.sources} inline />
     </li>
   );
@@ -155,7 +155,7 @@ function Front({ issue }: { issue: Issue }) {
       <Masthead issue={issue} />
       <Banner story={lead} />
       <div className="front__main">
-        <div className="front__lead">
+        <div className="front__lead" data-story="front:lead">
           {lead.kicker && <div className="kicker">{lead.kicker}</div>}
           <GraphicSlot issue={issue} page="front" />
           <Flow slot="lead" cols={2} max={1.2} className="flow--lead">
@@ -178,7 +178,7 @@ function Front({ issue }: { issue: Issue }) {
       {stories.length > 0 && (
         <div className={`front__lower front__lower--${stories.length}`} ref={lower}>
           {stories.map((s, i) => (
-            <NewsStory key={i} story={s} />
+            <NewsStory key={i} story={s} id={`front:s:${i}`} />
           ))}
         </div>
       )}
@@ -202,14 +202,14 @@ function SectionPage({ issue, pageKey }: { issue: Issue; pageKey: SectionKey }) 
       <GraphicSlot issue={issue} page={pageKey} />
       <Flow slot="flow" cols={light ? 2 : 3} max={light ? 1.5 : 1.25}>
         {stories.map((s, i) => (
-          <NewsStory key={i} story={s} size={i === 0 ? 'm' : 's'} />
+          <NewsStory key={i} story={s} size={i === 0 ? 'm' : 's'} id={`${pageKey}:s:${i}`} />
         ))}
         {updates.length > 0 && (
           <section className="also">
             <div className="also__label">Also Today</div>
             <ul>
               {updates.map((u, i) => (
-                <UpdateLine key={i} update={u} />
+                <UpdateLine key={i} update={u} id={`${pageKey}:u:${i}`} />
               ))}
             </ul>
           </section>
@@ -238,8 +238,8 @@ function Quick({ issue }: { issue: Issue }) {
           <section className="also also--group" key={label}>
             <div className="also__label">{label}</div>
             <ul>
-              {list.map((u, i) => (
-                <UpdateLine key={i} update={u} />
+              {list.map((u) => (
+                <UpdateLine key={updates.indexOf(u)} update={u} id={`quick:u:${updates.indexOf(u)}`} />
               ))}
             </ul>
           </section>
@@ -247,7 +247,7 @@ function Quick({ issue }: { issue: Issue }) {
       </Flow>
       <div className="quick__lower">
         {number && (
-          <section className="nod">
+          <section className="nod" data-story="quick:number">
             <div className="strip">
               <span>Number of the Day</span>
             </div>

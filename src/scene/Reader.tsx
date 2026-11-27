@@ -72,9 +72,11 @@ interface ReaderProps {
   crisp: boolean;
   onIndex(index: number): void;
   onZoom(x: number, y: number): void;
+  /** A plain click on a story: open it in the reading card. */
+  onStory?(path: string): void;
 }
 
-export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ issue, hidden, locked, crisp, onIndex, onZoom }, ref) {
+export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ issue, hidden, locked, crisp, onIndex, onZoom, onStory }, ref) {
   const [index, setIndex] = useState(0);
   const [mounted, setMounted] = useState(1);
   const els = useRef(new Map<number, LeafEls>());
@@ -89,8 +91,11 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     swallowClick: false,
     grab: 0.62,
   });
-  const props = useRef({ locked, onIndex, onZoom });
-  props.current = { locked, onIndex, onZoom };
+  const props = useRef({ locked, onIndex, onZoom, onStory });
+  props.current = { locked, onIndex, onZoom, onStory };
+  const storyTimer = useRef(0);
+  const crispRef = useRef(crisp);
+  crispRef.current = crisp;
 
   const register = useRef((k: number, e: LeafEls | null) => {
     if (e) els.current.set(k, e);
@@ -436,11 +441,17 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     if (!drag.active) {
       st.drag = null;
       if ((e.target as Element).closest('a')) return; // the click opens the link
-      // A plain click: the outer eighth of the page turns it.
+      // A plain click: the outer eighth of the page turns it; a story opens in the reading card,
+      // after a beat, so that a double-click can still zoom instead.
       const rect = el.current!.getBoundingClientRect();
       const rel = (e.clientX - rect.left) / rect.width;
       if (rel > 0.875) turn(1);
       else if (rel < 0.125) turn(-1);
+      else {
+        const story = (e.target as Element).closest<HTMLElement>('.leaf [data-story]')?.dataset.story;
+        clearTimeout(storyTimer.current);
+        if (story && props.current.onStory && !crispRef.current) storyTimer.current = window.setTimeout(() => props.current.onStory?.(story), 240);
+      }
       return;
     }
     release(false);
@@ -504,6 +515,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
         }
       }}
       onDoubleClick={(e) => {
+        clearTimeout(storyTimer.current);
         if (!(e.target as Element).closest('a')) props.current.onZoom(e.clientX, e.clientY);
       }}
     >

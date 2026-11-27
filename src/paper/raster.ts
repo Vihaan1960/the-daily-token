@@ -96,21 +96,28 @@ function texture(name: string): Promise<HTMLImageElement | null> {
   return p;
 }
 
-/** The paper itself: base colour, fibre tile and ageing, mirrored on odd pages like the CSS. */
-async function paintPaper(ctx: CanvasRenderingContext2D, odd: boolean) {
+/**
+ * The paper itself, painted to match the page's CSS: base colour, fibre tile and, on the front
+ * page only, ageing (mirrored on odd pages like .page--odd).
+ */
+async function paintPaper(ctx: CanvasRenderingContext2D, page: HTMLElement) {
   const [paper, aging, speck] = await Promise.all([texture('--tx-paper'), texture('--tx-aging'), texture('--tx-speck')]);
+  const front = page.classList.contains('page--front');
+  const paperLayer = page.querySelector<HTMLElement>('.page__paper');
   ctx.save();
-  if (odd) {
+  if (page.classList.contains('page--odd')) {
     ctx.translate(PAGE_W, 0);
     ctx.scale(-1, 1);
   }
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--c-paper').trim() || '#ebe2cd';
+  ctx.fillStyle = getComputedStyle(page).backgroundColor || '#ebe2cd';
   ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+  ctx.globalAlpha = paperLayer ? Number(getComputedStyle(paperLayer).opacity) || 1 : 1;
   if (paper) {
     ctx.fillStyle = ctx.createPattern(paper, 'repeat')!;
     ctx.fillRect(0, 0, PAGE_W, PAGE_H);
   }
-  if (aging) ctx.drawImage(aging, 0, 0, PAGE_W, PAGE_H);
+  if (aging && front) ctx.drawImage(aging, 0, 0, PAGE_W, PAGE_H);
+  ctx.globalAlpha = 1;
   ctx.restore();
   if (speck) {
     ctx.fillStyle = ctx.createPattern(speck, 'repeat')!;
@@ -142,7 +149,7 @@ export async function rasterPage(page: HTMLElement, scale: number): Promise<HTML
     canvas.height = Math.round(PAGE_H * scale);
     const ctx = canvas.getContext('2d')!;
     ctx.scale(canvas.width / PAGE_W, canvas.height / PAGE_H);
-    await paintPaper(ctx, page.classList.contains('page--odd'));
+    await paintPaper(ctx, page);
     // ink and wear multiply into the paper, exactly as .page__ink does on screen
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(img, 0, 0, PAGE_W, PAGE_H);

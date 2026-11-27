@@ -129,7 +129,7 @@ export const Hud = memo(function Hud(p: HudProps) {
       hint = (
         <>
           <i className="glyph glyph--drag" aria-hidden="true" />
-          Drag the page to turn it · double-click to zoom
+          Drag the page to turn it · click a story to read it
         </>
       );
   }

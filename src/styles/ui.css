@@ -16,10 +16,13 @@
 .hud__bl.is-on, .hud__br.is-on { opacity: 1; transform: none; }
 .hud__bl:not(.is-on) button, .hud__br:not(.is-on) button, .hud__br:not(.is-on) .magnetic { pointer-events: none; }
 
-.hud__hint, .hud__file, .hud__toast { left: 50%; margin-left: -24px; opacity: 0; transform: translate(-50%, 12px); transition: opacity var(--d-medium) var(--e-out), transform var(--d-medium) var(--e-out); }
-.hud__hint, .hud__file { bottom: 60px; }
-.hud__toast { top: 22px; transform: translate(-50%, -12px); }
-.hud__hint.is-on, .hud__file.is-on, .hud__toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+/* Hints sit in the left margin beside the paper (--paper-left is the paper's left edge), never over it. */
+.hud__hint, .hud__file, .hud__toast { left: 28px; max-width: max(150px, calc(var(--paper-left, 320px) - 56px)); opacity: 0; transform: translateX(-12px); transition: opacity var(--d-medium) var(--e-out), transform var(--d-medium) var(--e-out); }
+.hud__hint { top: 46%; }
+.hud__file { top: calc(46% + 70px); }
+.hud__toast { top: 96px; }
+.hud__hint.is-on, .hud__file.is-on, .hud__toast.is-on { opacity: 1; transform: none; }
+.hud__hint .chip, .hud__file .chip, .hud__toast .chip { white-space: normal; height: auto; min-height: 34px; padding: 9px 16px; line-height: 1.45; border-radius: 17px; }
 
 /* buttons */
 .btn {
@@ -136,3 +139,21 @@
 .cursor.is-down[data-kind='click'] .cursor__shape--round { transform: scale(1.2); }
 
 .reduced-motion .glyph--wheel::after, .reduced-motion .glyph--drag { animation: none; }
+
+/* ── reading card: a story, opened large ─────────────────────────────────── */
+.rcard { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 48px 24px; background: rgba(8, 5, 2, 0.55); backdrop-filter: blur(2px); animation: rcard-in var(--d-short) var(--e-out); overflow-y: auto; }
+@keyframes rcard-in { from { opacity: 0; } }
+.rcard__sheet { position: relative; width: min(720px, 100%); max-height: calc(100vh - 96px); overflow-y: auto; padding: 34px 48px 30px; background: #f3ecdd var(--tx-paper); color: var(--c-ink); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); animation: rcard-up var(--d-medium) var(--e-paper); }
+@keyframes rcard-up { from { transform: translateY(18px) scale(0.985); } }
+.rcard__head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 4px double currentColor; font: 500 11.5px/1 var(--f-sans); letter-spacing: 0.2em; text-transform: uppercase; }
+.rcard__kicker { margin-top: 22px; font: 600 12.5px/1 var(--f-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--c-accent); }
+.rcard__hl { margin: 10px 0 0; font: 800 40px/1.08 var(--f-head); letter-spacing: -0.012em; text-wrap: balance; }
+.rcard__deck { margin: 12px 0 0; font: italic 400 22px/1.3 var(--f-head); }
+.rcard__body { margin-top: 20px; font: 400 21px/1.6 var(--f-body); }
+.rcard__body p { margin: 0 0 0.8em; }
+.rcard__src { margin-top: 10px; padding-top: 12px; border-top: 1px solid currentColor; font: 500 12px/1.5 var(--f-sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.rcard__src a { color: var(--c-accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.rcard__close { margin-top: 22px; }
+.rcard__close kbd { font: 500 10px/1 var(--f-sans); padding: 3px 5px; border: 1px solid currentColor; border-radius: 3px; opacity: 0.7; }
+.reduced-motion .rcard, .reduced-motion .rcard__sheet { animation: none; }
+.rcard__sheet { scrollbar-width: thin; scrollbar-color: rgba(28, 24, 20, 0.35) transparent; outline: none; }

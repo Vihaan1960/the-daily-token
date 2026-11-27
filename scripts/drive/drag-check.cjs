@@ -4,7 +4,7 @@ module.exports = async (t) => {
   await t.wait(9000);
   await t.js(`window.__opened = []; window.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a'); if (a) { window.__opened.push(a.textContent); e.preventDefault(); } }); 1`);
   t.key('Return');
-  await t.wait(2500);
+  await t.wait(3800);
   const st = () => t.js(`({ page: document.querySelector('.pager__num')?.textContent.replace(/\s/g,''), opened: window.__opened.slice(), down: document.querySelector('.cursor')?.classList.contains('is-down'), clips: [...document.querySelectorAll('.leaf__clip')].map(c => Math.round(parseFloat((c.style.transform.match(/-?[\d.]+/)||[0])[0]))) })`);
   const r = await t.js(`(() => { const b = document.querySelector('.reader').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; })()`);
   const link = () => t.js(`(() => { for (const el of document.querySelectorAll('.reader .leaf:not(.leaf--far) a')) { const b = el.getBoundingClientRect(); const cx = b.left + b.width/2, cy = b.top + b.height/2; const hit = document.elementFromPoint(cx, cy); if (b.width && hit && hit.closest('a') === el && cx > ${r.x + r.w * 0.15} && cx < ${r.x + r.w * 0.85}) return { x: cx, y: cy }; } return null; })()`);
