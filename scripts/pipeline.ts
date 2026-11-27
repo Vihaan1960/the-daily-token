@@ -310,10 +310,11 @@ export async function gather(root: string, now = Date.now()) {
 
 /** Turns a draft into an issue, or explains why it cannot be printed. */
 export function issueFromDraft(draft: Draft, material: Material, head: { date: string; number: number; publishedAt: string; model: string }): { issue: Issue | null; errors: ValidationError[] } {
-  const { pages, coverage, errors } = draftToPages(draft, material);
+  const { pages, graphics, coverage, errors, warnings } = draftToPages(draft, material);
   if (!pages || errors.length) return { issue: null, errors };
+  for (const w of warnings) console.warn(`  note: ${w}`);
   const meta: IssueMeta = { generatedAt: new Date().toISOString(), model: head.model, sourcesUsed: material.sourcesUsed, sourcesFailed: material.sourcesFailed, coverage };
-  return { issue: { date: head.date, number: head.number, publishedAt: head.publishedAt, pages, meta }, errors: [] };
+  return { issue: { date: head.date, number: head.number, publishedAt: head.publishedAt, pages, graphics, meta }, errors: [] };
 }
 
 async function draftCall(client: Anthropic, model: string, system: string, schema: unknown, messages: Anthropic.Beta.Messages.BetaMessageParam[]) {

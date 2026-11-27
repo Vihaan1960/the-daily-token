@@ -4,34 +4,91 @@
   "description": "Written by the editor from editor/material.json. Cite clusters by id in refs; the pipeline attaches the links. kicker and deck may be empty strings.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["front", "models", "products", "policy", "business", "buzz", "open", "quick", "omitted"],
+  "required": [
+    "front",
+    "models",
+    "products",
+    "policy",
+    "business",
+    "buzz",
+    "open",
+    "quick",
+    "omitted",
+    "graphics"
+  ],
   "$defs": {
-    "refs": { "type": "array", "items": { "type": "string" }, "description": "Cluster ids, e.g. [\"c4\", \"c17\"]" },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Cluster ids, e.g. [\"c4\", \"c17\"]"
+    },
     "story": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kicker", "headline", "deck", "body", "refs"],
+      "required": [
+        "kicker",
+        "headline",
+        "deck",
+        "body",
+        "refs"
+      ],
       "properties": {
-        "kicker": { "type": "string" },
-        "headline": { "type": "string" },
-        "deck": { "type": "string" },
-        "body": { "type": "string", "description": "2-3 sentences (lead about 120 words). Paragraphs separated by a blank line." },
-        "refs": { "$ref": "#/$defs/refs" }
+        "kicker": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "deck": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "2-3 sentences (lead about 120 words). Paragraphs separated by a blank line."
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        }
       }
     },
     "update": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["text", "refs"],
-      "properties": { "text": { "type": "string" }, "refs": { "$ref": "#/$defs/refs" } }
+      "required": [
+        "text",
+        "refs"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        }
+      }
     },
     "section": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["stories", "updates"],
+      "required": [
+        "stories",
+        "updates"
+      ],
       "properties": {
-        "stories": { "type": "array", "items": { "$ref": "#/$defs/story" } },
-        "updates": { "type": "array", "items": { "$ref": "#/$defs/update" } }
+        "stories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/story"
+          }
+        },
+        "updates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/update"
+          }
+        }
       }
     }
   },
@@ -39,57 +96,128 @@
     "front": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["lead", "stories", "sixty"],
+      "required": [
+        "lead",
+        "stories",
+        "sixty"
+      ],
       "properties": {
-        "lead": { "$ref": "#/$defs/story" },
-        "stories": { "type": "array", "items": { "$ref": "#/$defs/story" } },
+        "lead": {
+          "$ref": "#/$defs/story"
+        },
+        "stories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/story"
+          }
+        },
         "sixty": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["text", "ref"],
-            "properties": { "text": { "type": "string" }, "ref": { "type": "string", "description": "A cluster id printed elsewhere in this draft" } }
+            "required": [
+              "text",
+              "ref"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "ref": {
+                "type": "string",
+                "description": "A cluster id printed elsewhere in this draft"
+              }
+            }
           }
         }
       }
     },
-    "models": { "$ref": "#/$defs/section" },
-    "products": { "$ref": "#/$defs/section" },
-    "policy": { "$ref": "#/$defs/section" },
-    "business": { "$ref": "#/$defs/section" },
-    "buzz": { "$ref": "#/$defs/section" },
-    "open": { "$ref": "#/$defs/section" },
+    "models": {
+      "$ref": "#/$defs/section"
+    },
+    "products": {
+      "$ref": "#/$defs/section"
+    },
+    "policy": {
+      "$ref": "#/$defs/section"
+    },
+    "business": {
+      "$ref": "#/$defs/section"
+    },
+    "buzz": {
+      "$ref": "#/$defs/section"
+    },
+    "open": {
+      "$ref": "#/$defs/section"
+    },
     "quick": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["updates", "number"],
+      "required": [
+        "updates",
+        "number"
+      ],
       "properties": {
         "updates": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["text", "refs", "section"],
+            "required": [
+              "text",
+              "refs",
+              "section"
+            ],
             "properties": {
-              "text": { "type": "string" },
-              "refs": { "$ref": "#/$defs/refs" },
-              "section": { "type": "string", "enum": ["models", "products", "policy", "business", "buzz", "open"] }
+              "text": {
+                "type": "string"
+              },
+              "refs": {
+                "$ref": "#/$defs/refs"
+              },
+              "section": {
+                "type": "string",
+                "enum": [
+                  "models",
+                  "products",
+                  "policy",
+                  "business",
+                  "buzz",
+                  "open"
+                ]
+              }
             }
           }
         },
         "number": {
           "anyOf": [
-            { "type": "null" },
+            {
+              "type": "null"
+            },
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["figure", "label", "context", "refs"],
+              "required": [
+                "figure",
+                "label",
+                "context",
+                "refs"
+              ],
               "properties": {
-                "figure": { "type": "string", "description": "Exactly as it appears in a cited headline or snippet" },
-                "label": { "type": "string" },
-                "context": { "type": "string" },
-                "refs": { "$ref": "#/$defs/refs" }
+                "figure": {
+                  "type": "string",
+                  "description": "Exactly as it appears in a cited headline or snippet"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "refs": {
+                  "$ref": "#/$defs/refs"
+                }
               }
             }
           ]
@@ -101,8 +229,90 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ref", "reason"],
-        "properties": { "ref": { "type": "string" }, "reason": { "type": "string" } }
+        "required": [
+          "ref",
+          "reason"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "graphics": {
+      "type": "array",
+      "description": "At most one per page. Every figure and name must appear in the cited clusters' text, or the graphic is dropped. Pages without one get a graphic counted from the feeds.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page",
+          "kind",
+          "title",
+          "caption",
+          "refs",
+          "items"
+        ],
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "front",
+              "models",
+              "products",
+              "policy",
+              "business",
+              "buzz",
+              "open",
+              "quick"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "callout",
+              "bars",
+              "grid",
+              "flow"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "refs": {
+            "$ref": "#/$defs/refs"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "value",
+                "relation"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "relation": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

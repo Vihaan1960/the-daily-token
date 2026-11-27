@@ -110,7 +110,7 @@ export function buildMockIssue(date: string, number: number, opts: { stress?: bo
     for (const k of ['models', 'products', 'policy', 'business', 'buzz', 'open'] as SectionKey[]) {
       const pool = SPECIMEN.filter((s) => s.place === k);
       let load = pool.reduce((a, s) => a + (s.kind === 'story' ? s.body.split(/\s+/).length + 8 : 20), 0);
-      for (let i = 0; load < 590; i++) {
+      for (let i = 0; load < 535; i++) {
         const s = pool[i % pool.length];
         extra.push({ ...s, headline: s.headline ? `${s.headline} (${i + 2})` : '' });
         load += s.kind === 'story' ? s.body.split(/\s+/).length + 8 : 20;
@@ -166,8 +166,31 @@ export function buildMockIssue(date: string, number: number, opts: { stress?: bo
       number: { figure: '$400 million', label: 'raised by an agent start-up', context: 'One of the larger rounds for a company selling agents rather than models.', refs: [specs.find((s) => s.headline.startsWith('Agent Start-Up'))!.id] },
     },
     omitted: [],
+    graphics: [
+      {
+        page: 'business', kind: 'callout', title: 'The Day in Money', caption: 'The largest figure reported on this page.',
+        refs: [specs.find((s) => s.headline.startsWith('Agent Start-Up'))!.id],
+        items: [{ label: 'raised by an agent start-up', value: '$400 million', relation: '' }],
+      },
+      {
+        page: 'models', kind: 'grid', title: 'Who Shipped What', caption: 'Releases on this page, as described by the sources.',
+        refs: specs.filter((s) => s.place === 'models').map((s) => s.id),
+        items: [
+          { label: 'compact model', value: 'Runs on phones with no network', relation: '' },
+          { label: 'reasoning model', value: 'A lower-effort mode for routine questions', relation: '' },
+          { label: 'image model', value: 'Places text and objects where asked', relation: '' },
+          { label: 'speech model', value: 'Six more languages for live translation', relation: '' },
+        ],
+      },
+      {
+        page: 'products', kind: 'bars', title: 'Invented Figures Are Refused', caption: 'Specimen check: these numbers are not in the sources, so this graphic must be dropped.',
+        refs: [specs.find((s) => s.place === 'products')!.id],
+        items: [{ label: 'a', value: '123', relation: '' }, { label: 'b', value: '456', relation: '' }],
+      },
+    ],
   };
-  const { pages, coverage, errors } = draftToPages(draft, material);
+  const { pages, graphics, coverage, errors, warnings } = draftToPages(draft, material);
+  if (!warnings.some((w) => w.includes('Invented Figures'))) throw new Error('the graphics check failed to refuse invented figures');
   const fatal = errors.filter((e) => e.kind !== 'length');
   if (!pages || fatal.length) throw new Error(`specimen draft is invalid:\n${fatal.map((e) => `  ${e.path}: ${e.message}`).join('\n')}`);
   return {
@@ -176,6 +199,7 @@ export function buildMockIssue(date: string, number: number, opts: { stress?: bo
     publishedAt: now,
     mock: true,
     pages,
+    graphics,
     meta: { generatedAt: now, model: 'specimen (no model call)', sourcesUsed: material.sourcesUsed.filter((s) => s.name in OUT), sourcesFailed: [], coverage },
   };
 }

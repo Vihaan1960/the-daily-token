@@ -51,14 +51,20 @@ export interface IssuePages {
   quick: { updates: (Update & { section?: SectionKey })[]; number?: NumberOfDay };
 }
 
-/** Graphics are added by the data-graphics milestone; every figure comes from fetched text. */
-export interface Graphic {
-  kind: 'callout' | 'bars' | 'timeline' | 'grid' | 'meter' | 'flow';
-  title: string;
-  caption: string;
-  sources: SourceRef[];
-  data: unknown;
-}
+/**
+ * A data graphic. Nothing in one is invented: `computed` graphics are counted by the pipeline
+ * from the fetched feeds; the others were proposed by the editor and every figure and name in
+ * them was found in the cited sources' text before printing.
+ */
+export type Graphic =
+  | { kind: 'callout'; figures: { figure: string; label: string }[] }
+  | { kind: 'bars'; unit: string; bars: { label: string; display: string; value: number }[] }
+  | { kind: 'grid'; rows: { who: string; what: string }[] }
+  | { kind: 'flow'; links: { from: string; relation: string; to: string }[] }
+  | { kind: 'meter'; rows: { label: string; outlets: string[] }[] }
+  | { kind: 'timeline'; points: { at: string; label: string }[] };
+
+export type PrintedGraphic = Graphic & { title: string; caption: string; sources: SourceRef[]; computed: boolean };
 
 export interface Coverage {
   /** Distinct stories in the day's window, after merging duplicates. */
@@ -83,7 +89,7 @@ export interface Issue {
   publishedAt: string; // ISO instant of 05:00 IST on `date`
   mock?: boolean;
   pages: IssuePages;
-  graphics?: Partial<Record<PageKey, Graphic[]>>;
+  graphics?: Partial<Record<PageKey, PrintedGraphic>>;
   meta: IssueMeta;
 }
 

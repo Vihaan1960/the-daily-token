@@ -42,3 +42,16 @@ Each section page has `stories` (most important first) and `updates` (one-liners
 9. **Links:** cite clusters by id in `refs`. The pipeline attaches the links of the outlets that covered each cluster, so every link in the paper is one that was actually fetched. Never write a URL yourself.
 10. **Tone:** serious and editorial. Light, dry wit only where it fits, at most one line per page. No hype, no superlatives, no exclamation marks, no emojis.
 11. **Kickers** (optional) are 1–3 plain words, such as a company or a topic.
+
+## Graphics
+
+Each page may carry one graphic that explains the day's news (`graphics`, at most one per `page`). Propose one only when the cited clusters contain the data:
+
+| `kind` | Use it for | Each item |
+|---|---|---|
+| `callout` | 1–3 headline figures (a funding round, a price, a model size) | `label`: what it counts · `value`: the figure exactly as written in the source |
+| `bars` | 2–7 comparable figures in the same unit (prices, rounds, scores) | `label` · `value`: the figure exactly as written |
+| `grid` | "Who shipped what": 2–8 releases | `label`: the company or product, named as in the source · `value`: what shipped, in a few words |
+| `flow` | Who partnered with, invested in or bought whom (1–5 links) | `label`: one party · `value`: the other · `relation`: e.g. "acquires", "invests in", "partners with" |
+
+**No invented data.** Every figure (its digits) and every name must appear in the headlines or snippets of the clusters in `refs`. The pipeline checks, and drops any graphic that fails. Give each graphic a short `title` and a one-sentence `caption`. Pages without a graphic get one counted from the feeds (how many outlets covered each story, or when the stories broke), so never force one.

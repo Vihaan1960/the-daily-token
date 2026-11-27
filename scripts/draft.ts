@@ -5,7 +5,8 @@
  * omitted with a reason, and checks the Number of the Day against the fetched text.
  */
 import { BUDGETS, CAPACITY, UPDATE_LOAD, validatePages, type ValidationError } from '../src/lib/schema';
-import { PAGE_KEYS, PAGE_SCOPE, PAGE_TITLES, SECTION_KEYS, type Coverage, type IssuePages, type SectionKey, type SourceRef, type Story, type Update } from '../src/lib/types';
+import { PAGE_KEYS, PAGE_SCOPE, PAGE_TITLES, SECTION_KEYS, type Coverage, type IssuePages, type PageKey, type PrintedGraphic, type SectionKey, type SourceRef, type Story, type Update } from '../src/lib/types';
+import { buildGraphics, type DraftGraphic, type Placed } from './graphics';
 
 /* ── material (what the editor reads) ──────────────────────────────────── */
 
@@ -56,6 +57,7 @@ export interface Draft {
   open: DSection;
   quick: { updates: (DUpdate & { section: SectionKey })[]; number: null | { figure: string; label: string; context: string; refs: Refs } };
   omitted: { ref: string; reason: string }[];
+  graphics?: DraftGraphic[];
 }
 
 const PAGE_OF: Record<string, number> = Object.fromEntries(PAGE_KEYS.map((k, i) => [k, i + 1]));
@@ -72,8 +74,18 @@ export function figureInSources(figure: string, clusters: MaterialCluster[]): bo
   return want.every((d) => have.has(d));
 }
 
-export function draftToPages(draft: Draft, material: Material): { pages: IssuePages | null; coverage: Coverage; errors: ValidationError[] } {
+export interface DraftResult {
+  pages: IssuePages | null;
+  graphics: Partial<Record<PageKey, PrintedGraphic>>;
+  coverage: Coverage;
+  errors: ValidationError[];
+  /** Not fatal: graphics that were dropped because their data was not in the sources. */
+  warnings: string[];
+}
+
+export function draftToPages(draft: Draft, material: Material): DraftResult {
   const errors: ValidationError[] = [];
+  const placed: Placed[] = [];
   const byId = new Map(material.clusters.map((c) => [c.id, c]));
   const usedAt = new Map<string, string>(); // cluster id → where printed
   const pageOfRef = new Map<string, number>();
@@ -104,14 +116,21 @@ export function draftToPages(draft: Draft, material: Material): { pages: IssuePa
     }
     return out.slice(0, 4);
   };
-  const story = (path: string, s: DStory, page: number): Story => ({
-    kicker: s?.kicker?.trim() || undefined,
-    headline: s?.headline?.trim() ?? '',
-    deck: s?.deck?.trim() || undefined,
-    body: s?.body?.trim() ?? '',
-    sources: sources(path, s?.refs, page),
-  });
-  const update = (path: string, u: DUpdate, page: number): Update => ({ text: u?.text?.trim() ?? '', sources: sources(path, u?.refs, page) });
+  const place = (page: number, label: string, refs: Refs | undefined) => placed.push({ page: PAGE_KEYS[page - 1], label, refs: (refs ?? []).map((r) => String(r).trim()) });
+  const story = (path: string, s: DStory, page: number): Story => {
+    place(page, s?.headline ?? '', s?.refs);
+    return {
+      kicker: s?.kicker?.trim() || undefined,
+      headline: s?.headline?.trim() ?? '',
+      deck: s?.deck?.trim() || undefined,
+      body: s?.body?.trim() ?? '',
+      sources: sources(path, s?.refs, page),
+    };
+  };
+  const update = (path: string, u: DUpdate, page: number): Update => {
+    place(page, u?.text ?? '', u?.refs);
+    return { text: u?.text?.trim() ?? '', sources: sources(path, u?.refs, page) };
+  };
   const section = (key: SectionKey) => {
     const d = draft?.[key];
     const page = PAGE_OF[key];
@@ -168,5 +187,6 @@ export function draftToPages(draft: Draft, material: Material): { pages: IssuePa
   }
   if (pages) errors.push(...validatePages(pages));
   const coverage: Coverage = { candidates: material.clusters.length, printed: usedAt.size, omitted };
-  return { pages, coverage, errors };
+  const { graphics, warnings } = pages ? buildGraphics(draft?.graphics, placed, material.clusters, pages) : { graphics: {}, warnings: [] };
+  return { pages, graphics, coverage, errors, warnings };
 }

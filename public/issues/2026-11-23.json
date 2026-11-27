@@ -603,6 +603,294 @@
       }
     }
   },
+  "graphics": {
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "$400 million",
+          "label": "raised by an agent start-up"
+        }
+      ],
+      "title": "The Day in Money",
+      "caption": "The largest figure reported on this page.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/category/artificial-intelligence/"
+        },
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com"
+        }
+      ],
+      "computed": false
+    },
+    "models": {
+      "kind": "grid",
+      "rows": [
+        {
+          "who": "compact model",
+          "what": "Runs on phones with no network"
+        },
+        {
+          "who": "reasoning model",
+          "what": "A lower-effort mode for routine questions"
+        },
+        {
+          "who": "image model",
+          "what": "Places text and objects where asked"
+        },
+        {
+          "who": "speech model",
+          "what": "Six more languages for live translation"
+        }
+      ],
+      "title": "Who Shipped What",
+      "caption": "Releases on this page, as described by the sources.",
+      "sources": [
+        {
+          "name": "TLDR AI",
+          "url": "https://tldr.tech/ai"
+        },
+        {
+          "name": "The Rundown AI",
+          "url": "https://www.therundown.ai"
+        },
+        {
+          "name": "AI News (smol.ai)",
+          "url": "https://news.smol.ai"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "A Frontier Lab Ships a Faster Model at Half the Price",
+          "outlets": [
+            "TLDR AI",
+            "The Verge",
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Court Pauses a State AI Law Days Before It Takes…",
+          "outlets": [
+            "The Verge",
+            "MIT Technology Review"
+          ]
+        },
+        {
+          "label": "Chipmaker Reports Record Data-Centre Sales",
+          "outlets": [
+            "Techmeme",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Open Model Tops a Popular Coding Leaderboard",
+          "outlets": [
+            "Hugging Face",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Assistant App Adds Memory Across Devices",
+          "outlets": [
+            "The Verge"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Search Engine Puts AI Answers Above Links by Default",
+          "outlets": [
+            "The Verge",
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Coding Assistant Can Now Run the Tests Itself",
+          "outlets": [
+            "Hacker News",
+            "Simon Willison"
+          ]
+        },
+        {
+          "label": "Office Suite Adds an Agent That Edits Across Files",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "A note-taking app now transcribes meetings in…",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "A browser added an assistant side panel that can…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Researchers Disclose a Prompt-Injection Flaw in…",
+          "outlets": [
+            "Simon Willison",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Regulators Publish Draft Rules for High-Risk Systems",
+          "outlets": [
+            "MIT Technology Review"
+          ]
+        },
+        {
+          "label": "A standards body opened a consultation on labelling…",
+          "outlets": [
+            "MIT Technology Review"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "A Viral Demo Turns Out to Be Sped Up",
+          "outlets": [
+            "The Verge",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Developers Argue Over Benchmarks That Labs Grade…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Writers debated whether AI-assisted novels should…",
+          "outlets": [
+            "The Verge"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Popular Agent Framework Ships a Stable 1.0",
+          "outlets": [
+            "Simon Willison",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Paper Shows Small Models Match Larger Ones on Tool Use",
+          "outlets": [
+            "Hugging Face",
+            "AI News (smol.ai)"
+          ]
+        },
+        {
+          "label": "Open Weights Released for a Strong Multilingual Model",
+          "outlets": [
+            "Hugging Face"
+          ]
+        },
+        {
+          "label": "A code-search tool added semantic search across…",
+          "outlets": [
+            "Simon Willison"
+          ]
+        },
+        {
+          "label": "An inference library cut memory use by a third for…",
+          "outlets": [
+            "Hugging Face"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "8",
+          "value": 8
+        },
+        {
+          "label": "Products & Features",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Business & Chips",
+          "display": "7",
+          "value": 7
+        },
+        {
+          "label": "Buzz",
+          "display": "4",
+          "value": 4
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "8",
+          "value": 8
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
   "meta": {
     "generatedAt": "2026-11-22T23:30:00.000Z",
     "model": "specimen (no model call)",

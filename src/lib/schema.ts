@@ -19,8 +19,8 @@ export const BUDGETS = {
 
 export const UPDATE_LOAD = 20; // one update line costs about as much room as 20 words of story
 export const CAPACITY = {
-  section: 640, // per section page (2-6)
-  quick: 900, // page 8: updates only (plus the Number of the Day and credits, laid out separately)
+  section: 580, // per section page (2-6), leaving room for the page's graphic
+  quick: 780, // page 8: updates only (plus the Number of the Day and credits, laid out separately)
 } as const;
 
 export const wordCount = (s: string) => (s.trim().match(/\S+/g) ?? []).length;
