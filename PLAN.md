@@ -52,3 +52,13 @@ halftone screen). The bottom boxed strip becomes "Briefly". The right-hand runni
 ## Cut order if short on budget
 OG image → sound → time-of-day lighting → refold-on-scroll-up → cursor flourishes.
 Never cut: paper realism, the unfold, the coffee, the archive.
+
+## Upgrade (daily-token-upgrade-prompt.md, 27 Nov 2026)
+- [x] 1. Drag-to-turn freeze fixed (native link drag blocked; cancel/lost-capture settle; per-frame moves)
+- [x] 2. Newspaper page turn: WebGL bent sheet from page bitmaps, edge stack on the left
+- [x] 3. Manufacturing Consent title font everywhere; DT monogram icon
+- [x] 4. Eight news sections, Today in 60 Seconds, Quick Hits, coverage accounting
+- [x] 5. Data graphics, every figure verified against fetched text
+- [x] 6. Seven new feeds, AI filter, failing sources disabled with reasons
+- [x] 7. Reading card, title-first fold, cleaner inner pages, hints off the page, ragged-right text
+- [ ] 8. Cloud-routine publishing: gather / publish-draft / validate done, workflow and TASK.md written; GitHub push, routine creation and first run wait on the owner

@@ -2,9 +2,9 @@
 
 *All the Tokens Fit to Print.*
 
-An eight-page AI-news broadsheet, printed every morning at 5:00 a.m. IST. It lands folded on a walnut desk beside a cup of black coffee. Scroll to unfold it, drag the pages to turn them, and file it in the drawer when you are done. The coffee goes down as you read.
+An eight-page broadsheet of everything that happened in AI since yesterday, printed every morning at 5:00 a.m. IST. It lands folded on a walnut desk beside a cup of black coffee. Scroll to unfold it, drag the pages to turn them, click a story to read it large, and file it in the drawer when you are done. The coffee goes down as you read.
 
-One codebase serves both a website on GitHub Pages and a desktop app that wraps it in Electron.
+One codebase serves both a website on GitHub Pages and a desktop app that wraps it in Electron. A Claude cloud routine writes each edition on your Claude plan; GitHub only publishes it. **No API key is used anywhere.**
 
 ---
 
@@ -12,35 +12,60 @@ One codebase serves both a website on GitHub Pages and a desktop app that wraps 
 
 ```bash
 npm install
-npm run generate -- --mock --days 4   # four specimen editions, no API call
+npm run generate -- --mock --days 4   # four specimen editions
 npm run dev                           # http://localhost:5173
 ```
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Dev server with the editions in `public/issues/` |
-| `npm run generate -- --mock` | Writes a specimen edition for today (IST). Add `--days N` for N days, or `--date YYYY-MM-DD` |
-| `npm run generate` | The real edition: fetch sources, make one model call, validate, write. Needs `ANTHROPIC_API_KEY` |
-| `npm run generate -- --check-sources` | Fetches every source and prints a report and the top stories. No model call |
+| `npm run gather` | Fetches every feed in `sources.json`, merges duplicates, ranks, filters for AI, and writes `editor/material.json` (every story in the window, each with an id). No model call |
+| `npm run publish-draft` | Reads the editor's `editor/draft.json`, attaches source links by id, checks coverage, budgets and graphics, and writes `public/issues/<date>.json` and `index.json`. No model call |
+| `npm run validate` | Checks every published edition (run by the deploy workflow) |
+| `npm run generate -- --mock` | A specimen edition for today (IST). `--days N`, `--date YYYY-MM-DD`, `--stress` (fills every page to capacity) |
+| `npm run generate -- --check-sources` | Fetches every source and prints a report |
 | `npm run build` | Type-checks and builds the site into `dist/` |
 | `npm run desktop` | Builds, then opens the desktop app |
 | `npm run dist` | Builds an installer for the current OS into `release/` |
-| `npm run assets` | Re-renders `build/icon.png`, `public/favicon.png` and `public/og.png` from the masthead type |
+| `npm run assets` | Re-renders the app icon, favicon and link-preview image |
 
-Proof view for checking a single page at full size: `http://localhost:5173/#/proof/3` (page 1–8; append `/2` to zoom).
+Page proofs: `http://localhost:5173/#/proof/3` (pages 1–8; append `/2` to zoom). The page-turn prototype is at `#/proof/turn`.
 
-## Publishing (GitHub Pages + the daily job)
+## How an edition is made
 
-1. Push this folder to a GitHub repository.
-2. **Settings → Secrets and variables → Actions**
-   - Secret `ANTHROPIC_API_KEY`: your Anthropic API key.
-   - Optional variable `DT_MODEL`: the model ID (defaults to `claude-sonnet-5-5`).
-3. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-4. **Actions → Daily edition → Run workflow** to print the first edition (tick *specimen* for a run with no API call).
+1. **Gather** (`npm run gather`): every enabled feed in `sources.json` is fetched (at most two attempts, 10 s each). Hacker News comes through the Algolia API, Hugging Face papers through its API, and AI Explained through its YouTube feed. Items older than 36 hours are dropped (weekly sources 8 days, Hugging Face papers 4 days). Broad feeds keep only AI items. Duplicates are merged by URL or headline overlap, and stories are ranked by how many outlets covered them, a first-party bonus and recency. Everything in the window goes to the editor, with no shortlist.
+2. **Write** (the routine, following `editor/EDITOR.md`): Claude reads `editor/material.json` (titles and snippets only) and writes `editor/draft.json` in the format `editor/draft.schema.json` describes. It cites stories by cluster id and never writes a URL.
+3. **Set** (`npm run publish-draft`): the draft becomes an edition, or is refused with a list of problems. The checks:
+   - every cluster is printed exactly once, or omitted with a reason
+   - nothing is printed twice
+   - word budgets and page capacity are respected
+   - the Number of the Day and every figure or name in a graphic appear in the cited sources' text
+   - every link is one that was fetched
+4. **Publish**: the routine pushes the edition to `main`, and `.github/workflows/daily.yml` validates, builds and deploys GitHub Pages. If anything fails, nothing is pushed or deployed, and the site keeps the previous paper. Each edition carries `publishedAt` = 05:00 IST, and the site shows it only from then.
 
-The workflow (`.github/workflows/daily.yml`) runs at `30 22 * * *` UTC, which is 04:00 IST. It generates the edition, commits it to `public/issues/`, builds the site and deploys it. Each edition carries `publishedAt` = 05:00 IST, and the site hides it until then, so cron delays never show an edition early. **If generation fails, the job stops before committing or deploying**, and the site keeps yesterday's paper.
+The editor's voice is serious and editorial: what happened and why it matters, in two or three sentences. Dry wit is rare, there is no hype and there are no emojis, and everything is paraphrased.
 
-The four specimen editions in `public/issues/` are there so the app works out of the box. Delete them before your first real run if you want the real paper to start at No. 1.
+## The eight pages
+
+| Page | Section | What goes in it |
+|---|---|---|
+| 1 | Front Page | The lead (about 120 words), up to four big stories, and **Today in 60 Seconds**, which points to the page each item is on |
+| 2 | Models & Labs | Model releases and lab announcements |
+| 3 | Products & Features | New apps, features and updates to AI products |
+| 4 | Policy & Safety | Regulation, courts, safety and security incidents |
+| 5 | Business & Chips | Funding, deals, companies and hardware |
+| 6 | Buzz | What people are talking about, controversies included |
+| 7 | Open Source, Tools & Research | Releases, developer tools, notable results |
+| 8 | Quick Hits | Every remaining update, the **Number of the Day**, and Sources & Credits |
+
+Each page carries one data graphic. If the editor proposes one, it can be a figure callout, a bar comparison, a "who shipped what" grid or a partnership diagram, and every figure and name must be found in the cited sources or the graphic is dropped. Otherwise the pipeline counts one from the feeds: how many outlets covered each story, when the stories broke, or how many items each section carried.
+
+## Publishing (one-time setup)
+
+1. Put the repository on GitHub. GitHub Pages needs a **public** repository on a free plan (private repositories need GitHub Pro or a paid organisation).
+2. **Settings → Pages → Build and deploy → Source: GitHub Actions.**
+3. Create the routine. `TASK.md` has the instructions to paste and every setting: Sonnet, daily at 3:47 AM IST, no connectors, no API key, and custom network access to the 18 feed hosts.
+4. Do the first run as `TASK.md` §3 describes, reading the transcript as well as the status.
 
 ## Desktop app
 
@@ -48,80 +73,39 @@ The four specimen editions in `public/issues/` are there so the app works out of
 npm run desktop          # run it
 npm run dist             # installer for this OS → release/
 npm run dist:win         # Windows NSIS installer (run on Windows)
-npm run dist:mac         # macOS .dmg (run on a Mac; signing/notarising needs your Apple certificates)
-npm run dist:linux       # Linux AppImage (run on Linux, or in electronuserland/builder Docker)
+npm run dist:mac         # macOS .dmg (run on a Mac)
+npm run dist:linux       # Linux AppImage (run on Linux)
 ```
 
-Point the app at your deployed site in `config.json`:
+Point the app at the published site in `config.json`:
 
 ```json
 { "issuesBaseUrl": "https://YOU.github.io/REPO/", "siteUrl": "https://YOU.github.io/REPO/" }
 ```
 
-The `ISSUES_BASE_URL` environment variable overrides `issuesBaseUrl`. The app fetches from that URL and keeps the last 30 editions on disk, so it opens offline. With no URL set, it reads the editions bundled in the build. `siteUrl` is used by **Share**. Without it, a desktop share link points at the local file and is useless to anyone else.
+The `ISSUES_BASE_URL` environment variable overrides `issuesBaseUrl`. The app keeps the last 30 editions on disk and opens offline. With no URL set, it reads the editions bundled in the build.
 
-The window opens at 1440×900 (minimum 1100×700), remembers its size and position, and hides the default menu. Story links open in your normal browser. `DT_SMOKE=1 npm run electron` loads the app, checks the desk rendered, prints a line and exits (handy in CI).
+For testing:
+- `DT_SMOKE=1 npm run electron` loads the app, checks the desk rendered and exits.
+- `DT_DRIVE=scripts/drive/<script>.cjs npm run electron` drives the real app with native mouse and keyboard input and saves screenshots to `Claude outputs/shots/`. The scripts in `scripts/drive/` cover drag-to-turn, page-turn frames and timing, fonts, page proofs and the design checks.
 
 ## Reading
 
 | | |
 | --- | --- |
-| Unfold / refold | Scroll down or up over the desk (or Enter / → ) |
-| Turn pages | Drag a page edge (velocity counts), click the outer edge of a page, or ← → / PageUp PageDown |
+| Unfold | Scroll down over the folded paper (or Enter / →). Folded, it shows the whole masthead and lead headline |
+| Turn pages | Drag anywhere on the page (flick speed counts), click the outer edge, or ← → / PageUp PageDown. Turned pages tuck under, and their edges stack on the left |
+| Read a story | Click it to open it large in a reading card; Esc closes |
 | Zoom | Double-click a page; Esc to leave |
 | File it | On the last page, keep scrolling down for about 3 s, or press **File in archive** |
-| Archive | The brass handle at the bottom opens the drawer; pick a folder to reopen an edition |
-| Share | Copies `…/#/issue/YYYY-MM-DD`; that link lands on the desk with that edition folded |
+| Archive | The brass handle opens the drawer; pick a folder to reopen an edition |
+| Share | Copies `…/#/issue/YYYY-MM-DD`, a link that opens that edition |
 
-The coffee starts about 90% full and steaming. It drains with `readProgress = (page + turn progress) / 7`, sloshes when you turn a page, and leaves a ring when the cup is empty. It refills for every edition, archived ones included. Once today's paper is filed, the desk shows an empty cup and a live countdown to the next edition. Any older edition you never filed moves to the drawer by itself, marked *unread*.
+## Decisions
 
-## How an edition is made
-
-`scripts/generate-issue.ts` → `scripts/pipeline.ts`:
-
-1. **Fetch** every source in `sources.json`: RSS/Atom feeds, Hacker News through the Algolia API, Hugging Face daily papers through its API, and AI Explained through its YouTube channel feed. Each source gets at most two attempts, with a 10 s timeout on each. The feed URL that works is written back to `sources.json`. Failed sources are skipped and listed in the edition's `meta.sourcesFailed`, which is printed small in the back-page colophon.
-2. **Normalise** each item to `{title, url, source, publishedAt, snippet ≤ 300 chars}` and drop anything older than 36 h.
-3. **Cluster** duplicate stories, using shared URLs or headline word overlap. **Rank** each cluster by how many outlets covered it, plus a bonus for first-party sources (lab blogs, HF papers), plus recency and HN points.
-4. **One model call**, through the official `@anthropic-ai/sdk`. It sends only the ranked clusters' titles and snippets, never full articles, along with the eight page templates and their word budgets. The response is JSON constrained by a schema (structured outputs). The model cites clusters by id, and the pipeline turns those ids into real links, so every printed link is one we actually fetched.
-5. **Validate** against the schema and the word budgets (`src/lib/schema.ts`). On failure it retries once, with the list of problems. Length overruns that remain after the retry are tolerated, because the renderer fits type to each box. Structural problems fail the run.
-
-The model is `DT_MODEL`, default `claude-sonnet-5-5`, and the key is `ANTHROPIC_API_KEY`. The request also opts into Anthropic's server-side fallbacks (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`). If the requested model is overloaded, the API can then complete the request on a fallback model instead of failing the morning run. The model that actually wrote the edition is recorded in `meta.model`. Remove those two lines in `draft()` if you would rather fail than fall back.
-
-The voice is serious, editorial and mostly tutorial: what changed, why it matters, how to try it. Dry wit appears at most once a page. There is no hype and there are no emojis, and everything is paraphrased.
-
-## Decisions I made (the brief said not to ask)
-
-- **Art direction:** warm newsprint, ink black, and one accent: oxblood (`#7b1e1e`), with brass only on the drawer hardware. All tokens are in `src/tokens.ts`.
-- **Pictures are engraved plates, not photos.** There is no image generation, so each story gets a procedurally drawn, seeded line plate (ridgelines, networks, charts), in keeping with the period.
-- **Text fitting:** every slot has a fixed box, and the renderer binary-searches a type scale per slot so the copy fills it. If copy is still too long at the minimum scale, it is clamped. A small soft-hyphenation pass keeps justified columns even where the browser has no hyphenation dictionary (Electron).
-- **The unfold** is a single smoothed value from 0 to 1, driven by the wheel. First the right half swings open (rotateY), then the bottom half (rotateX), then the sheet settles flat and scales to fit. Faint creases stay on the paper.
-- **The page turn** is a peel along a moving fold line, with a back-of-sheet flap, a sliding shadow and velocity-based snapping. It uses transforms and opacity only.
-- **Weekly sources:** Import AI, The Batch and AI Explained publish weekly, so they get an 8-day window (`maxAgeHours` in `sources.json`) instead of 36 h, or the Deep Context page would usually be empty. Hugging Face daily papers get 4 days to cover weekends. Everything else uses 36 h.
-- **Sources without a public feed** (on the first check: Anthropic, Meta AI, The Batch, Reuters, Superhuman and The Neuron) are skipped and logged rather than scraped. If they publish a feed later, add its URL to `candidates`.
-- **The issue cache** is 30 editions in `localStorage` in the browser, and 30 files in the app's data folder on desktop.
-- **Narrow screens** (< 900 px) get a simple stacked reader instead of the desk.
-- **Reduced motion:** the paper appears already placed, turns are instant cuts, and the intro is a short fade.
-- **Sound** is off by default. Paper rustle, page turn, drawer, cup clink and thud are all synthesised with WebAudio, with no audio files.
-- **Time-of-day lighting:** the lamp warms in the evening and the room dims at night, based on your local clock. Publishing times are always IST.
-
-## Layout
-
-```
-src/
-  tokens.ts            colours, easings, durations
-  lib/                 types, schema + budgets, issue loading/cache, store, time, textures, sound
-  paper/               Page (8 templates), Plate (engravings), fit (type fitting), InkDefs (SVG filters)
-  scene/               Desk (controller), Fold, Reader, Coffee, Drawer, Hud, Intro, Cursor, Stacked, Proof
-  styles/              base, paper, scene, ui
-scripts/               generate-issue.ts, pipeline.ts, mock-issue.ts, make-assets.cjs
-electron/              main.cjs, preload.cjs
-public/issues/         YYYY-MM-DD.json + index.json
-sources.json           the beat
-.github/workflows/     daily.yml
-```
-
-## Not verified here
-
-- I never ran a real (non-mock) edition, because no API key was available in this environment. Fetching, clustering and ranking were run live (`--check-sources`: 13 of 18 sources answered, giving 40 stories). The model call, schema and retry path type-check against the SDK but have not been run.
-- The workflow file has not been run on GitHub.
-- The macOS and Linux installers were not built (each must be built on its own OS).
+- **Page turn:** each page is drawn to a bitmap while idle and bent on a WebGL mesh. The sheet lifts where it is held, swings over the spine, shows its back as newsprint with the print showing through, lands on the left and tucks under the page. At rest the live page is shown, so text is sharp and links work. With reduced motion, or without WebGL, the reader falls back to a flat peel.
+- **Ink bleed** is a text-shadow halo. The old SVG displacement filter cost 50–140 ms a frame whenever a page had to be repainted mid-turn.
+- **Drag-to-turn freeze (fixed):** pressing on a source link and dragging used to start the browser's native link drag, which froze the page and the cursor.
+- **Title font:** Manufacturing Consent. The app icon is a "DT" monogram, because a lone blackletter T in this face reads as another newspaper's icon.
+- **Anthropic** publishes no official feed, so its news reaches the paper through other outlets' coverage; no site is scraped. Superhuman, The Neuron, Reuters, The Batch and the Meta AI blog are disabled in `sources.json`, each with the reason.
+- **Inner pages** use lighter paper with no ageing, so the news reads first. Evening lighting dims the desk, never the page.

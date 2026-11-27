@@ -1,32 +1,28 @@
-# Prints the day's edition and publishes the site to GitHub Pages.
-# 22:30 UTC is 04:00 IST, an hour of slack before the 05:00 IST release time. The client keeps
-# the new edition hidden until its publishedAt, so an early deploy never shows it early.
-# If generation fails the job stops before committing or deploying: yesterday's site stays up.
-name: Daily edition
+# Publishes the site. A Claude scheduled task writes each edition and pushes it to main
+# (see TASK.md); this workflow only checks the editions and deploys. It never writes news,
+# needs no API key, and if validation fails nothing is deployed: yesterday's site stays up.
+name: Publish edition
 
 on:
-  schedule:
-    - cron: '30 22 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'public/issues/**'
   workflow_dispatch:
-    inputs:
-      mock:
-        description: 'Print a specimen issue instead (no API call)'
-        type: boolean
-        default: false
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: daily-edition
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  edition:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -43,23 +39,8 @@ jobs:
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
 
-      - name: Generate today's edition
-        run: npm run generate -- ${{ inputs.mock && '--mock' || '' }}
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          DT_MODEL: ${{ vars.DT_MODEL }}
-
-      - name: Commit the edition
-        run: |
-          git config user.name "daily-token-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/issues sources.json
-          if git diff --cached --quiet; then
-            echo "Nothing new to commit."
-          else
-            git commit -m "Edition for $(TZ=Asia/Kolkata date +%F)"
-            git push
-          fi
+      - name: Validate the editions
+        run: npm run validate
 
       - id: pages
         uses: actions/configure-pages@v5

@@ -1,11 +1,10 @@
 /**
- * The real edition: fetch → normalise → cluster → rank → material for the editor → draft →
- * validate. The editor only ever sees titles and snippets, never full articles; it cites stories
- * by cluster id and the pipeline turns those ids into the links it fetched.
+ * The real edition's machinery, with no model call: fetch → normalise → AI filter → cluster →
+ * rank → material for the editor (gather.ts); then draft → links by cluster id → checks →
+ * issue (publish-draft.ts). The editor only ever sees titles and snippets, never full articles.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import Anthropic from '@anthropic-ai/sdk';
 import type { Issue, IssueMeta, SourceRef } from '../src/lib/types';
 import { BUDGETS, type ValidationError } from '../src/lib/schema';
 import { draftToPages, materialCapacity, materialPages, type Draft, type Material, type MaterialCluster } from './draft';
@@ -43,15 +42,23 @@ interface Item {
   publishedAt: string;
   snippet: string;
   points?: number;
+  /** The story an aggregator item points at (used to merge duplicates; the link stays `url`). */
+  article?: string;
 }
 
 const TIMEOUT = 10_000;
 const MAX_AGE_H = 36;
 const UA = 'Mozilla/5.0 (compatible; DailyTokenBot/1.0; daily AI news digest)';
 
+/** Hosts reached after redirects, when different from the feed URL's own (the cloud allowlist needs them). */
+export const redirects = new Map<string, string>();
+
 async function get(url: string, accept = 'application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5'): Promise<string> {
   const res = await fetch(url, { headers: { 'user-agent': UA, accept }, signal: AbortSignal.timeout(TIMEOUT), redirect: 'follow' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const from = new URL(url).host;
+  const to = res.url ? new URL(res.url).host : from;
+  if (to !== from) redirects.set(from, to);
   return res.text();
 }
 
@@ -135,7 +142,10 @@ async function fetchHn(url: string, now: number) {
     .slice(0, 25)
     .map((h) => ({
       title: h.title!,
-      url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+      // Credit Hacker News with its own discussion page (that is what was fetched); the article
+      // URL only helps merge the item with other outlets' coverage of the same story.
+      url: `https://news.ycombinator.com/item?id=${h.objectID}`,
+      article: h.url || undefined,
       date: new Date(h.created_at).toISOString(),
       snippet: `${h.points} points and ${h.num_comments} comments on Hacker News. ${h.story_text ? strip(h.story_text) : ''}`.trim(),
       points: h.points,
@@ -198,6 +208,7 @@ async function fetchSource(def: SourceDef, now: number): Promise<FetchResult> {
           publishedAt: x.date,
           snippet: clip(x.snippet, 500),
           points: 'points' in x ? (x.points as number | undefined) : undefined,
+          article: 'article' in x ? (x.article as string | undefined) : undefined,
         }));
       return { def, items };
     } catch (err) {
@@ -222,7 +233,11 @@ const words = (t: string) =>
 const canon = (u: string) => {
   try {
     const x = new URL(u);
-    return `${x.hostname.replace(/^www\./, '')}${x.pathname.replace(/\/$/, '')}`;
+    // keep meaningful query parameters (news.ycombinator.com/item?id=…), drop tracking ones
+    for (const k of [...x.searchParams.keys()]) if (/^(utm_|fbclid|gclid|ref$|source$)/i.test(k)) x.searchParams.delete(k);
+    x.searchParams.sort();
+    const q = x.searchParams.toString();
+    return `${x.hostname.replace(/^www\./, '')}${x.pathname.replace(/\/$/, '')}${q ? `?${q}` : ''}`;
   } catch {
     return u;
   }
@@ -240,10 +255,11 @@ function cluster(items: Item[], now: number): Cluster[] {
   for (const it of items) {
     const w = words(it.title);
     const u = canon(it.url);
+    const keys = it.article ? [u, canon(it.article)] : [u];
     let best: (typeof groups)[number] | null = null;
     let bestSim = 0;
     for (const g of groups) {
-      if (g.urls.has(u)) {
+      if (keys.some((k) => g.urls.has(k))) {
         best = g;
         bestSim = 1;
         break;
@@ -258,9 +274,9 @@ function cluster(items: Item[], now: number): Cluster[] {
     }
     if (best) {
       best.items.push(it);
-      best.urls.add(u);
+      for (const k of keys) best.urls.add(k);
       for (const x of w) best.words.add(x);
-    } else groups.push({ items: [it], words: w, urls: new Set([u]) });
+    } else groups.push({ items: [it], words: w, urls: new Set(keys) });
   }
   return groups
     .map((g) => {
@@ -319,6 +335,7 @@ export async function gather(root: string, now = Date.now()) {
   console.log(`  fetching ${active.length} sources (${file.sources.length - active.length} disabled)…`);
   const results = await Promise.all(active.map((s) => fetchSource(s, now)));
   for (const r of results) console.log(`    ${r.error ? '✗' : '✓'} ${r.def.name.padEnd(22)} ${r.error ?? `${r.items.length} recent items`}`);
+  for (const [from, to] of redirects) console.log(`    note: ${from} redirects to ${to}`);
   writeFileSync(sourcesPath, `${JSON.stringify(file, null, 2)}\n`);
   const items = results.flatMap((r) => r.items);
   return { results, items, clusters: cluster(items, now) };
@@ -331,49 +348,4 @@ export function issueFromDraft(draft: Draft, material: Material, head: { date: s
   for (const w of warnings) console.warn(`  note: ${w}`);
   const meta: IssueMeta = { generatedAt: new Date().toISOString(), model: head.model, sourcesUsed: material.sourcesUsed, sourcesFailed: material.sourcesFailed, coverage };
   return { issue: { date: head.date, number: head.number, publishedAt: head.publishedAt, pages, graphics, meta }, errors: [] };
-}
-
-async function draftCall(client: Anthropic, model: string, system: string, schema: unknown, messages: Anthropic.Beta.Messages.BetaMessageParam[]) {
-  const stream = client.beta.messages.stream({
-    model,
-    max_tokens: 32000,
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    system,
-    output_config: { format: { type: 'json_schema', schema: schema as Record<string, unknown> } },
-    messages,
-  });
-  const msg = await stream.finalMessage();
-  if (msg.stop_reason === 'refusal') throw new Error('the model declined to write this edition');
-  if (msg.stop_reason === 'max_tokens') throw new Error('the draft was cut off (max_tokens)');
-  return { text: msg.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join(''), model: msg.model };
-}
-
-export async function buildIssue({ date, number, publishedAt, root }: { date: string; number: number; publishedAt: string; root: string }): Promise<Issue> {
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set (use --mock for a specimen issue)');
-  const model = process.env.DT_MODEL || 'claude-sonnet-5-5';
-  const material = await buildMaterial(root, date);
-  if (material.clusters.length < 8) throw new Error(`only ${material.clusters.length} distinct stories in the window; not enough to fill a paper`);
-  console.log(`  ${material.clusters.length} distinct stories in the window`);
-  const system = readFileSync(join(root, 'editor', 'EDITOR.md'), 'utf8');
-  const schema = JSON.parse(readFileSync(join(root, 'editor', 'draft.schema.json'), 'utf8'));
-  delete schema.$schema;
-  const client = new Anthropic();
-  const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [{ role: 'user', content: `material.json for ${date}:\n\n${JSON.stringify(material)}\n\nWrite the draft as JSON.` }];
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    console.log(`  writing the edition with ${model} (attempt ${attempt})…`);
-    const { text, model: used } = await draftCall(client, model, system, schema, messages);
-    let result: { issue: Issue | null; errors: ValidationError[] };
-    try {
-      result = issueFromDraft(JSON.parse(text) as Draft, material, { date, number, publishedAt, model: used });
-    } catch (e) {
-      result = { issue: null, errors: [{ path: 'json', message: e instanceof Error ? e.message : 'unparseable', kind: 'structure' }] };
-    }
-    if (result.issue) return result.issue;
-    console.warn(`  draft ${attempt} has ${result.errors.length} problems:\n${result.errors.map((e) => `    ${e.path}: ${e.message}`).join('\n')}`);
-    if (attempt === 2) throw new Error('the edition failed validation twice');
-    messages.push({ role: 'assistant', content: text });
-    messages.push({ role: 'user', content: `The layout desk found problems. Fix every one and return the complete corrected draft:\n${result.errors.map((e) => `- ${e.path}: ${e.message}`).join('\n')}` });
-  }
-  throw new Error('unreachable');
 }
