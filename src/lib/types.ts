@@ -3,31 +3,70 @@ export interface SourceRef {
   url: string;
 }
 
+/** A story: what happened and why it matters, in two or three sentences (the lead runs longer). */
 export interface Story {
   kicker?: string;
   headline: string;
   deck?: string;
-  byline?: string;
   /** Paragraphs separated by a blank line. */
   body: string;
   sources: SourceRef[];
 }
 
-export interface Brief {
-  headline: string;
-  body: string;
+/** A one-line update with its link. */
+export interface Update {
+  text: string;
   sources: SourceRef[];
 }
 
+/** A line in the front page's "Today in 60 seconds": points at where the story is printed. */
+export interface Sixty {
+  text: string;
+  page: number; // 1-based page the story is on
+}
+
+export interface NumberOfDay {
+  figure: string; // as printed, e.g. "$2.1bn" or "1M tokens"
+  label: string; // what it counts
+  context: string; // one sentence
+  sources: SourceRef[];
+}
+
+export interface Section {
+  stories: Story[];
+  updates: Update[];
+}
+
+export const SECTION_KEYS = ['models', 'products', 'policy', 'business', 'buzz', 'open'] as const;
+export type SectionKey = (typeof SECTION_KEYS)[number];
+
 export interface IssuePages {
-  front: { lead: Story; secondary: Story[]; briefs: Brief[] };
-  labs: { main: Story; secondary: Story[] };
-  research: { main: Story; notes: Story[] };
-  howItWorks: { feature: Story; tryIt: { title: string; steps: string[] } };
-  industry: { main: Story; secondary: Story[] };
-  community: { main: Story; overheard: Brief[] };
-  context: { features: Story[] };
-  back: { briefs: Brief[]; token: { term: string; pronunciation?: string; definition: string } };
+  front: { lead: Story; stories: Story[]; sixty: Sixty[] };
+  models: Section;
+  products: Section;
+  policy: Section;
+  business: Section;
+  buzz: Section;
+  open: Section;
+  quick: { updates: (Update & { section?: SectionKey })[]; number?: NumberOfDay };
+}
+
+/** Graphics are added by the data-graphics milestone; every figure comes from fetched text. */
+export interface Graphic {
+  kind: 'callout' | 'bars' | 'timeline' | 'grid' | 'meter' | 'flow';
+  title: string;
+  caption: string;
+  sources: SourceRef[];
+  data: unknown;
+}
+
+export interface Coverage {
+  /** Distinct stories in the day's window, after merging duplicates. */
+  candidates: number;
+  /** How many of them are printed (as a story or a one-line update). */
+  printed: number;
+  /** Left out, and why. */
+  omitted: { title: string; source: string; url: string; reason: string }[];
 }
 
 export interface IssueMeta {
@@ -35,6 +74,7 @@ export interface IssueMeta {
   model: string;
   sourcesUsed: { name: string; url: string; items: number }[];
   sourcesFailed: { name: string; reason: string }[];
+  coverage?: Coverage;
 }
 
 export interface Issue {
@@ -43,6 +83,7 @@ export interface Issue {
   publishedAt: string; // ISO instant of 05:00 IST on `date`
   mock?: boolean;
   pages: IssuePages;
+  graphics?: Partial<Record<PageKey, Graphic[]>>;
   meta: IssueMeta;
 }
 
@@ -53,17 +94,29 @@ export interface IndexEntry {
   headline: string;
 }
 
-export const PAGE_KEYS = ['front', 'labs', 'research', 'howItWorks', 'industry', 'community', 'context', 'back'] as const;
+export const PAGE_KEYS = ['front', 'models', 'products', 'policy', 'business', 'buzz', 'open', 'quick'] as const;
 export type PageKey = (typeof PAGE_KEYS)[number];
 export const PAGE_COUNT = PAGE_KEYS.length;
 
 export const PAGE_TITLES: Record<PageKey, string> = {
   front: 'Front Page',
-  labs: 'Labs & Models',
-  research: 'Research',
-  howItWorks: 'How It Works',
-  industry: 'Industry & Business',
-  community: 'Community Pulse',
-  context: 'Deep Context',
-  back: 'The Back Page',
+  models: 'Models & Labs',
+  products: 'Products & Features',
+  policy: 'Policy & Safety',
+  business: 'Business & Chips',
+  buzz: 'Buzz',
+  open: 'Open Source, Tools & Research',
+  quick: 'Quick Hits',
+};
+
+/** What belongs on each section page (shown under its title and given to the editor). */
+export const PAGE_SCOPE: Record<PageKey, string> = {
+  front: 'The biggest stories of the day',
+  models: 'Model releases and lab announcements',
+  products: 'New apps, features and updates to AI products',
+  policy: 'Regulation, courts, safety and security incidents',
+  business: 'Funding, deals, companies and hardware',
+  buzz: 'What people are talking about, controversies included',
+  open: 'Open releases, developer tools and notable results',
+  quick: 'Every remaining update · Number of the Day · Sources',
 };

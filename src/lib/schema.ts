@@ -1,19 +1,27 @@
-import type { Brief, Issue, IssuePages, Story } from './types';
+import { PAGE_TITLES, SECTION_KEYS, type Issue, type IssuePages, type SectionKey, type SourceRef, type Story, type Update } from './types';
 
-/** Word budgets per slot. The renderer is laid out for these; the generator validates against them. */
+/**
+ * Word budgets and page capacities. Stories say what happened and why it matters in two or
+ * three sentences; the lead runs to about 120 words; everything else is a one-line update.
+ * A page's load is its story words plus a fixed allowance per update line; the renderer is
+ * laid out to hold CAPACITY of load without shrinking type below a readable size.
+ */
 export const BUDGETS = {
-  front: { lead: 230, secondary: { count: 2, words: 110 }, briefs: { count: 4, words: 35 } },
-  labs: { main: 200, secondary: { count: 3, words: 110 } },
-  research: { main: 200, notes: { count: 3, words: 90 } },
-  howItWorks: { feature: 350, steps: { count: 3, words: 20 } },
-  industry: { main: 200, secondary: { count: 3, words: 100 } },
-  community: { main: 180, overheard: { count: 4, words: 50 } },
-  context: { features: { count: 3, words: 180 } },
-  back: { briefs: { count: 6, words: 40 }, token: 60 },
+  lead: { min: 80, max: 150 },
+  story: { min: 22, max: 80 },
+  update: { min: 5, max: 32 },
+  headline: { max: 14 },
+  deck: { max: 26 },
+  sixty: { min: 3, max: 10, words: 16 },
+  front: { stories: 4 },
+  numberContext: { max: 40 },
 } as const;
 
-export const MAX_OVER = 1.22; // hard ceiling relative to the budget
-export const MIN_UNDER = 0.5;
+export const UPDATE_LOAD = 20; // one update line costs about as much room as 20 words of story
+export const CAPACITY = {
+  section: 640, // per section page (2-6)
+  quick: 900, // page 8: updates only (plus the Number of the Day and credits, laid out separately)
+} as const;
 
 export const wordCount = (s: string) => (s.trim().match(/\S+/g) ?? []).length;
 
@@ -22,18 +30,18 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
 export interface ValidationError {
   path: string;
   message: string;
-  kind: 'structure' | 'length';
+  kind: 'structure' | 'length' | 'capacity';
 }
 
-function checkText(path: string, text: unknown, budget: number, errs: ValidationError[]) {
+function checkText(path: string, text: unknown, min: number, max: number, errs: ValidationError[]) {
   if (typeof text !== 'string' || !text.trim()) {
     errs.push({ path, message: 'missing text', kind: 'structure' });
     return;
   }
   if (EMOJI.test(text)) errs.push({ path, message: 'contains emoji', kind: 'structure' });
   const n = wordCount(text);
-  if (n > Math.ceil(budget * MAX_OVER)) errs.push({ path, message: `${n} words, budget ${budget} (max ${Math.ceil(budget * MAX_OVER)})`, kind: 'length' });
-  if (n < Math.floor(budget * MIN_UNDER)) errs.push({ path, message: `${n} words, budget ${budget} (min ${Math.floor(budget * MIN_UNDER)})`, kind: 'length' });
+  if (n > max) errs.push({ path, message: `${n} words (max ${max})`, kind: 'length' });
+  if (n < min) errs.push({ path, message: `${n} words (min ${min})`, kind: 'length' });
 }
 
 function checkSources(path: string, item: { sources?: unknown }, errs: ValidationError[]) {
@@ -49,80 +57,92 @@ function checkSources(path: string, item: { sources?: unknown }, errs: Validatio
   });
 }
 
-function checkStory(path: string, s: Story | undefined, budget: number, errs: ValidationError[]) {
+function checkStory(path: string, s: Story | undefined, min: number, max: number, errs: ValidationError[]) {
   if (!s || typeof s !== 'object') {
     errs.push({ path, message: 'missing story', kind: 'structure' });
     return;
   }
   if (typeof s.headline !== 'string' || !s.headline.trim()) errs.push({ path: `${path}.headline`, message: 'missing headline', kind: 'structure' });
-  else if (wordCount(s.headline) > 16) errs.push({ path: `${path}.headline`, message: 'headline longer than 16 words', kind: 'length' });
-  checkText(`${path}.body`, s.body, budget, errs);
+  else if (wordCount(s.headline) > BUDGETS.headline.max) errs.push({ path: `${path}.headline`, message: `headline longer than ${BUDGETS.headline.max} words`, kind: 'length' });
+  if (s.deck && wordCount(s.deck) > BUDGETS.deck.max) errs.push({ path: `${path}.deck`, message: `deck longer than ${BUDGETS.deck.max} words`, kind: 'length' });
+  checkText(`${path}.body`, s.body, min, max, errs);
   checkSources(path, s, errs);
 }
 
-function checkList<T>(path: string, list: T[] | undefined, count: number, errs: ValidationError[], each: (p: string, x: T) => void) {
-  if (!Array.isArray(list) || list.length !== count) {
-    errs.push({ path, message: `expected exactly ${count} items, got ${Array.isArray(list) ? list.length : 'none'}`, kind: 'structure' });
-    if (!Array.isArray(list)) return;
+function checkUpdate(path: string, u: Update | undefined, errs: ValidationError[]) {
+  if (!u || typeof u !== 'object') {
+    errs.push({ path, message: 'missing update', kind: 'structure' });
+    return;
   }
-  list.slice(0, count).forEach((x, i) => each(`${path}[${i}]`, x));
+  checkText(`${path}.text`, u.text, BUDGETS.update.min, BUDGETS.update.max, errs);
+  checkSources(path, u, errs);
 }
+
+/** Room a section's content needs, in words. */
+export const sectionLoad = (stories: Story[], updates: Update[]) => stories.reduce((a, s) => a + wordCount(s.body) + 8, 0) + updates.length * UPDATE_LOAD;
 
 /** Validates the editorial part of an issue. Returns [] when it is fit to print. */
 export function validatePages(p: IssuePages | undefined): ValidationError[] {
   const errs: ValidationError[] = [];
   if (!p || typeof p !== 'object') return [{ path: 'pages', message: 'missing', kind: 'structure' }];
-  const B = BUDGETS;
-  const brief = (budget: number) => (path: string, b: Brief) => checkStory(path, b as Story, budget, errs);
-  const story = (budget: number) => (path: string, s: Story) => checkStory(path, s, budget, errs);
 
-  checkStory('front.lead', p.front?.lead, B.front.lead, errs);
-  checkList('front.secondary', p.front?.secondary, B.front.secondary.count, errs, story(B.front.secondary.words));
-  checkList('front.briefs', p.front?.briefs, B.front.briefs.count, errs, brief(B.front.briefs.words));
-
-  checkStory('labs.main', p.labs?.main, B.labs.main, errs);
-  checkList('labs.secondary', p.labs?.secondary, B.labs.secondary.count, errs, story(B.labs.secondary.words));
-
-  checkStory('research.main', p.research?.main, B.research.main, errs);
-  checkList('research.notes', p.research?.notes, B.research.notes.count, errs, story(B.research.notes.words));
-
-  checkStory('howItWorks.feature', p.howItWorks?.feature, B.howItWorks.feature, errs);
-  if (!p.howItWorks?.tryIt || typeof p.howItWorks.tryIt.title !== 'string') {
-    errs.push({ path: 'howItWorks.tryIt', message: 'missing', kind: 'structure' });
-  } else {
-    checkList('howItWorks.tryIt.steps', p.howItWorks.tryIt.steps, B.howItWorks.steps.count, errs, (path, s) =>
-      checkText(path, s, B.howItWorks.steps.words, errs),
-    );
+  checkStory('front.lead', p.front?.lead, BUDGETS.lead.min, BUDGETS.lead.max, errs);
+  const fs = p.front?.stories;
+  if (!Array.isArray(fs)) errs.push({ path: 'front.stories', message: 'missing', kind: 'structure' });
+  else {
+    if (fs.length > BUDGETS.front.stories) errs.push({ path: 'front.stories', message: `${fs.length} stories; the front page holds ${BUDGETS.front.stories} besides the lead`, kind: 'capacity' });
+    fs.forEach((s, i) => checkStory(`front.stories[${i}]`, s, BUDGETS.story.min, BUDGETS.story.max, errs));
+  }
+  const sixty = p.front?.sixty;
+  if (!Array.isArray(sixty)) errs.push({ path: 'front.sixty', message: 'missing', kind: 'structure' });
+  else {
+    if (sixty.length > BUDGETS.sixty.max) errs.push({ path: 'front.sixty', message: `${sixty.length} lines (max ${BUDGETS.sixty.max})`, kind: 'capacity' });
+    sixty.forEach((l, i) => {
+      checkText(`front.sixty[${i}].text`, l?.text, 3, BUDGETS.sixty.words, errs);
+      if (!Number.isInteger(l?.page) || l.page < 1 || l.page > 8) errs.push({ path: `front.sixty[${i}].page`, message: 'page must be 1-8', kind: 'structure' });
+    });
   }
 
-  checkStory('industry.main', p.industry?.main, B.industry.main, errs);
-  checkList('industry.secondary', p.industry?.secondary, B.industry.secondary.count, errs, story(B.industry.secondary.words));
+  for (const key of SECTION_KEYS) {
+    const sec = p[key];
+    if (!sec || !Array.isArray(sec.stories) || !Array.isArray(sec.updates)) {
+      errs.push({ path: key, message: 'needs stories[] and updates[] (either may be empty)', kind: 'structure' });
+      continue;
+    }
+    sec.stories.forEach((s, i) => checkStory(`${key}.stories[${i}]`, s, BUDGETS.story.min, BUDGETS.story.max, errs));
+    sec.updates.forEach((u, i) => checkUpdate(`${key}.updates[${i}]`, u, errs));
+    const load = sectionLoad(sec.stories, sec.updates);
+    if (load > CAPACITY.section) {
+      errs.push({ path: key, message: `${PAGE_TITLES[key]} is over capacity (${load} of ${CAPACITY.section}): turn its smallest stories into one-line updates, or move updates to Quick Hits`, kind: 'capacity' });
+    }
+  }
 
-  checkStory('community.main', p.community?.main, B.community.main, errs);
-  checkList('community.overheard', p.community?.overheard, B.community.overheard.count, errs, brief(B.community.overheard.words));
-
-  checkList('context.features', p.context?.features, B.context.features.count, errs, story(B.context.features.words));
-
-  checkList('back.briefs', p.back?.briefs, B.back.briefs.count, errs, brief(B.back.briefs.words));
-  if (!p.back?.token || typeof p.back.token.term !== 'string') errs.push({ path: 'back.token', message: 'missing', kind: 'structure' });
-  else checkText('back.token.definition', p.back.token.definition, B.back.token, errs);
-
+  const q = p.quick;
+  if (!q || !Array.isArray(q.updates)) errs.push({ path: 'quick.updates', message: 'missing', kind: 'structure' });
+  else {
+    q.updates.forEach((u, i) => {
+      checkUpdate(`quick.updates[${i}]`, u, errs);
+      if (u?.section && !SECTION_KEYS.includes(u.section)) errs.push({ path: `quick.updates[${i}].section`, message: `unknown section "${u.section}"`, kind: 'structure' });
+    });
+    const load = q.updates.length * UPDATE_LOAD;
+    if (load > CAPACITY.quick) errs.push({ path: 'quick', message: `Quick Hits is over capacity (${q.updates.length} lines, max ${Math.floor(CAPACITY.quick / UPDATE_LOAD)}): the day does not fit in 8 pages`, kind: 'capacity' });
+  }
+  if (q?.number) {
+    const n = q.number;
+    if (!n.figure?.trim() || !n.label?.trim()) errs.push({ path: 'quick.number', message: 'needs figure and label', kind: 'structure' });
+    checkText('quick.number.context', n.context, 4, BUDGETS.numberContext.max, errs);
+    checkSources('quick.number', n, errs);
+  }
   return errs;
 }
 
-/** Every story-like item in page order (used for credits and for trimming). */
-export function allItems(p: IssuePages): (Story | Brief)[] {
-  return [
-    p.front.lead, ...p.front.secondary, ...p.front.briefs,
-    p.labs.main, ...p.labs.secondary,
-    p.research.main, ...p.research.notes,
-    p.howItWorks.feature,
-    p.industry.main, ...p.industry.secondary,
-    p.community.main, ...p.community.overheard,
-    ...p.context.features,
-    ...p.back.briefs,
-  ];
+/** Every printed item in page order (used for credits). */
+export function allItems(p: IssuePages): { sources: SourceRef[] }[] {
+  return [p.front.lead, ...p.front.stories, ...SECTION_KEYS.flatMap((k) => [...p[k].stories, ...p[k].updates]), ...p.quick.updates, ...(p.quick.number ? [p.quick.number] : [])];
 }
+
+/** How many distinct items are printed: stories plus updates (the 60-second lines point at them). */
+export const printedCount = (p: IssuePages) => 1 + p.front.stories.length + SECTION_KEYS.reduce((a, k) => a + p[k].stories.length + p[k].updates.length, 0) + p.quick.updates.length;
 
 /** Unique sources credited anywhere in the issue, with how many items cite each. */
 export function creditList(issue: Issue): { name: string; url: string; count: number }[] {
@@ -136,3 +156,5 @@ export function creditList(issue: Issue): { name: string; url: string; count: nu
   }
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
+
+export type { SectionKey };

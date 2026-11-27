@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Daily Token: editor's draft",
+  "description": "Written by the editor from editor/material.json. Cite clusters by id in refs; the pipeline attaches the links. kicker and deck may be empty strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["front", "models", "products", "policy", "business", "buzz", "open", "quick", "omitted"],
+  "$defs": {
+    "refs": { "type": "array", "items": { "type": "string" }, "description": "Cluster ids, e.g. [\"c4\", \"c17\"]" },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kicker", "headline", "deck", "body", "refs"],
+      "properties": {
+        "kicker": { "type": "string" },
+        "headline": { "type": "string" },
+        "deck": { "type": "string" },
+        "body": { "type": "string", "description": "2-3 sentences (lead about 120 words). Paragraphs separated by a blank line." },
+        "refs": { "$ref": "#/$defs/refs" }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "refs"],
+      "properties": { "text": { "type": "string" }, "refs": { "$ref": "#/$defs/refs" } }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stories", "updates"],
+      "properties": {
+        "stories": { "type": "array", "items": { "$ref": "#/$defs/story" } },
+        "updates": { "type": "array", "items": { "$ref": "#/$defs/update" } }
+      }
+    }
+  },
+  "properties": {
+    "front": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lead", "stories", "sixty"],
+      "properties": {
+        "lead": { "$ref": "#/$defs/story" },
+        "stories": { "type": "array", "items": { "$ref": "#/$defs/story" } },
+        "sixty": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "ref"],
+            "properties": { "text": { "type": "string" }, "ref": { "type": "string", "description": "A cluster id printed elsewhere in this draft" } }
+          }
+        }
+      }
+    },
+    "models": { "$ref": "#/$defs/section" },
+    "products": { "$ref": "#/$defs/section" },
+    "policy": { "$ref": "#/$defs/section" },
+    "business": { "$ref": "#/$defs/section" },
+    "buzz": { "$ref": "#/$defs/section" },
+    "open": { "$ref": "#/$defs/section" },
+    "quick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["updates", "number"],
+      "properties": {
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "refs", "section"],
+            "properties": {
+              "text": { "type": "string" },
+              "refs": { "$ref": "#/$defs/refs" },
+              "section": { "type": "string", "enum": ["models", "products", "policy", "business", "buzz", "open"] }
+            }
+          }
+        },
+        "number": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["figure", "label", "context", "refs"],
+              "properties": {
+                "figure": { "type": "string", "description": "Exactly as it appears in a cited headline or snippet" },
+                "label": { "type": "string" },
+                "context": { "type": "string" },
+                "refs": { "$ref": "#/$defs/refs" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "reason"],
+        "properties": { "ref": { "type": "string" }, "reason": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -70,7 +70,7 @@ async function main() {
     console.log(`The Daily Token: writing ${days} specimen issue(s), no API call.`);
     for (let i = days - 1; i >= 0; i--) {
       const d = addDays(date, -i);
-      index = write(buildMockIssue(d, numberFor(d, index)), index);
+      index = write(buildMockIssue(d, numberFor(d, index), { stress: flag('stress') }), index);
     }
     return;
   }

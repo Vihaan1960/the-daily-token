@@ -1,20 +1,18 @@
-import { createContext, memo, useContext, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { PAGE_COUNT, PAGE_KEYS, PAGE_TITLES, type Brief, type Issue, type PageKey, type SourceRef, type Story as StoryT } from '../lib/types';
-import { creditList } from '../lib/schema';
+import { createContext, memo, useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { PAGE_COUNT, PAGE_KEYS, PAGE_SCOPE, PAGE_TITLES, SECTION_KEYS, type Issue, type PageKey, type SectionKey, type SourceRef, type Story as StoryT, type Update } from '../lib/types';
+import { CAPACITY, creditList, sectionLoad } from '../lib/schema';
 import { longDate } from '../lib/time';
 import { fitText, hyphenate } from './fit';
-import { Plate, type Motif } from './Plate';
+import { GraphicSlot } from './Graphics';
+
+/**
+ * The printed page, 1100 × 1700. Eight templates over one data shape: a front page, six
+ * section pages (short stories, then one-line updates) and Quick Hits. Every text block has a
+ * fixed box; its type scale is fitted so the copy fills the box without overflowing, and a
+ * quiet day simply leaves the columns shorter.
+ */
 
 const FitCtx = createContext('');
-
-const CAPTIONS: Record<Motif, string> = {
-  ridgeline: 'The terrain of a long prompt: peaks where a model attends, valleys where it does not.',
-  network: 'Weights between layers, drawn heavier where the signal is stronger.',
-  orbits: 'An embedding space, flattened for print. Distances are not to scale.',
-  tokens: 'A request as the cache sees it. Hatched tokens are read from memory; dashed ones are paid for again.',
-  chart: 'Spend against capability, in the engraver’s units. The solid line is the one on the invoice.',
-  threads: 'The shape of a long discussion: one post, many replies, deepening indentation.',
-};
 
 function useFit<T extends HTMLElement>(slot: string, min: number, max: number, over: (el: T) => boolean, onDone?: (el: T, v: number) => void) {
   const ctx = useContext(FitCtx);
@@ -29,67 +27,48 @@ function useFit<T extends HTMLElement>(slot: string, min: number, max: number, o
   return ref;
 }
 
-function Sources({ sources }: { sources: SourceRef[] }) {
+const overflows = (el: HTMLElement) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+
+function Sources({ sources, inline }: { sources: SourceRef[]; inline?: boolean }) {
   if (!sources?.length) return null;
+  const links = sources.map((s, i) => (
+    <span key={s.name + i}>
+      <a href={s.url} target="_blank" rel="noopener noreferrer">
+        {s.name}
+      </a>
+      {i < sources.length - 1 ? ', ' : ''}
+    </span>
+  ));
+  return inline ? <span className="src src--inline">{links}</span> : <div className="src">Reported by: {links}</div>;
+}
+
+function Paras({ text, dropcap }: { text: string; dropcap?: boolean }) {
+  const paras = text.split(/\n\s*\n/).filter(Boolean);
   return (
-    <div className="src">
-      Reported by:{' '}
-      {sources.map((s, i) => (
-        <span key={s.name}>
-          <a href={s.url} target="_blank" rel="noopener noreferrer">
-            {s.name}
-          </a>
-          {i < sources.length - 1 ? ', ' : ''}
-        </span>
+    <div className={`body${dropcap ? ' body--dropcap' : ''}`}>
+      {paras.map((p, i) => (
+        <p key={i}>{hyphenate(p)}</p>
       ))}
     </div>
   );
 }
 
-interface StoryProps {
-  story: StoryT | Brief;
-  slot: string;
-  size?: 'l' | 'm' | 's' | 'xs';
-  cols?: number;
-  /** fill: box height is fixed, type scales to fill it. auto: natural height, shrinks only if squeezed. */
-  mode?: 'fill' | 'auto';
-  dropcap?: boolean;
-  italic?: boolean;
-  noHead?: boolean;
-  noByline?: boolean;
-  min?: number;
-  max?: number;
-}
-
-function Story({ story, slot, size = 'm', cols = 1, mode = 'fill', dropcap, italic, noHead, noByline, min = 0.82, max = 1.14 }: StoryProps) {
-  const full = story as StoryT;
-  const wrap = useRef<HTMLDivElement>(null);
-  const body = useFit<HTMLDivElement>(
-    slot,
-    min,
-    mode === 'fill' ? max : 1,
-    (el) => (mode === 'fill' ? el.scrollWidth > el.clientWidth + 1 : wrap.current!.scrollHeight > wrap.current!.clientHeight + 1),
-    (el, v) => {
-      if (mode === 'fill' && v >= max - 0.001) el.dataset.loose = '1';
-    },
-  );
-  const paras = story.body.split(/\n\s*\n/).filter(Boolean);
-  const Head = size === 'l' ? 'h2' : 'h3';
+function NewsStory({ story, size = 's' }: { story: StoryT; size?: 'm' | 's' }) {
   return (
-    <section className={`story story--${mode} story--${size}`}>
-      {full.kicker && <div className="kicker">{full.kicker}</div>}
-      {!noHead && <Head className={`hl hl--${size}${italic ? ' hl--it' : ''}`}>{story.headline}</Head>}
-      {!noHead && full.deck && <p className="deck">{full.deck}</p>}
-      {!noByline && full.byline && <div className="byline">{full.byline}</div>}
-      <div className="story__body" ref={wrap}>
-        <div className={`body${dropcap ? ' body--dropcap' : ''}`} ref={body} style={{ '--cols': cols } as CSSProperties}>
-          {paras.map((p, i) => (
-            <p key={i}>{hyphenate(p)}</p>
-          ))}
-        </div>
-      </div>
+    <section className={`news news--${size}`}>
+      {story.kicker && <div className="kicker">{story.kicker}</div>}
+      <h3 className="news__hl">{story.headline}</h3>
+      <Paras text={story.body} />
       <Sources sources={story.sources} />
     </section>
+  );
+}
+
+function UpdateLine({ update }: { update: Update }) {
+  return (
+    <li className="upd">
+      <span className="upd__text">{hyphenate(update.text)}</span> <Sources sources={update.sources} inline />
+    </li>
   );
 }
 
@@ -106,7 +85,7 @@ function Masthead({ issue }: { issue: Issue }) {
         </h1>
         <div className="ear ear--r">
           <b>Late Edition</b>
-          <span>Today, tokens plentiful, context limited. Tonight, scattered hallucinations. Tomorrow, a new model.</span>
+          <span>Everything that moved in AI since yesterday's paper.</span>
         </div>
       </div>
       <div className="dateline">
@@ -131,37 +110,6 @@ function Banner({ story }: { story: StoryT }) {
   );
 }
 
-const mainOf = (issue: Issue, key: PageKey): string => {
-  const p = issue.pages;
-  switch (key) {
-    case 'front': return p.front.lead.headline;
-    case 'labs': return p.labs.main.headline;
-    case 'research': return p.research.main.headline;
-    case 'howItWorks': return p.howItWorks.feature.headline;
-    case 'industry': return p.industry.main.headline;
-    case 'community': return p.community.main.headline;
-    case 'context': return p.context.features[0]?.headline ?? '';
-    case 'back': return `Token of the Day: ${p.back.token.term}`;
-  }
-};
-
-function Inside({ issue }: { issue: Issue }) {
-  return (
-    <aside className="inside">
-      <div className="inside__label">Inside</div>
-      <ol>
-        {PAGE_KEYS.slice(1).map((k, i) => (
-          <li key={k}>
-            <b>{PAGE_TITLES[k]}</b>
-            <span>{mainOf(issue, k)}</span>
-            <i>{i + 2}</i>
-          </li>
-        ))}
-      </ol>
-    </aside>
-  );
-}
-
 function Folio({ issue, index }: { issue: Issue; index: number }) {
   return (
     <div className="folio">
@@ -172,28 +120,27 @@ function Folio({ issue, index }: { issue: Issue; index: number }) {
   );
 }
 
-function SectionHead({ pageKey, sub }: { pageKey: PageKey; sub: string }) {
+function SectionHead({ pageKey }: { pageKey: PageKey }) {
   return (
     <div className="sect">
-      <h2 className="sect__title">{PAGE_TITLES[pageKey]}</h2>
-      <div className="sect__sub">{sub}</div>
+      <h2 className={`sect__title${PAGE_TITLES[pageKey].length > 18 ? ' sect__title--long' : ''}`}>{PAGE_TITLES[pageKey]}</h2>
+      <div className="sect__sub">{PAGE_SCOPE[pageKey]}</div>
     </div>
   );
 }
 
-function Row3({ items, slot, label }: { items: (StoryT | Brief)[]; slot: string; label?: string }) {
+/**
+ * Columns of copy in a fixed box. The type scale is fitted so everything fits; if it fits at
+ * the largest size the columns are balanced, so a short section reads as short, not as a gap.
+ */
+function Flow({ slot, cols = 3, min = 0.7, max = 1.12, className = '', children }: { slot: string; cols?: number; min?: number; max?: number; className?: string; children: ReactNode }) {
+  const ref = useFit<HTMLDivElement>(slot, min, max, overflows, (el, v) => {
+    if (v >= max - 0.001) el.dataset.loose = '1';
+    else delete el.dataset.loose;
+  });
   return (
-    <div className={`row3wrap${label ? ' row3wrap--labelled' : ''}`}>
-      {label && (
-        <div className="strip">
-          <span>{label}</span>
-        </div>
-      )}
-      <div className="row3">
-        {items.map((s, i) => (
-          <Story key={i} story={s} slot={`${slot}${i}`} size="s" mode="fill" italic={i === 1} />
-        ))}
-      </div>
+    <div className={`flow flow--${cols} ${className}`} ref={ref}>
+      {children}
     </div>
   );
 }
@@ -201,172 +148,120 @@ function Row3({ items, slot, label }: { items: (StoryT | Brief)[]; slot: string;
 /* ───────────────────────────── templates ───────────────────────────── */
 
 function Front({ issue }: { issue: Issue }) {
-  const { lead, secondary, briefs } = issue.pages.front;
+  const { lead, stories, sixty } = issue.pages.front;
+  const lower = useFit<HTMLDivElement>('lower', 0.72, 1.1, overflows);
   return (
     <>
       <Masthead issue={issue} />
       <Banner story={lead} />
       <div className="front__main">
         <div className="front__lead">
-          <Plate motif="ridgeline" seed={issue.date} caption={CAPTIONS.ridgeline} label="Plate I" className="plate--front" />
-          <Story story={lead} slot="lead" cols={3} mode="fill" noHead dropcap max={1.1} />
-          <Inside issue={issue} />
+          {lead.kicker && <div className="kicker">{lead.kicker}</div>}
+          <GraphicSlot issue={issue} page="front" />
+          <Flow slot="lead" cols={2} max={1.2} className="flow--lead">
+            <Paras text={lead.body} dropcap />
+            <Sources sources={lead.sources} />
+          </Flow>
         </div>
-        <div className="front__side">
-          {secondary.map((s, i) => (
-            <Story key={i} story={s} slot={`sec${i}`} size="s" mode="fill" italic={i === 1} noByline />
-          ))}
-        </div>
+        <aside className="sixty">
+          <div className="sixty__label">Today in 60 Seconds</div>
+          <ol>
+            {sixty.map((l, i) => (
+              <li key={i}>
+                <span>{l.text}</span>
+                <i>{l.page === 1 ? 'p. 1' : `p. ${l.page}`}</i>
+              </li>
+            ))}
+          </ol>
+        </aside>
       </div>
-      <section className="briefly">
-        <div className="briefly__label">
-          <span>Briefly</span>
-        </div>
-        <div className="briefly__grid">
-          {briefs.map((b, i) => (
-            <Story key={i} story={b} slot={`brief${i}`} size="xs" mode="fill" />
+      {stories.length > 0 && (
+        <div className={`front__lower front__lower--${stories.length}`} ref={lower}>
+          {stories.map((s, i) => (
+            <NewsStory key={i} story={s} />
           ))}
         </div>
-      </section>
+      )}
     </>
   );
 }
 
-function Labs({ issue }: { issue: Issue }) {
-  const { main, secondary } = issue.pages.labs;
-  return (
-    <div className="lay">
-      <div className="lay__grow">
-        <Story story={main} slot="main" size="l" cols={3} mode="auto" dropcap />
-        <Plate motif="network" seed={issue.date} shape="band" caption={CAPTIONS.network} label="Plate II" className="plate--flex" />
+function SectionPage({ issue, pageKey }: { issue: Issue; pageKey: SectionKey }) {
+  const { stories, updates } = issue.pages[pageKey];
+  if (!stories.length && !updates.length) {
+    return (
+      <div className="quiet">
+        <p>A quiet day for {PAGE_TITLES[pageKey].toLowerCase()}: nothing new was reported in the window.</p>
       </div>
-      <Row3 items={secondary} slot="sec" />
-    </div>
-  );
-}
-
-function Research({ issue }: { issue: Issue }) {
-  const { main, notes } = issue.pages.research;
+    );
+  }
+  // A light day reads better in two wide columns of larger type than as a strip across the top.
+  const light = sectionLoad(stories, updates) < CAPACITY.section * 0.45;
   return (
-    <div className="lay">
-      <div className="lay__grow">
-        <Plate motif="orbits" seed={issue.date} shape="band" caption={CAPTIONS.orbits} label="Plate III" className="plate--flex" />
-        <Story story={main} slot="main" size="l" cols={3} mode="auto" dropcap />
-      </div>
-      <Row3 items={notes} slot="note" label="Papers of Note" />
-    </div>
-  );
-}
-
-function HowItWorks({ issue }: { issue: Issue }) {
-  const { feature, tryIt } = issue.pages.howItWorks;
-  return (
-    <div className="lay lay--side">
-      <div className="lay__grow">
-        <Story story={feature} slot="feature" size="l" cols={3} mode="auto" dropcap min={0.78} />
-        <Plate motif="tokens" seed={issue.date} caption={CAPTIONS.tokens} label="Plate IV" className="plate--flex" />
-      </div>
-      <aside className="tryit">
-        <div className="tryit__label">Try It</div>
-        <h3 className="tryit__title">{tryIt.title}</h3>
-        <ol>
-          {tryIt.steps.map((s, i) => (
-            <li key={i}>
-              <span className="tryit__n">{i + 1}</span>
-              <p>{hyphenate(s)}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="tryit__foot">Clip and keep</div>
-      </aside>
-    </div>
-  );
-}
-
-function Industry({ issue }: { issue: Issue }) {
-  const { main, secondary } = issue.pages.industry;
-  return (
-    <div className="lay lay--cols">
-      <div className="lay__grow">
-        <Story story={main} slot="main" size="l" cols={2} mode="auto" dropcap />
-        <Plate motif="chart" seed={issue.date} caption={CAPTIONS.chart} label="Plate V" className="plate--flex" />
-      </div>
-      <div className="lay__stack">
-        {secondary.map((s, i) => (
-          <Story key={i} story={s} slot={`sec${i}`} size="s" mode="fill" italic={i === 1} />
+    <>
+      <GraphicSlot issue={issue} page={pageKey} />
+      <Flow slot="flow" cols={light ? 2 : 3} max={light ? 1.5 : 1.25}>
+        {stories.map((s, i) => (
+          <NewsStory key={i} story={s} size={i === 0 ? 'm' : 's'} />
         ))}
-      </div>
-    </div>
+        {updates.length > 0 && (
+          <section className="also">
+            <div className="also__label">Also Today</div>
+            <ul>
+              {updates.map((u, i) => (
+                <UpdateLine key={i} update={u} />
+              ))}
+            </ul>
+          </section>
+        )}
+      </Flow>
+    </>
   );
 }
 
-function Community({ issue }: { issue: Issue }) {
-  const { main, overheard } = issue.pages.community;
-  return (
-    <div className="lay lay--cols lay--flip">
-      <div className="lay__stack lay__stack--boxed">
-        <div className="strip">
-          <span>Overheard</span>
-        </div>
-        {overheard.map((s, i) => (
-          <Story key={i} story={s} slot={`over${i}`} size="xs" mode="fill" italic />
-        ))}
-      </div>
-      <div className="lay__grow">
-        <Plate motif="threads" seed={issue.date} caption={CAPTIONS.threads} label="Plate VI" className="plate--flex" />
-        <Story story={main} slot="main" size="l" cols={2} mode="auto" dropcap />
-      </div>
-    </div>
-  );
-}
-
-function Context({ issue }: { issue: Issue }) {
-  const motifs: Motif[] = ['orbits', 'chart', 'ridgeline'];
-  return (
-    <div className="lay lay--three">
-      {issue.pages.context.features.map((s, i) => {
-        const plate = <Plate key="p" motif={motifs[i % 3]} seed={`${issue.date}:ctx${i}`} shape="tall" className="plate--flex" />;
-        const story = <Story key="s" story={s} slot={`feat${i}`} size="m" mode="auto" dropcap />;
-        return (
-          <div className="lay__grow" key={i}>
-            {i === 1 ? [story, plate] : [plate, story]}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function Back({ issue }: { issue: Issue }) {
-  const { briefs, token } = issue.pages.back;
+function Quick({ issue }: { issue: Issue }) {
+  const { updates, number } = issue.pages.quick;
   const credits = creditList(issue);
-  const def = useFit<HTMLParagraphElement>('token', 0.7, 1.2, (el) => el.scrollHeight > el.clientHeight + 1);
   const generated = new Date(issue.meta.generatedAt);
+  const cov = issue.meta.coverage;
+  const groups = new Map<string, Update[]>();
+  for (const u of updates) {
+    const label = u.section ? PAGE_TITLES[u.section] : 'Elsewhere';
+    groups.set(label, [...(groups.get(label) ?? []), u]);
+  }
   return (
-    <div className="lay">
-      <div className="back__briefs">
-        {briefs.map((b, i) => (
-          <Story key={i} story={b} slot={`brief${i}`} size="s" mode="fill" italic={i % 3 === 1} />
+    <>
+      <GraphicSlot issue={issue} page="quick" />
+      <Flow slot="quick" max={1.1}>
+        {updates.length === 0 && <p className="quiet__inline">Every update of the day made it onto its section page.</p>}
+        {[...groups].map(([label, list]) => (
+          <section className="also also--group" key={label}>
+            <div className="also__label">{label}</div>
+            <ul>
+              {list.map((u, i) => (
+                <UpdateLine key={i} update={u} />
+              ))}
+            </ul>
+          </section>
         ))}
-      </div>
-      <div className="back__lower">
-        <section className="token">
-          <div className="strip">
-            <span>Token of the Day</span>
-          </div>
-          <div className="token__term">{token.term}</div>
-          {token.pronunciation && <div className="token__pron">/ {token.pronunciation} / &nbsp;noun</div>}
-          <p className="token__def" ref={def}>
-            {hyphenate(token.definition)}
-          </p>
-        </section>
+      </Flow>
+      <div className="quick__lower">
+        {number && (
+          <section className="nod">
+            <div className="strip">
+              <span>Number of the Day</span>
+            </div>
+            <div className="nod__figure">{number.figure}</div>
+            <div className="nod__label">{number.label}</div>
+            <p className="nod__ctx">{number.context}</p>
+            <Sources sources={number.sources} />
+          </section>
+        )}
         <section className="credits">
           <div className="strip">
             <span>Sources &amp; Credits</span>
           </div>
-          <p className="credits__note">
-            Every item in this edition is a paraphrase, written fresh from headlines and summaries published by the outlets below. Follow the links under each story for the original reporting, which deserves your click.
-          </p>
+          <p className="credits__note">Every item is a paraphrase written from the headlines and summaries these outlets published. Follow the links for the original reporting.</p>
           <ul className="credits__list">
             {credits.map((c) => (
               <li key={c.name}>
@@ -378,41 +273,19 @@ function Back({ issue }: { issue: Issue }) {
             ))}
           </ul>
           <p className="credits__colophon">
-            Composed {Number.isNaN(+generated) ? '' : generated.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })} IST · Set by {issue.meta.model}
-            {issue.meta.sourcesFailed.length > 0 && <> · Not reached today: {issue.meta.sourcesFailed.map((f) => f.name).join(', ')}</>}
-            {issue.mock && <> · Specimen copy: explanatory pieces, not reports of events</>}
+            Composed {Number.isNaN(+generated) ? '' : generated.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })} IST
+            {cov && <> · {cov.printed} of {cov.candidates} stories printed{cov.omitted.length ? `, ${cov.omitted.length} left out (logged)` : ''}</>}
+            {issue.meta.sourcesFailed.length > 0 && <> · Not reached: {issue.meta.sourcesFailed.map((f) => f.name).join(', ')}</>}
+            {issue.mock && <> · Specimen copy, not reports of real events</>}
           </p>
         </section>
       </div>
-    </div>
+    </>
   );
 }
 
-const SUBS: Record<PageKey, string> = {
-  front: '',
-  labs: 'OpenAI · Anthropic · Google DeepMind · Meta',
-  research: 'From the day’s papers on Hugging Face',
-  howItWorks: 'One idea, explained properly',
-  industry: 'Money, chips and contracts',
-  community: 'What builders argued about',
-  context: 'Import AI · The Batch · AI Explained',
-  back: 'Briefs · Token of the Day · Sources & Credits',
-};
-
-const TEMPLATES: Record<PageKey, (p: { issue: Issue }) => ReactNode> = {
-  front: Front,
-  labs: Labs,
-  research: Research,
-  howItWorks: HowItWorks,
-  industry: Industry,
-  community: Community,
-  context: Context,
-  back: Back,
-};
-
 export const Page = memo(function Page({ issue, index }: { issue: Issue; index: number }) {
   const key = PAGE_KEYS[Math.max(0, Math.min(PAGE_COUNT - 1, index))];
-  const Template = TEMPLATES[key];
   return (
     <article className={`page page--${key}${index % 2 ? ' page--odd' : ''}`} lang="en" data-page={index}>
       <div className="page__paper" />
@@ -421,13 +294,15 @@ export const Page = memo(function Page({ issue, index }: { issue: Issue; index: 
           {key !== 'front' && (
             <>
               <Folio issue={issue} index={index} />
-              <SectionHead pageKey={key} sub={SUBS[key]} />
+              <SectionHead pageKey={key} />
             </>
           )}
-          <Template issue={issue} />
+          {key === 'front' ? <Front issue={issue} /> : key === 'quick' ? <Quick issue={issue} /> : <SectionPage issue={issue} pageKey={key} />}
         </div>
       </FitCtx.Provider>
       <div className="page__wear" />
     </article>
   );
 });
+
+export { SECTION_KEYS };
