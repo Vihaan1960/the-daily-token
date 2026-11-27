@@ -266,3 +266,11 @@
 
 /* No native text selection or drag images anywhere on the desk (they swallow pointer events). */
 .desk a, .desk img, .desk svg, .reader *, .fold * { -webkit-user-drag: none; }
+
+/* turn prototype (#/proof/turn) */
+.turnproof { position: fixed; inset: 0; display: grid; place-items: center; background: var(--tx-wood), var(--c-walnutDeep); background-size: 900px; }
+.turnproof__status { position: fixed; left: 16px; top: 12px; color: var(--c-cream); font: 500 12px/1 var(--f-sans); letter-spacing: 0.18em; text-transform: uppercase; z-index: 2; }
+.turnproof__stage { position: relative; margin-left: 30vw; }
+.turnproof__src { position: absolute; inset: 0; }
+.turnproof__src > .page { position: absolute; inset: 0; }
+.turnproof__src > .page:first-child { visibility: hidden; }

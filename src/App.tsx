@@ -9,6 +9,7 @@ import { Desk } from './scene/Desk';
 import { Intro } from './scene/Intro';
 import { Proof } from './scene/Proof';
 import { Stacked } from './scene/Stacked';
+import { TurnProof } from './scene/TurnProof';
 
 interface Boot {
   status: 'loading' | 'ready' | 'error';
@@ -18,7 +19,7 @@ interface Boot {
 }
 
 const NARROW = '(max-width: 899px)';
-const proofMatch = () => /#\/proof\/(\d)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
+const proofMatch = () => /#\/proof\/(\d|turn)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
 
 /** Older editions that were never filed go straight to the drawer, marked unread. */
 function autoArchive(entries: IndexEntry[]) {
@@ -70,7 +71,7 @@ export function App() {
     return (
       <>
         <InkDefs />
-        {assets && proofIssue && <Proof issue={proofIssue} index={Number(proof[1])} zoom={proof[2] ? Number(proof[2]) : 1} />}
+        {assets && proofIssue && (proof[1] === 'turn' ? <TurnProof issue={proofIssue} /> : <Proof issue={proofIssue} index={Number(proof[1])} zoom={proof[2] ? Number(proof[2]) : 1} />)}
       </>
     );
   }
