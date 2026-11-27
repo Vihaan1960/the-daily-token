@@ -247,7 +247,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.folio__name { font: 400 25px/1 var(--f-black); letter-spacing: 0; text-transform: none; }
+.folio__name { font: 400 34px/1 var(--f-black); letter-spacing: 0.01em; text-transform: none; }
 .folio span:last-child { text-align: right; }
 .sect { text-align: center; padding: 20px 0 14px; border-bottom: 4px double currentColor; margin-bottom: 20px; }
 .sect__title { margin: 0; font: italic 800 64px/1 var(--f-head); letter-spacing: -0.015em; }

@@ -120,7 +120,7 @@ export function buildTextures(): Promise<void> {
 }
 
 const FONTS = [
-  '400 60px "UnifrakturMaguntia"',
+  '400 60px "Manufacturing Consent"',
   '700 30px "Playfair Display Variable"',
   '900 30px "Playfair Display Variable"',
   'italic 400 30px "Playfair Display Variable"',

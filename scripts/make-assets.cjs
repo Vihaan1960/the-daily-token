@@ -11,7 +11,7 @@ const { pathToFileURL } = require('node:url');
 const ROOT = path.join(__dirname, '..');
 const font = (p) => pathToFileURL(path.join(ROOT, 'node_modules', p)).href;
 const FACES = `
-@font-face { font-family: Black; src: url("${font('@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2')}"); }
+@font-face { font-family: Black; src: url("${font('@fontsource/manufacturing-consent/files/manufacturing-consent-latin-400-normal.woff2')}"); }
 @font-face { font-family: Head; font-weight: 400 900; src: url("${font('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2')}"); }
 @font-face { font-family: Sans; font-weight: 200 700; src: url("${font('@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2')}"); }
 `;
@@ -33,10 +33,11 @@ const ICON = (size) =>
   page(
     size,
     size,
-    `<div class="tile"><div class="t">T</div><i class="r1"></i><i class="r2"></i></div>`,
+    // A "DT" monogram, not a lone blackletter T (which would read as another paper's app icon).
+    `<div class="tile"><div class="t">DT</div><i class="r1"></i><i class="r2"></i></div>`,
     `
 .tile { position: absolute; inset: ${size * 0.06}px; border-radius: ${size * 0.2}px; background: ${grain}, radial-gradient(120% 90% at 40% 30%, #f4ecd9, ${PAPER} 55%, #d9cba8); box-shadow: inset 0 0 ${size * 0.06}px rgba(90, 60, 20, 0.35), 0 ${size * 0.02}px ${size * 0.04}px rgba(0,0,0,0.35); overflow: hidden; }
-.t { position: absolute; left: 0; right: 0; top: ${size * 0.07}px; text-align: center; font: ${size * 0.66}px/1 Black; color: ${INK}; }
+.t { position: absolute; left: 0; right: 0; top: ${size * 0.16}px; text-align: center; font: ${size * 0.47}px/1 Black; letter-spacing: -0.02em; color: ${INK}; }
 .r1, .r2 { position: absolute; left: ${size * 0.17}px; right: ${size * 0.17}px; background: ${INK}; }
 .r1 { bottom: ${size * 0.18}px; height: ${Math.max(2, size * 0.022)}px; }
 .r2 { bottom: ${size * 0.14}px; height: ${Math.max(1, size * 0.008)}px; background: ${OXBLOOD}; }

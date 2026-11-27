@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import '@fontsource/unifrakturmaguntia/400.css';
+import '@fontsource/manufacturing-consent/400.css';
 import '@fontsource-variable/playfair-display/index.css';
 import '@fontsource-variable/playfair-display/wght-italic.css';
 import '@fontsource-variable/source-serif-4/index.css';
