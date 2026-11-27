@@ -1,6 +1,6 @@
 {
-  "issuesBaseUrl": "",
-  "siteUrl": "",
+  "issuesBaseUrl": "https://vihaan1960.github.io/the-daily-token/",
+  "siteUrl": "https://vihaan1960.github.io/the-daily-token/",
   "launchDate": "2026-11-07",
   "_help": "Set issuesBaseUrl and siteUrl to your deployed site, e.g. https://YOUR_USER.github.io/the-daily-token/ . Leave empty to read the issues bundled with the app. The ISSUES_BASE_URL environment variable overrides issuesBaseUrl."
 }
