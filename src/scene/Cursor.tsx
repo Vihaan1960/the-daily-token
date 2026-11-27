@@ -47,6 +47,11 @@ export function Cursor() {
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerdown', down);
     window.addEventListener('pointerup', up);
+    // Never leave the ring stuck "pressed": a cancelled pointer, a native drag or losing focus all release it.
+    const release = ['pointercancel', 'dragend', 'blur'] as const;
+    release.forEach((n) => window.addEventListener(n, up));
+    const noDrag = (e: DragEvent) => e.preventDefault();
+    window.addEventListener('dragstart', noDrag);
     document.documentElement.addEventListener('mouseleave', leave);
     document.documentElement.addEventListener('mouseenter', enter);
     return () => {
@@ -54,6 +59,8 @@ export function Cursor() {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up);
+      release.forEach((n) => window.removeEventListener(n, up));
+      window.removeEventListener('dragstart', noDrag);
       document.documentElement.removeEventListener('mouseleave', leave);
       document.documentElement.removeEventListener('mouseenter', enter);
       document.documentElement.classList.remove('has-cursor');

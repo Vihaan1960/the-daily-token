@@ -147,6 +147,40 @@ function createWindow() {
   void win.loadFile(path.join(DIST, 'index.html'));
   win.on('closed', () => (win = null));
 
+  // `DT_DRIVE=scripts/drive/turn.cjs npm run electron`: run a test script that sends real
+  // (native) mouse and key input to the window and saves screenshots, then exit.
+  if (process.env.DT_DRIVE) {
+    win.webContents.once('did-finish-load', async () => {
+      const shots = path.join(ROOT, 'Claude outputs', 'shots');
+      fs.mkdirSync(shots, { recursive: true });
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const wc = win.webContents;
+      const t = {
+        win,
+        wait,
+        js: (code) => wc.executeJavaScript(code),
+        shot: async (name) => {
+          const img = await wc.capturePage();
+          fs.writeFileSync(path.join(shots, `${name}.png`), img.toPNG());
+          console.log(`DRIVE shot ${name}.png`);
+        },
+        mouse: (type, x, y, extra = {}) => wc.sendInputEvent({ type, x: Math.round(x), y: Math.round(y), button: 'left', clickCount: 1, ...extra }),
+        key: (keyCode) => {
+          wc.sendInputEvent({ type: 'keyDown', keyCode });
+          wc.sendInputEvent({ type: 'keyUp', keyCode });
+        },
+        log: (...a) => console.log('DRIVE', ...a),
+      };
+      try {
+        await require(path.resolve(ROOT, process.env.DT_DRIVE))(t);
+        app.exit(0);
+      } catch (err) {
+        console.error('DRIVE failed', err);
+        app.exit(1);
+      }
+    });
+  }
+
   // `DT_SMOKE=1 npm run electron`: load, check the desk rendered with an edition, print, exit.
   if (process.env.DT_SMOKE) {
     win.webContents.once('did-finish-load', () => {

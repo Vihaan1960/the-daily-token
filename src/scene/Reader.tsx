@@ -185,10 +185,39 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
 
   useEffect(() => () => void s.current.tween?.kill(), []);
 
+  /*
+   * Dragging. pointerdown always calls preventDefault: otherwise a press on a source link or on
+   * text starts Chromium's native drag (a ghost image of the text), which swallows every pointer
+   * event until it ends and leaves the page and the ring cursor frozen. A plain click still
+   * reaches links, because click is not cancelled by preventing pointerdown.
+   * Moves are applied once per animation frame, however many pointer events arrive.
+   */
+  const frame = useRef(0);
+  const pending = useRef<number | null>(null);
+
+  const applyMove = () => {
+    frame.current = 0;
+    const st = s.current;
+    const drag = st.drag;
+    const x = pending.current;
+    pending.current = null;
+    if (!drag?.active || x == null) return;
+    const dx = (x - drag.x0) / drag.scale;
+    drag.moved = true;
+    const p = clamp01(drag.base - dx / (PAGE_W * 0.82));
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.t) / 1000;
+    drag.v = drag.v * 0.6 + ((p - st.p) / dt) * 0.4;
+    drag.t = now;
+    publish(drag.leaf, p, drag.v);
+  };
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0 || props.current.locked) return;
-    if ((e.target as Element).closest('a')) return;
+    e.preventDefault();
+    window.getSelection()?.removeAllRanges();
     const st = s.current;
+    st.swallowClick = false;
     const rect = el.current!.getBoundingClientRect();
     const drag = { id: e.pointerId, x0: e.clientX, scale: rect.width / PAGE_W, base: 0, leaf: -1, active: false, v: 0, t: performance.now(), moved: false };
     if (st.tween) {
@@ -199,15 +228,24 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       drag.base = st.p;
     }
     st.drag = drag;
-    el.current!.setPointerCapture(e.pointerId);
+    if (drag.active) capture(e.pointerId);
+  };
+
+  // Capture only once a drag has begun: a captured pointer's click goes to the reader, not the link.
+  const capture = (id: number) => {
+    try {
+      el.current!.setPointerCapture(id);
+    } catch {
+      /* pointer already gone */
+    }
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
     const st = s.current;
     const drag = st.drag;
     if (!drag || drag.id !== e.pointerId) return;
-    const dx = (e.clientX - drag.x0) / drag.scale;
     if (!drag.active) {
+      const dx = (e.clientX - drag.x0) / drag.scale;
       if (Math.abs(dx) < 6) return;
       unpeek();
       if (dx < 0 && st.index < PAGE_COUNT - 1) {
@@ -221,25 +259,42 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
         return;
       }
       drag.active = true;
+      capture(e.pointerId);
       drag.x0 = e.clientX;
+      drag.t = performance.now();
+      st.swallowClick = true; // a drag that starts on a link must not open it
       play('rustle');
       return;
     }
-    drag.moved = true;
-    const p = clamp01(drag.base - dx / (PAGE_W * 0.82));
-    const now = performance.now();
-    const dt = Math.max(1, now - drag.t) / 1000;
-    drag.v = drag.v * 0.6 + ((p - st.p) / dt) * 0.4;
-    drag.t = now;
-    publish(drag.leaf, p, drag.v);
+    pending.current = e.clientX;
+    if (!frame.current) frame.current = requestAnimationFrame(applyMove);
+  };
+
+  /** Lets go of a drag: flick speed decides, otherwise whichever side is nearer. */
+  const release = (cancelled: boolean) => {
+    const st = s.current;
+    const drag = st.drag;
+    if (!drag) return;
+    if (frame.current) {
+      cancelAnimationFrame(frame.current);
+      applyMove();
+    }
+    st.drag = null;
+    if (!drag.active || drag.leaf < 0) return;
+    const stale = cancelled || performance.now() - drag.t > 120;
+    const v = stale ? 0 : drag.v;
+    const to = v > 1.4 ? 1 : v < -1.4 ? 0 : st.p > 0.5 ? 1 : 0;
+    if (to === 1 && !cancelled) play('turn');
+    animate(drag.leaf, st.p, to, v || (to - st.p) * 3);
   };
 
   const onPointerUp = (e: React.PointerEvent) => {
     const st = s.current;
     const drag = st.drag;
     if (!drag || drag.id !== e.pointerId) return;
-    st.drag = null;
     if (!drag.active) {
+      st.drag = null;
+      if ((e.target as Element).closest('a')) return; // the click opens the link
       // A plain click: the outer eighth of the page turns it.
       const rect = el.current!.getBoundingClientRect();
       const rel = (e.clientX - rect.left) / rect.width;
@@ -247,13 +302,23 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       else if (rel < 0.125) turn(-1);
       return;
     }
-    st.swallowClick = drag.moved;
-    const stale = performance.now() - drag.t > 120;
-    const v = stale ? 0 : drag.v;
-    const to = v > 0.7 ? 1 : v < -0.7 ? 0 : st.p > 0.5 ? 1 : 0;
-    if (to === 1) play('turn');
-    animate(drag.leaf, st.p, to, v || (to - st.p) * 3);
+    release(false);
   };
+
+  // Cancelled pointers and lost capture (alt-tab, a system dialog) always settle the page.
+  const onPointerCancel = (e: React.PointerEvent) => {
+    if (s.current.drag?.id === e.pointerId) release(true);
+  };
+
+  useEffect(() => {
+    const settle = () => release(true);
+    window.addEventListener('blur', settle);
+    return () => {
+      window.removeEventListener('blur', settle);
+      cancelAnimationFrame(frame.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const peek = (dir: 1 | -1, on: boolean) => {
     const st = s.current;
@@ -286,7 +351,9 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
+      onPointerCancel={onPointerCancel}
+      onLostPointerCapture={onPointerCancel}
+      onDragStart={(e) => e.preventDefault()}
       onClickCapture={(e) => {
         if (s.current.swallowClick) {
           s.current.swallowClick = false;

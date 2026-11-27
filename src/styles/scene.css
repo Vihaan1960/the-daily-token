@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    The desk. `.world` is everything the camera sees; it slides up to reveal the drawer.
    ───────────────────────────────────────────────────────────────────────────── */
-.desk { position: fixed; inset: 0; overflow: hidden; background: var(--c-walnutDeep); transform-origin: 50% 46%; }
+.desk { position: fixed; inset: 0; overflow: hidden; -webkit-user-select: none; user-select: none; background: var(--c-walnutDeep); transform-origin: 50% 46%; }
 .world { position: absolute; inset: 0; }
 
 .surface { position: absolute; inset: 0; overflow: hidden; }
@@ -263,3 +263,6 @@
 .reduced-motion .wisp { animation: none; opacity: 0.3; }
 .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { transition-duration: 0.12s !important; }
 .reduced-motion .card { animation: none; }
+
+/* No native text selection or drag images anywhere on the desk (they swallow pointer events). */
+.desk a, .desk img, .desk svg, .reader *, .fold * { -webkit-user-drag: none; }
