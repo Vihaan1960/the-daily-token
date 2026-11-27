@@ -61,4 +61,4 @@ Never cut: paper realism, the unfold, the coffee, the archive.
 - [x] 5. Data graphics, every figure verified against fetched text
 - [x] 6. Seven new feeds, AI filter, failing sources disabled with reasons
 - [x] 7. Reading card, title-first fold, cleaner inner pages, hints off the page, ragged-right text
-- [ ] 8. Cloud-routine publishing: gather / publish-draft / validate done, workflow and TASK.md written; GitHub push, routine creation and first run wait on the owner
+- [ ] 8. Cloud-routine publishing: gather / publish-draft / validate, publish-only workflow, TASK.md, public repo and Pages live (github.com/Vihaan1960/the-daily-token), installer rebuilt. Waiting on the owner: create the routine, Run now, check the first edition together
