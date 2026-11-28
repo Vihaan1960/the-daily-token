@@ -9,7 +9,7 @@ export function GraphicSlot({ issue, page }: { issue: Issue; page: PageKey }) {
   const g = issue.graphics?.[page];
   if (!g) return null;
   return (
-    <figure className={`gfx gfx--${g.kind} gfx--on-${page}`}>
+    <figure className={`gfx gfx--${g.kind} gfx--on-${page}`} data-story={`gfx:${page}`}>
       <div className="gfx__title">{g.title}</div>
       <div className="gfx__body">
         <Body g={g} />
@@ -23,9 +23,7 @@ export function GraphicSlot({ issue, page }: { issue: Issue; page: PageKey }) {
             <b>Source:</b>{' '}
             {g.sources.map((s, i) => (
               <span key={s.name}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.name}
-                </a>
+                <span className="srcname">{s.name}</span>
                 {i < g.sources.length - 1 ? ', ' : ''}
               </span>
             ))}

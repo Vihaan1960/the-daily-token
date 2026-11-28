@@ -26,6 +26,8 @@ const config = readConfig();
 // Test runs (DT_DRIVE / DT_SMOKE) get their own data folder: they never touch the installed
 // app's saved state, and they can run while the installed app is open.
 if (process.env.DT_DRIVE || process.env.DT_SMOKE) app.setPath('userData', path.join(require('node:os').tmpdir(), 'daily-token-test'));
+// In test runs, record attempts to open the system browser instead of opening it.
+if (process.env.DT_DRIVE) shell.openExternal = async (url) => console.log('DRIVE external-open', url);
 const withSlash = (u) => (u && !u.endsWith('/') ? `${u}/` : u || '');
 const ISSUES_BASE = withSlash(process.env.ISSUES_BASE_URL || config.issuesBaseUrl || '');
 const SITE_URL = withSlash(config.siteUrl || ISSUES_BASE);

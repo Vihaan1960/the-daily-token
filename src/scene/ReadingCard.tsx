@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { PAGE_KEYS, PAGE_TITLES, SECTION_KEYS, type Issue, type SectionKey, type SourceRef } from '../lib/types';
 import { longDate } from '../lib/time';
+import { creditList } from '../lib/schema';
 
 /**
  * A story, opened large. Stories on the page carry `data-story` addresses:
@@ -13,12 +14,34 @@ export interface CardContent {
   deck?: string;
   body: string;
   sources: SourceRef[];
+  /** Sources set as a list (graphics, Sources & Credits) rather than a "Reported by" line. */
+  list?: { name: string; url: string; note?: string }[];
 }
 
 export function resolveStory(issue: Issue, path: string): CardContent | null {
   const [page, kind, n] = path.split(':');
   const i = Number(n);
   const p = issue.pages;
+  if (page === 'gfx') {
+    const g = issue.graphics?.[kind as keyof NonNullable<Issue['graphics']>];
+    if (!g) return null;
+    return {
+      section: `${PAGE_TITLES[kind as keyof typeof PAGE_TITLES] ?? ''} · Graphic`,
+      headline: g.title,
+      body: g.computed ? `${g.caption} Counted by The Daily Token from today's feeds; the stories it counts link to their sources in their own cards.` : g.caption,
+      sources: g.sources,
+    };
+  }
+  if (page === 'quick' && kind === 'credits') {
+    const credits = creditList(issue);
+    return {
+      section: 'Sources & Credits',
+      headline: 'Where today’s paper came from',
+      body: 'Every item is a paraphrase written from the headlines and summaries these outlets published. Follow the links for the original reporting.',
+      sources: [],
+      list: credits.map((c) => ({ name: c.name, url: c.url, note: `${c.count} item${c.count === 1 ? '' : 's'}` })),
+    };
+  }
   const title = PAGE_KEYS.includes(page as never) ? PAGE_TITLES[page as keyof typeof PAGE_TITLES] : '';
   if (page === 'front') {
     const s = kind === 'lead' ? p.front.lead : p.front.stories[i];
@@ -67,6 +90,18 @@ export function ReadingCard({ issue, path, onClose }: { issue: Issue; path: stri
             <p key={i}>{p}</p>
           ))}
         </div>
+        {c.list && (
+          <ul className="rcard__list">
+            {c.list.map((s) => (
+              <li key={s.name}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.name}
+                </a>
+                {s.note && <i>{s.note}</i>}
+              </li>
+            ))}
+          </ul>
+        )}
         {c.sources.length > 0 && (
           <footer className="rcard__src">
             Reported by{' '}

@@ -33,9 +33,7 @@ function Sources({ sources, inline }: { sources: SourceRef[]; inline?: boolean }
   if (!sources?.length) return null;
   const links = sources.map((s, i) => (
     <span key={s.name + i}>
-      <a href={s.url} target="_blank" rel="noopener noreferrer">
-        {s.name}
-      </a>
+      <span className="srcname">{s.name}</span>
       {i < sources.length - 1 ? ', ' : ''}
     </span>
   ));
@@ -101,7 +99,7 @@ function Masthead({ issue }: { issue: Issue }) {
 function Banner({ story }: { story: StoryT }) {
   const h = useFit<HTMLHeadingElement>('banner', 0.5, 1.5, (el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
   return (
-    <div className="banner">
+    <div className="banner" data-story="front:lead">
       <h2 className="banner__hl" ref={h}>
         {story.headline}
       </h2>
@@ -267,7 +265,7 @@ function Quick({ issue }: { issue: Issue }) {
             <Sources sources={number.sources} />
           </section>
         )}
-        <section className="credits">
+        <section className="credits" data-story="quick:credits">
           <div className="strip">
             <span>Sources &amp; Credits</span>
           </div>
@@ -275,9 +273,7 @@ function Quick({ issue }: { issue: Issue }) {
           <ul className="credits__list">
             {credits.map((c) => (
               <li key={c.name}>
-                <a href={c.url} target="_blank" rel="noopener noreferrer">
-                  {c.name}
-                </a>
+                <span className="srcname">{c.name}</span>
                 <i>{c.count}</i>
               </li>
             ))}

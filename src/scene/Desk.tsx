@@ -521,7 +521,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
                   aria-label={unfolded ? undefined : 'Folded newspaper. Scroll, or press Enter, to unfold it.'}
                 >
                   <Fold key={`f${date}`} ref={fold} issue={onDesk.issue} index={foldIndex} hidden={unfolded} />
-                  <Reader key={`r${date}`} ref={reader} issue={onDesk.issue} hidden={!unfolded} locked={zoomed || busy || !!card} crisp={zoomed} onIndex={onIndex} onZoom={onZoom} onStory={onStory} />
+                  <Reader key={`r${date}`} ref={reader} issue={onDesk.issue} hidden={!unfolded} locked={busy || !!card} crisp={zoomed} onIndex={onIndex} onZoom={onZoom} onStory={onStory} />
                 </div>
               </>
             )}

@@ -249,7 +249,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
 
   const turn = (dir: 1 | -1) => {
     const st = s.current;
-    if (st.tween || st.drag?.active || props.current.locked) return;
+    if (st.tween || st.drag?.active || props.current.locked || crispRef.current) return; // no turning while zoomed
     st.grab = 0.62;
     if (dir > 0 && st.index < PAGE_COUNT - 1) {
       play('turn');
@@ -421,6 +421,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     if (!drag.active) {
       const dx = (e.clientX - drag.x0) / drag.scale;
       if (Math.abs(dx) < 6) return;
+      if (crispRef.current) return; // zoomed: moving the pointer pans, it never turns
       if (dx < 0 && st.index < PAGE_COUNT - 1) {
         drag.leaf = st.index;
         drag.base = 0;
@@ -472,12 +473,13 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       // after a beat, so that a double-click can still zoom instead.
       const rect = el.current!.getBoundingClientRect();
       const rel = (e.clientX - rect.left) / rect.width;
-      if (rel > 0.875) turn(1);
-      else if (rel < 0.125) turn(-1);
+      // (zoomed in, the page edges are not turn zones: any click on a story reads it)
+      if (rel > 0.875 && !crispRef.current) turn(1);
+      else if (rel < 0.125 && !crispRef.current) turn(-1);
       else {
         const story = (e.target as Element).closest<HTMLElement>('.leaf [data-story]')?.dataset.story;
         clearTimeout(storyTimer.current);
-        if (story && props.current.onStory && !crispRef.current) storyTimer.current = window.setTimeout(() => props.current.onStory?.(story), 240);
+        if (story && props.current.onStory) storyTimer.current = window.setTimeout(() => props.current.onStory?.(story), 240);
       }
       return;
     }

@@ -4,6 +4,7 @@ import { loadIssue } from '../lib/issues';
 import { longDate } from '../lib/time';
 import { PAGE_H, PAGE_W } from '../tokens';
 import { Page } from '../paper/Page';
+import { ReadingCard } from './ReadingCard';
 
 /**
  * Narrow screens: no desk choreography, just the paper. Pages are stacked and scaled to the
@@ -15,6 +16,7 @@ export function Stacked({ entries, initialDate, error }: { entries: IndexEntry[]
   const [failed, setFailed] = useState(false);
   const [width, setWidth] = useState(() => Math.min(window.innerWidth - 20, 760));
   const [shown, setShown] = useState(1);
+  const [card, setCard] = useState<string | null>(null);
 
   useEffect(() => {
     if (!date && entries[0]) setDate(entries[0].date);
@@ -44,7 +46,15 @@ export function Stacked({ entries, initialDate, error }: { entries: IndexEntry[]
 
   const scale = width / PAGE_W;
   return (
-    <main className="stacked">
+    <main
+      className="stacked"
+      onClick={(e) => {
+        const story = (e.target as Element).closest<HTMLElement>('.stacked__sheet [data-story]')?.dataset.story;
+        if (story) setCard(story);
+      }}
+      onKeyDown={(e) => e.key === 'Escape' && setCard(null)}
+    >
+      {card && issue && <ReadingCard issue={issue} path={card} onClose={() => setCard(null)} />}
       <header className="stacked__head">
         <div className="stacked__name">The Daily Token</div>
         {entries.length > 0 && (
