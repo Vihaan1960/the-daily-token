@@ -120,10 +120,33 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
 
   const usesGl = (k: number) => !prefersReducedMotion() && bitmaps.current.has(k) && !!renderer();
 
+  /*
+   * The live page and its bitmap trade places twice per turn. Text drawn inside an image comes
+   * out a hair heavier than live text, so neither swap is a cut: the bitmap fades in over the
+   * still-flat page as a turn begins, and fades out over the live page as it ends.
+   */
+  const FADE_IN = 120;
+  const FADE_OUT = 150;
+  const fadeTimer = useRef(0);
+  const fadeInUntil = useRef(0);
+  const fade = (c: HTMLCanvasElement, to: 0 | 1, ms: number) => {
+    c.style.transition = 'none';
+    if (to === 1) c.style.opacity = '0';
+    void c.offsetWidth;
+    c.style.transition = `opacity ${ms}ms linear`;
+    c.style.opacity = String(to);
+  };
+
   const hideCurl = () => {
     if (glLeaf.current < 0) return;
     glLeaf.current = -1;
-    if (curlEl.current) curlEl.current.style.visibility = 'hidden';
+    const c = curlEl.current;
+    if (!c) return;
+    clearTimeout(fadeTimer.current);
+    fade(c, 0, FADE_OUT);
+    fadeTimer.current = window.setTimeout(() => {
+      if (glLeaf.current < 0) c.style.visibility = 'hidden';
+    }, FADE_OUT + 20);
   };
 
   const drawGl = (k: number, P: number) => {
@@ -134,11 +157,22 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       const rect = el.current!.getBoundingClientRect();
       r.resize((rect.width / PAGE_W) * Math.min(2, window.devicePixelRatio || 1));
       glLeaf.current = k;
-      curlEl.current!.style.visibility = 'visible';
+      clearTimeout(fadeTimer.current);
+      const c = curlEl.current!;
+      c.style.visibility = 'visible';
+      fade(c, 1, prefersReducedMotion() ? 0 : FADE_IN);
+      fadeInUntil.current = performance.now() + FADE_IN;
       e.clip.style.transform = e.page.style.transform = '';
       e.edge.style.opacity = e.fold.style.opacity = e.cast.style.opacity = '0';
     }
-    e.root.style.visibility = 'hidden';
+    // the live page stays under the fading-in bitmap, then gives way to it
+    if (performance.now() >= fadeInUntil.current) e.root.style.visibility = 'hidden';
+    else {
+      const root = e.root;
+      window.setTimeout(() => {
+        if (glLeaf.current === k) root.style.visibility = 'hidden';
+      }, fadeInUntil.current - performance.now() + 5);
+    }
     r.clear();
     const front = bitmaps.current.get(k)!;
     if (P <= TURN) {
