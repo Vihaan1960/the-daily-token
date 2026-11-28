@@ -74,8 +74,7 @@ function texture(name: string): Promise<HTMLImageElement | null> {
  * page only, ageing (mirrored on odd pages like .page--odd).
  */
 async function paintPaper(ctx: CanvasRenderingContext2D, page: HTMLElement) {
-  const [paper, aging] = await Promise.all([texture('--tx-paper'), texture('--tx-aging')]);
-  const front = page.classList.contains('page--front');
+  const paper = await texture('--tx-paper');
   const paperLayer = page.querySelector<HTMLElement>('.page__paper');
   ctx.save();
   if (page.classList.contains('page--odd')) {
@@ -89,12 +88,11 @@ async function paintPaper(ctx: CanvasRenderingContext2D, page: HTMLElement) {
     ctx.fillStyle = ctx.createPattern(paper, 'repeat')!;
     ctx.fillRect(0, 0, PAGE_W, PAGE_H);
   }
-  if (aging && front) ctx.drawImage(aging, 0, 0, PAGE_W, PAGE_H);
   ctx.globalAlpha = 1;
   ctx.restore();
 }
 
-export const prepareRaster = () => Promise.all([collectCss(), collectVars(), texture('--tx-paper'), texture('--tx-aging'), texture('--tx-speck')]).then(() => undefined);
+export const prepareRaster = () => Promise.all([collectCss(), collectVars(), texture('--tx-paper'), texture('--tx-speck')]).then(() => undefined);
 
 /**
  * Renders a laid-out `.page` element to a canvas of PAGE_W×PAGE_H × scale pixels.

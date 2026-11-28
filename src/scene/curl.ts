@@ -62,7 +62,7 @@ void main() {
     base = texture2D(uFront, vUv).rgb;
   } else {
     n = -n;
-    vec3 paper = vec3(0.905, 0.862, 0.772);
+    vec3 paper = vec3(0.945, 0.918, 0.859); // #f1eadb, the page's newsprint
     vec3 verso = uHasBack > 0.5 ? texture2D(uBack, vec2(1.0 - vUv.x, vUv.y)).rgb : paper;
     vec3 through = texture2D(uFront, vUv).rgb; // seen from behind: mirrored, faint
     float ink = 1.0 - dot(through, vec3(0.299, 0.587, 0.114)) / dot(paper, vec3(0.299, 0.587, 0.114));
