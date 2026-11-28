@@ -86,7 +86,6 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     leaf: -1,
     p: 0,
     tween: null as gsap.core.Tween | null,
-    peek: null as { leaf: number; rest: number } | null,
     drag: null as null | { id: number; x0: number; scale: number; base: number; leaf: number; active: boolean; v: number; t: number; moved: boolean },
     swallowClick: false,
     grab: 0.62,
@@ -194,13 +193,6 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     reading.set(next / (PAGE_COUNT - 1), 0);
   };
 
-  const unpeek = () => {
-    const st = s.current;
-    if (st.peek) {
-      setP(st.peek.leaf, st.peek.rest);
-      st.peek = null;
-    }
-  };
 
   const animate = (leaf: number, from: number, to: number, velocity = 0) => {
     const st = s.current;
@@ -224,7 +216,6 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   const turn = (dir: 1 | -1) => {
     const st = s.current;
     if (st.tween || st.drag?.active || props.current.locked) return;
-    unpeek();
     st.grab = 0.62;
     if (dir > 0 && st.index < PAGE_COUNT - 1) {
       play('turn');
@@ -238,12 +229,14 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
 
   // Test hook (scripts/drive): pose the current leaf at P without animating, or put it back.
   useEffect(() => {
-    const node = el.current as (HTMLDivElement & { __pose?: (P: number, back?: boolean) => boolean }) | null;
+    const node = el.current as (HTMLDivElement & { __pose?: (P: number, back?: boolean, forceGl?: boolean) => boolean }) | null;
     if (!node) return;
-    node.__pose = (P, back = false) => {
+    node.__pose = (P, back = false, forceGl = false) => {
       const k = back ? s.current.index - 1 : s.current.index;
       if (k < 0) return false;
-      setP(k, P);
+      // forceGl: draw the bitmap even at rest (P = 0 is perfectly flat), to compare it with the live page
+      if (forceGl && usesGl(k)) drawGl(k, P);
+      else setP(k, P);
       return usesGl(k);
     };
   });
@@ -295,7 +288,8 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
         try {
           await prepareRaster();
           const rect = el.current!.getBoundingClientRect();
-          const scale = Math.min(1.6, Math.max(0.6, (rect.width / PAGE_W) * Math.min(2, window.devicePixelRatio || 1) * 1.15));
+          // exactly the on-screen pixel scale: at rest one bitmap pixel lands on one screen pixel
+          const scale = Math.min(2, Math.max(0.4, (rect.width / PAGE_W) * Math.min(2, window.devicePixelRatio || 1)));
           const bmp = await rasterPage(page, scale);
           if (cancelled) return;
           bitmaps.current.set(k, bmp);
@@ -393,7 +387,6 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     if (!drag.active) {
       const dx = (e.clientX - drag.x0) / drag.scale;
       if (Math.abs(dx) < 6) return;
-      unpeek();
       if (dx < 0 && st.index < PAGE_COUNT - 1) {
         drag.leaf = st.index;
         drag.base = 0;
@@ -472,26 +465,6 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const peek = (dir: 1 | -1, on: boolean) => {
-    const st = s.current;
-    if (st.tween || st.drag || props.current.locked || prefersReducedMotion()) return;
-    const leaf = dir > 0 ? st.index : st.index - 1;
-    if (leaf < 0 || leaf >= PAGE_COUNT - 1) return;
-    const rest = dir > 0 ? 0 : 1;
-    const target = on ? (dir > 0 ? 0.045 : 0.95) : rest;
-    const o = { p: st.peek?.leaf === leaf ? st.p : rest };
-    st.peek = on ? { leaf, rest } : null;
-    gsap.to(o, {
-      p: target,
-      duration: 0.35,
-      ease: 'power3.out',
-      onUpdate: () => {
-        if (st.tween || st.drag?.active || st.leaf === leaf) return;
-        st.p = o.p;
-        setP(leaf, o.p);
-      },
-    });
-  };
 
   // Pages within reach stay painted (under the current one), so a turn never waits on paint.
   const lo = Math.max(0, index - 1);
@@ -529,8 +502,8 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
         aria-hidden="true"
         style={{ left: CURL_BOX.left, top: CURL_BOX.top, width: CURL_BOX.right - CURL_BOX.left, height: CURL_BOX.bottom - CURL_BOX.top }}
       />
-      {!crisp && index > 0 && <div className="reader__zone reader__zone--prev" data-cursor="prev" onPointerEnter={() => peek(-1, true)} onPointerLeave={() => peek(-1, false)} />}
-      {!crisp && index < PAGE_COUNT - 1 && <div className="reader__zone reader__zone--next" data-cursor="next" onPointerEnter={() => peek(1, true)} onPointerLeave={() => peek(1, false)} />}
+      {!crisp && index > 0 && <div className="reader__zone reader__zone--prev" data-cursor="prev" />}
+      {!crisp && index < PAGE_COUNT - 1 && <div className="reader__zone reader__zone--next" data-cursor="next" />}
     </div>
   );
 });

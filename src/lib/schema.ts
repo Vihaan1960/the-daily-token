@@ -7,20 +7,21 @@ import { PAGE_TITLES, SECTION_KEYS, type Issue, type IssuePages, type SectionKey
  * laid out to hold CAPACITY of load without shrinking type below a readable size.
  */
 export const BUDGETS = {
-  lead: { min: 80, max: 150 },
+  lead: { min: 80, max: 130 },
   story: { min: 22, max: 80 },
+  frontStory: { min: 22, max: 60 }, // the front's four stories share one row
   update: { min: 5, max: 32 },
   headline: { max: 14 },
   deck: { max: 26 },
   sixty: { min: 3, max: 10, words: 16 },
-  front: { stories: 4 },
+  front: { stories: 3 },
   numberContext: { max: 40 },
 } as const;
 
 export const UPDATE_LOAD = 20; // one update line costs about as much room as 20 words of story
 export const CAPACITY = {
-  section: 580, // per section page (2-6), leaving room for the page's graphic
-  quick: 780, // page 8: updates only (plus the Number of the Day and credits, laid out separately)
+  section: 400, // per section page (2-6) at the fixed 17.5px body, with the page's graphic
+  quick: 600, // page 8: updates only (plus the Number of the Day and credits, laid out separately)
 } as const;
 
 export const wordCount = (s: string) => (s.trim().match(/\S+/g) ?? []).length;
@@ -91,7 +92,7 @@ export function validatePages(p: IssuePages | undefined): ValidationError[] {
   if (!Array.isArray(fs)) errs.push({ path: 'front.stories', message: 'missing', kind: 'structure' });
   else {
     if (fs.length > BUDGETS.front.stories) errs.push({ path: 'front.stories', message: `${fs.length} stories; the front page holds ${BUDGETS.front.stories} besides the lead`, kind: 'capacity' });
-    fs.forEach((s, i) => checkStory(`front.stories[${i}]`, s, BUDGETS.story.min, BUDGETS.story.max, errs));
+    fs.forEach((s, i) => checkStory(`front.stories[${i}]`, s, BUDGETS.frontStory.min, BUDGETS.frontStory.max, errs));
   }
   const sixty = p.front?.sixty;
   if (!Array.isArray(sixty)) errs.push({ path: 'front.sixty', message: 'missing', kind: 'structure' });

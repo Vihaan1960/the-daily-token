@@ -1,6 +1,6 @@
 import type { Issue, SectionKey } from '../src/lib/types';
 import { draftToPages, materialCapacity, materialPages, type Draft, type Material, type MaterialCluster } from './draft';
-import { BUDGETS } from '../src/lib/schema';
+import { BUDGETS, CAPACITY, UPDATE_LOAD } from '../src/lib/schema';
 
 /**
  * Specimen edition for `npm run generate -- --mock`: placeholder copy at realistic lengths,
@@ -44,7 +44,7 @@ const SPECIMEN: Spec[] = [
   { place: 'front', kind: 'story', headline: 'Court Pauses a State AI Law Days Before It Takes Effect', body: 'A federal judge put a state law on automated hiring tools on hold while a challenge proceeds. Employers had been preparing audits; the pause leaves them unsure whether to finish.', out: ['The Verge', 'MIT Technology Review'], sixty: 'A court pauses a state law on AI hiring tools' },
   { place: 'front', kind: 'story', headline: 'Chipmaker Reports Record Data-Centre Sales', body: 'A large chip designer said data-centre revenue rose again, driven by orders for AI accelerators. It warned that power supply, not demand, now limits how fast customers can build.', out: ['Techmeme', 'TechCrunch'], sixty: 'Data-centre chip sales set another record' },
   { place: 'front', kind: 'story', headline: 'Open Model Tops a Popular Coding Leaderboard', body: 'An openly licensed model took first place on a widely watched coding benchmark for the first time. Developers can run it on their own hardware, which matters to companies that cannot send code out.', out: ['Hugging Face', 'Hacker News'], sixty: 'An open model leads a coding leaderboard' },
-  { place: 'front', kind: 'story', headline: 'Assistant App Adds Memory Across Devices', body: 'A popular assistant now remembers preferences across phone and desktop, with a page to review and delete what it keeps. Privacy groups asked for clearer defaults.', out: ['The Verge'], sixty: 'An assistant remembers you across devices' },
+  { place: 'products', kind: 'story', headline: 'Assistant App Adds Memory Across Devices', body: 'A popular assistant now remembers preferences across phone and desktop, with a page to review and delete what it keeps. Privacy groups asked for clearer defaults.', out: ['The Verge'], sixty: 'An assistant remembers you across devices' },
 
   { place: 'models', kind: 'story', kicker: 'Release', headline: 'Lab Publishes a Smaller Model for Phones', body: 'A lab released a compact model built to run on recent phones without a network connection. It handles summaries and replies on the device, which keeps messages private and cuts serving costs.', out: ['TLDR AI', 'The Rundown AI'] },
   { place: 'models', kind: 'story', headline: 'Reasoning Model Gets a Cheaper Tier', body: 'A reasoning model is now offered in a lower-effort mode that answers faster for routine questions. Customers choose the effort per request, so simple work stops paying for long deliberation.', out: ['AI News (smol.ai)'] },
@@ -89,7 +89,7 @@ const SPECIMEN: Spec[] = [
     ['policy', 'A city council debated rules for AI in school admissions.', 'MIT Technology Review'],
     ['policy', 'A lab published an incident report on a misrouted model update.', 'Simon Willison'],
     ['business', 'An AI hardware firm filed to go public.', 'Techmeme'],
-    ['business', 'A consultancy said AI work now makes up a fifth of its bookings.', 'TechCrunch'],
+    ['business', 'An Indian start-up raised ₹1,200 crore for AI chips; prices quoted in € and £ too.', 'TechCrunch'],
     ['buzz', 'A thread on agents that delete files drew two thousand replies.', 'Hacker News'],
     ['open', 'A dataset of permissively licensed code doubled in size.', 'Hugging Face'],
     ['open', 'A benchmark for long-document questions published its first leaderboard.', 'AI News (smol.ai)'],
@@ -106,19 +106,40 @@ export function buildMockIssue(date: string, number: number, opts: { stress?: bo
   const now = publishedAtFor(date);
   let base = SPECIMEN;
   if (opts.stress) {
+    // Fill every page to its limit, never past it: the layout must hold the worst valid day.
+    const words = (t: string) => t.split(/\s+/).length;
+    const cost = (s: Spec) => (s.kind === 'story' ? words(s.body) + 8 : UPDATE_LOAD);
+    const pad = (text: string, n: number) => {
+      let out = text;
+      while (words(out) < n) out += ' ' + text;
+      return out.split(/\s+/).slice(0, n).join(' ').replace(/[,;:]?$/, '.');
+    };
     const extra: Spec[] = [];
+    const target = Number(process.env.DT_STRESS_LOAD || CAPACITY.section);
     for (const k of ['models', 'products', 'policy', 'business', 'buzz', 'open'] as SectionKey[]) {
       const pool = SPECIMEN.filter((s) => s.place === k);
-      let load = pool.reduce((a, s) => a + (s.kind === 'story' ? s.body.split(/\s+/).length + 8 : 20), 0);
-      for (let i = 0; load < 535; i++) {
+      let load = pool.reduce((a, s) => a + cost(s), 0);
+      for (let i = 0; i < 200; i++) {
         const s = pool[i % pool.length];
+        if (load + cost(s) > target) {
+          if (pool.every((p) => load + cost(p) > target)) break;
+          continue;
+        }
         extra.push({ ...s, headline: s.headline ? `${s.headline} (${i + 2})` : '' });
-        load += s.kind === 'story' ? s.body.split(/\s+/).length + 8 : 20;
+        load += cost(s);
       }
     }
     const quick = SPECIMEN.filter((s) => s.place === 'quick');
-    for (let i = 0; i < 30; i++) extra.push({ ...quick[i % quick.length] });
-    base = [...SPECIMEN, ...extra];
+    const room = Math.floor(CAPACITY.quick / UPDATE_LOAD) - quick.length;
+    for (let i = 0; i < room; i++) extra.push({ ...quick[i % quick.length] });
+    // the front at its longest: a 150-word lead, four 80-word stories with long headlines
+    base = [...SPECIMEN, ...extra].map((s) =>
+      s.place === 'lead'
+        ? { ...s, body: pad(s.body, BUDGETS.lead.max) }
+        : s.place === 'front'
+          ? { ...s, headline: `${s.headline} as Rivals Weigh Their Next Move`.split(' ').slice(0, BUDGETS.headline.max).join(' '), body: pad(s.body, BUDGETS.frontStory.max) }
+          : s,
+    );
   }
   const specs = base.map((s, i) => ({ ...s, id: `c${i + 1}` }));
   const ordered = specs.filter((s) => s.place === 'lead' || s.place === 'front');

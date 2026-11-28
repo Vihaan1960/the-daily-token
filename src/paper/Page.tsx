@@ -1,6 +1,6 @@
 import { createContext, memo, useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { PAGE_COUNT, PAGE_KEYS, PAGE_SCOPE, PAGE_TITLES, SECTION_KEYS, type Issue, type PageKey, type SectionKey, type SourceRef, type Story as StoryT, type Update } from '../lib/types';
-import { CAPACITY, creditList, sectionLoad } from '../lib/schema';
+import { creditList } from '../lib/schema';
 import { longDate } from '../lib/time';
 import { fitText, hyphenate } from './fit';
 import { GraphicSlot } from './Graphics';
@@ -130,14 +130,26 @@ function SectionHead({ pageKey }: { pageKey: PageKey }) {
 }
 
 /**
- * Columns of copy in a fixed box. The type scale is fitted so everything fits; if it fits at
- * the largest size the columns are balanced, so a short section reads as short, not as a gap.
+ * Columns of copy in a fixed box, at the one body size used on every page. Columns are
+ * balanced, so a quiet page is simply shorter. Copy that does not fit is flagged (red outline
+ * and a console warning), never shrunk: the editor's capacity checks keep it from happening.
  */
-function Flow({ slot, cols = 3, min = 0.7, max = 1.12, className = '', children }: { slot: string; cols?: number; min?: number; max?: number; className?: string; children: ReactNode }) {
-  const ref = useFit<HTMLDivElement>(slot, min, max, overflows, (el, v) => {
-    if (v >= max - 0.001) el.dataset.loose = '1';
-    else delete el.dataset.loose;
+function useOverflowFlag<T extends HTMLElement>(slot: string) {
+  const ctx = useContext(FitCtx);
+  const ref = useRef<T>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (overflows(el)) {
+      el.dataset.overflow = '1';
+      console.warn(`[page] ${ctx}:${slot} does not fit; move items to one-line updates`);
+    } else delete el.dataset.overflow;
   });
+  return ref;
+}
+
+function Flow({ slot, cols = 3, className = '', children }: { slot: string; cols?: number; className?: string; children: ReactNode }) {
+  const ref = useOverflowFlag<HTMLDivElement>(slot);
   return (
     <div className={`flow flow--${cols} ${className}`} ref={ref}>
       {children}
@@ -149,7 +161,7 @@ function Flow({ slot, cols = 3, min = 0.7, max = 1.12, className = '', children 
 
 function Front({ issue }: { issue: Issue }) {
   const { lead, stories, sixty } = issue.pages.front;
-  const lower = useFit<HTMLDivElement>('lower', 0.72, 1.1, overflows);
+  const lower = useOverflowFlag<HTMLDivElement>('lower');
   return (
     <>
       <Masthead issue={issue} />
@@ -158,7 +170,7 @@ function Front({ issue }: { issue: Issue }) {
         <div className="front__lead" data-story="front:lead">
           {lead.kicker && <div className="kicker">{lead.kicker}</div>}
           <GraphicSlot issue={issue} page="front" />
-          <Flow slot="lead" cols={2} max={1.2} className="flow--lead">
+          <Flow slot="lead" cols={2} className="flow--lead">
             <Paras text={lead.body} dropcap />
             <Sources sources={lead.sources} />
           </Flow>
@@ -195,12 +207,10 @@ function SectionPage({ issue, pageKey }: { issue: Issue; pageKey: SectionKey }) 
       </div>
     );
   }
-  // A light day reads better in two wide columns of larger type than as a strip across the top.
-  const light = sectionLoad(stories, updates) < CAPACITY.section * 0.45;
   return (
     <>
       <GraphicSlot issue={issue} page={pageKey} />
-      <Flow slot="flow" cols={light ? 2 : 3} max={light ? 1.5 : 1.25}>
+      <Flow slot="flow">
         {stories.map((s, i) => (
           <NewsStory key={i} story={s} size={i === 0 ? 'm' : 's'} id={`${pageKey}:s:${i}`} />
         ))}
@@ -232,7 +242,7 @@ function Quick({ issue }: { issue: Issue }) {
   return (
     <>
       <GraphicSlot issue={issue} page="quick" />
-      <Flow slot="quick" max={1.1}>
+      <Flow slot="quick">
         {updates.length === 0 && <p className="quiet__inline">Every update of the day made it onto its section page.</p>}
         {[...groups].map(([label, list]) => (
           <section className="also also--group" key={label}>
