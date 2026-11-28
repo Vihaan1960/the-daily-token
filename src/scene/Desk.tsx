@@ -540,6 +540,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
         unfolded={unfolded}
         pageIndex={pageIndex}
         zoomed={zoomed}
+        card={!!card}
         busy={busy}
         archiveOpen={archiveOpen}
         offline={offline}

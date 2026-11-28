@@ -98,6 +98,7 @@ interface HudProps {
   unfolded: boolean;
   pageIndex: number;
   zoomed: boolean;
+  card: boolean;
   busy: boolean;
   archiveOpen: boolean;
   offline: boolean;
@@ -115,8 +116,15 @@ export const Hud = memo(function Hud(p: HudProps) {
   const last = p.pageIndex === PAGE_COUNT - 1;
   const reading = !!p.issue && p.unfolded && !p.archiveOpen;
 
+  // The reading instructions show each time the paper is open, until the reader has zoomed in or
+  // opened a section once this session.
+  const [explored, setExplored] = useState(false);
+  useEffect(() => {
+    if (p.zoomed || p.card) setExplored(true);
+  }, [p.zoomed, p.card]);
+
   let hint: ReactNode = null;
-  if (p.issue && !p.busy && !p.archiveOpen) {
+  if (p.issue && !p.busy && !p.archiveOpen && !p.card) {
     if (p.zoomed) hint = <>Move to pan · double-click or Esc to step back</>;
     else if (!p.unfolded && !p.persist.hints.unfold)
       hint = (
@@ -129,9 +137,10 @@ export const Hud = memo(function Hud(p: HudProps) {
       hint = (
         <>
           <i className="glyph glyph--drag" aria-hidden="true" />
-          Drag the page to turn it · click a story to read it
+          Drag the page to turn it · double-click to zoom · click a section to view it separately
         </>
       );
+    else if (p.unfolded && !explored) hint = <>Double-click to zoom · click a section to view it separately</>;
   }
 
   return (
