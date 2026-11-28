@@ -48,8 +48,8 @@ function compare(a, b) {
 module.exports = async (t) => {
   if (process.env.DT_BREAK) await t.js('window.__rasterNoFonts = true; 1');
   await t.wait(9000);
-  t.key('Return');
-  await t.wait(9000); // unfold, then let every bitmap finish while idle
+  await require('./open-paper.cjs')(t);
+  await t.wait(9000); // let every bitmap finish while idle
   const dir = path.join(__dirname, '..', '..', 'Claude outputs', 'shots');
   let failed = 0;
   for (let k = 0; k < 8; k++) {

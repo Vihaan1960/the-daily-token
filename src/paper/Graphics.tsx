@@ -34,6 +34,35 @@ export function GraphicSlot({ issue, page }: { issue: Issue; page: PageKey }) {
   );
 }
 
+/** Width of one timeline label, in % of the axis; neighbours on the same side keep LABEL_GAP apart. */
+const LABEL_W = 20;
+const LABEL_GAP = 1.5;
+
+/**
+ * Where each timeline point's dot and label go (in % of the axis). Dots sit at their true time.
+ * Labels alternate above and below; each starts over its own dot, is kept inside the axis, and is
+ * pushed sideways only as far as needed to clear its neighbour, so labels never overlap and never
+ * run past the margins, however closely the stories broke. A moved label gets a leader line.
+ */
+export function timelineLayout(times: number[]) {
+  const lo = Math.min(...times);
+  const span = Math.max(Math.max(...times) - lo, 1);
+  const half = LABEL_W / 2;
+  const pts = times.map((t, i) => ({ dot: 2 + ((t - lo) / span) * 96, label: 0, below: i % 2 === 1 }));
+  for (const below of [false, true]) {
+    const side = pts.filter((p) => p.below === below).sort((a, b) => a.dot - b.dot);
+    side.forEach((p, i) => {
+      p.label = Math.min(100 - half, Math.max(half, p.dot));
+      if (i > 0) p.label = Math.max(p.label, side[i - 1].label + LABEL_W + LABEL_GAP);
+    });
+    for (let i = side.length - 1; i >= 0; i--) {
+      const limit = i === side.length - 1 ? 100 - half : side[i + 1].label - LABEL_W - LABEL_GAP;
+      side[i].label = Math.min(side[i].label, limit);
+    }
+  }
+  return pts;
+}
+
 const ist = (iso: string) => new Date(iso).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
 
 function Body({ g }: { g: PrintedGraphic }) {
@@ -114,14 +143,20 @@ function Body({ g }: { g: PrintedGraphic }) {
       );
     }
     case 'timeline': {
-      const t = g.points.map((p) => Date.parse(p.at));
-      const lo = Math.min(...t);
-      const span = Math.max(Math.max(...t) - lo, 1);
+      const pts = timelineLayout(g.points.map((p) => Date.parse(p.at)));
       return (
         <div className="tl">
           <div className="tl__axis" />
+          <svg className="tl__leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {pts.map((p, i) =>
+              Math.abs(p.label - p.dot) > 0.5 ? <line key={i} x1={p.dot} y1={50} x2={p.label} y2={p.below ? 61 : 39} vectorEffect="non-scaling-stroke" /> : null,
+            )}
+          </svg>
+          {pts.map((p, i) => (
+            <i className="tl__dot" key={`d${i}`} style={{ left: `${p.dot}%` }} />
+          ))}
           {g.points.map((p, i) => (
-            <div className={`tl__pt ${i % 2 ? 'tl__pt--below' : ''}`} key={i} style={{ left: `${4 + ((t[i] - lo) / span) * 92}%` }}>
+            <div className={`tl__pt ${pts[i].below ? 'tl__pt--below' : ''}`} key={i} style={{ left: `${pts[i].label}%`, width: `${LABEL_W}%` }}>
               <b>{ist(p.at)}</b>
               <span>{p.label}</span>
             </div>
