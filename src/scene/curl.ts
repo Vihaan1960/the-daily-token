@@ -28,6 +28,8 @@ export interface SheetPose {
   bend: number; // radians of extra lead at the free edge
   twist: number; // radians of corner twist
   grab: number; // 0 top .. 1 bottom: where the hand holds the edge
+  /** When set, the local tangent angle at (u along the width, v down the height) replaces the above. */
+  phi?: (u: number, v: number) => number;
 }
 
 const VS = `
@@ -45,7 +47,7 @@ void main() {
 
 const FS = `
 precision highp float;
-uniform sampler2D uFront; uniform sampler2D uBack; uniform float uShadow; uniform float uHasBack; uniform float uThrough; uniform float uClipX;
+uniform sampler2D uFront; uniform sampler2D uBack; uniform float uShadow; uniform float uHasBack; uniform float uThrough; uniform float uClipX; uniform vec2 uBlur;
 varying vec2 vUv; varying vec3 vNor; varying vec3 vPos; varying float vShade;
 const vec3 L = normalize(vec3(-0.35, -0.55, 1.0));
 void main() {
@@ -64,7 +66,12 @@ void main() {
     n = -n;
     vec3 paper = vec3(0.945, 0.918, 0.859); // #f1eadb, the page's newsprint
     vec3 verso = uHasBack > 0.5 ? texture2D(uBack, vec2(1.0 - vUv.x, vUv.y)).rgb : paper;
-    vec3 through = texture2D(uFront, vUv).rgb; // seen from behind: mirrored, faint
+    // seen from behind: the print shows through faintly and softly (blurred, so the columns
+    // read as print but no mirrored headline can be read)
+    vec3 through = vec3(0.0);
+    for (int i = -2; i <= 2; i++)
+      for (int j = -2; j <= 2; j++) through += texture2D(uFront, vUv + vec2(float(i), float(j)) * uBlur).rgb;
+    through /= 25.0;
     float ink = 1.0 - dot(through, vec3(0.299, 0.587, 0.114)) / dot(paper, vec3(0.299, 0.587, 0.114));
     base = verso * (1.0 - uThrough * clamp(ink, 0.0, 1.0));
   }
@@ -108,7 +115,7 @@ export class CurlRenderer {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link');
     this.prog = p;
     gl.useProgram(p);
-    for (const n of ['uBox', 'uCam', 'uShadow', 'uFront', 'uBack', 'uHasBack', 'uThrough', 'uOffX', 'uClipX']) this.u[n] = gl.getUniformLocation(p, n);
+    for (const n of ['uBox', 'uCam', 'uShadow', 'uFront', 'uBack', 'uHasBack', 'uThrough', 'uOffX', 'uClipX', 'uBlur']) this.u[n] = gl.getUniformLocation(p, n);
     gl.uniform4f(this.u.uBox, CURL_BOX.left, CURL_BOX.right, CURL_BOX.top, CURL_BOX.bottom);
     gl.uniform3f(this.u.uCam, CAM.x, CAM.y, CAM.d);
     gl.uniform1i(this.u.uFront, 0);
@@ -178,7 +185,7 @@ export class CurlRenderer {
       this.pos.set([0, y, z], row * 3);
       for (let i = 0; i < NU; i++) {
         const um = (i + 0.5) / NU;
-        const phi = pose.theta + pose.bend * Math.pow(um, 1.6) + pose.twist * um * g * (2 * v - 1);
+        const phi = pose.phi ? pose.phi(um, v) : pose.theta + pose.bend * Math.pow(um, 1.6) + pose.twist * um * g * (2 * v - 1);
         x += Math.cos(phi) * ds;
         z += Math.sin(phi) * ds;
         this.pos.set([x, y, z], (row + i + 1) * 3);
@@ -261,7 +268,8 @@ export class CurlRenderer {
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, this.texture(back ?? front));
     gl.uniform1f(this.u.uHasBack, back ? 1 : 0);
-    gl.uniform1f(this.u.uThrough, back ? 0.16 : 0.34);
+    gl.uniform1f(this.u.uThrough, back ? 0.16 : 0.42);
+    gl.uniform2f(this.u.uBlur, 3.2 / front.width, 3.2 / front.height);
     this.upload(this.pos);
     gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
   }
@@ -272,3 +280,44 @@ export function poseAt(t: number, grab = 0.62, energy = 1): SheetPose {
   const s = Math.sin(Math.PI * Math.min(1, Math.max(0, t)));
   return { theta: Math.PI * t, bend: 0.95 * s * energy, twist: 0.32 * s * energy, grab };
 }
+
+/* ── the newspaper turn ───────────────────────────────────────────────────── */
+
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
+
+/**
+ * A turn as thin newsprint moves when turned by hand, at progress t ∈ 0..1 (one continuous
+ * motion, no second phase). Every point of the sheet has its own progress: the part nearest the
+ * hand (the grabbed corner) moves first and the spine last, so the corner lifts, a soft curl rolls
+ * toward the spine, the middle bellies and sags under its own weight, and the sheet comes down
+ * on the left on top of what is there. Reversing t is the exact reverse.
+ *  rest 'A': it ends lying flat on the left, folded over.
+ *  rest 'B': as it comes down it rolls up from its free edge into a narrow, rounded bundle at
+ *            the spine, on top of the stack, never passing under anything.
+ */
+export function turnPose(t: number, grab = 0.62, rest: 'A' | 'B' = 'A'): SheetPose {
+  const T = clamp01(t);
+  const carry = Math.sin(Math.PI * T); // how much the sheet is in the air
+  const K = 0.9; // spread between the first and last part to move
+  const roll = rest === 'B' ? smoother(clamp01((T - 0.45) / 0.55)) : 0;
+  const phi = (u: number, v: number) => {
+    const near = 1 - Math.min(1, Math.abs(v - grab) * 1.5); // 1 on the grabbed row
+    const lead = u * (0.62 + 0.38 * near); // 0 at the spine, 1 at the grabbed corner
+    const tau = clamp01(T * (1 + K) - K * (1 - lead));
+    let a = Math.PI * smoother(tau);
+    // belly: the middle hangs back toward the desk while the edge is carried over
+    a -= 0.62 * carry * Math.sin(Math.PI * u) * (1 - 0.35 * u);
+    // a little twist toward the grabbed corner while lifting
+    a += 0.18 * carry * (1 - T) * u * (2 * near - 1);
+    // paper never dips into the desk: between flat-right (0) and flat-left (π)
+    a = Math.min(Math.PI, Math.max(0, a));
+    // B: the free part keeps curling past flat, rolling into a bundle on top of the stack
+    if (roll > 0) a += roll * 9.5 * Math.PI * Math.max(0, u - 0.05) ** 1.15;
+    return a;
+  };
+  return { theta: 0, bend: 0, twist: 0, grab, phi };
+}
+
+/** The relaxed pace for a full click or key turn, in seconds. */
+export const TURN_SECONDS = 1.6;
