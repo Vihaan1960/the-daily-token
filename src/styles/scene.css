@@ -276,17 +276,8 @@
 
 /* WebGL turning sheet: drawn over the leaves, never takes pointer events */
 .reader__curl { position: absolute; z-index: 20; pointer-events: none; visibility: hidden; }
-/* turned pages, tucked under the current one: a stack of edges at the left */
-.reader__stack {
-  position: absolute;
-  top: 2px;
-  bottom: 2px;
-  z-index: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(90deg, #e2d9c6 0 5.5px, #f1eadb 5.5px 6.6px, rgba(70, 48, 20, 0.45) 6.6px 8px);
-  box-shadow: -6px 4px 14px rgba(0, 0, 0, 0.35);
-  transition: width var(--d-short) var(--e-out), left var(--d-short) var(--e-out);
-}
+/* turned pages: the rounded bundle at the spine (EdgeStack), under the turning sheet */
+.reader__stack { z-index: 0; }
 .reader--hidden .reader__stack, .reader--hidden .reader__curl { display: none; }
 
 /* turned pages, edge-on: a bundle of rounded newspaper folds (EdgeStack.tsx) */

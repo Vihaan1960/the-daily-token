@@ -6,21 +6,22 @@ import { play } from '../lib/sound';
 import { PAGE_W, prefersReducedMotion } from '../tokens';
 import { Page } from '../paper/Page';
 import { prepareRaster, rasterPage } from '../paper/raster';
-import { CURL_BOX, CurlRenderer, poseAt } from './curl';
+import { CURL_BOX, CurlRenderer, TURN_SECONDS, turnPose } from './curl';
+import { EdgeStack } from './EdgeStack';
 
 /**
- * One turn is a single number P in 0..1 per leaf. Up to TURN the sheet swings over the spine
- * (theta = pi * P / TURN); after that it tucks under the current page, leaving one more edge on
- * the stack at the left. Coffee, snapping and dragging all work on P, whatever draws it.
+ * One turn is a single number P in 0..1 per leaf: the sheet lifts where it is held, swings over
+ * the spine and, as it lands, rolls into a narrow bundle on top of the turned pages at the left
+ * (turnPose in curl.ts). Going back plays the same motion in reverse. Coffee, dragging and
+ * releasing all work on P, whatever draws it.
  */
-const TURN = 0.82;
-const STEP = 8; // page px of stack edge per turned sheet
-const MAX_EDGES = PAGE_COUNT - 1;
+/** A drag across this many page widths turns a sheet all the way. */
+const DRAG_SPAN = PAGE_W * 1.5;
 
 /**
  * The reader: eight leaves stacked, one visible. A turning page is a bitmap of that page bent
- * on a WebGL mesh (see curl.ts): it lifts where it is held, swings over the spine, lands on the
- * left and tucks under, so turned pages show as a stack of edges. At rest the live DOM page is
+ * on a WebGL mesh (see curl.ts): it lifts where it is held, swings over the spine and rolls onto
+ * the bundle of turned pages at the left (EdgeStack). At rest the live DOM page is
  * shown, so text is sharp and links work. Without WebGL (or before a page's bitmap is ready,
  * or with reduced motion) the older flat peel is used.
  */
@@ -86,10 +87,19 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     leaf: -1,
     p: 0,
     tween: null as gsap.core.Tween | null,
-    drag: null as null | { id: number; x0: number; scale: number; base: number; leaf: number; active: boolean; v: number; t: number; moved: boolean },
+    drag: null as null | { id: number; x0: number; scale: number; base: number; leaf: number; active: boolean; v: number; t: number; moved: boolean; resume: number | null },
     swallowClick: false,
     grab: 0.62,
+    /** where the running tween is headed: a press that does not move lets it carry on there */
+    target: 0,
   });
+  const [stack, setStackState] = useState(0);
+  const stackRef = useRef(0);
+  const setStack = (n: number) => {
+    if (stackRef.current === n) return;
+    stackRef.current = n;
+    setStackState(n);
+  };
   const props = useRef({ locked, onIndex, onZoom, onStory });
   props.current = { locked, onIndex, onZoom, onStory };
   const storyTimer = useRef(0);
@@ -174,14 +184,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       }, fadeInUntil.current - performance.now() + 5);
     }
     r.clear();
-    const front = bitmaps.current.get(k)!;
-    if (P <= TURN) {
-      r.sheet(poseAt(P / TURN, s.current.grab), front, null);
-    } else {
-      const tuck = smoothTuck((P - TURN) / (1 - TURN));
-      const rest = PAGE_W - STEP * Math.min(MAX_EDGES, k + 1);
-      r.sheet(poseAt(1), front, null, { shadow: 0, lift: 0.5, offsetX: tuck * rest, clipX: 0 });
-    }
+    r.sheet(turnPose(P, s.current.grab, 'B'), bitmaps.current.get(k)!, null, { lift: 0.6 });
   };
 
   const setP = (k: number, p: number) => {
@@ -209,6 +212,8 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   };
 
   const publish = (leaf: number, p: number, v = 0) => {
+    // while a turned sheet is lifted back off the bundle, the bundle is one sheet thinner
+    setStack(leaf < s.current.index ? leaf : s.current.index);
     s.current.leaf = leaf;
     s.current.p = p;
     setP(leaf, p);
@@ -225,20 +230,32 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       props.current.onIndex(next);
     }
     reading.set(next / (PAGE_COUNT - 1), 0);
+    setStack(next);
   };
 
 
-  const animate = (leaf: number, from: number, to: number, velocity = 0) => {
+  /**
+   * Plays the turn from `from` to `to`. A whole turn (click, arrow key) takes TURN_SECONDS with a
+   * gentle start and finish. After a drag it carries on from the hand at the same unhurried pace,
+   * a little quicker after a flick, and only slows at the end, so letting go never snaps.
+   */
+  const animate = (leaf: number, from: number, to: number, mode: 'whole' | 'release' = 'whole', velocity = 0) => {
     const st = s.current;
     st.tween?.kill();
     const o = { p: from };
     const dist = Math.abs(to - from);
-    const duration = prefersReducedMotion() ? 0.01 : gsap.utils.clamp(0.2, 0.72, velocity ? dist / Math.max(Math.abs(velocity), 1.4) : 0.2 + dist * 0.5);
+    let duration = TURN_SECONDS * dist;
+    if (mode === 'release') {
+      const flick = Math.abs(velocity) > 0.2 && Math.sign(velocity) === Math.sign(to - from) ? dist / Math.abs(velocity) : Infinity;
+      duration = gsap.utils.clamp(0.28, TURN_SECONDS, Math.min(TURN_SECONDS * dist * 0.85, flick * 1.6));
+    }
+    if (prefersReducedMotion()) duration = 0.01;
     const rate = (to - from) / duration;
+    st.target = to;
     st.tween = gsap.to(o, {
       p: to,
       duration,
-      ease: velocity ? 'power2.out' : 'power2.inOut',
+      ease: mode === 'whole' ? 'sine.inOut' : 'sine.out',
       onUpdate: () => publish(leaf, o.p, rate * (1 - (st.tween?.progress() ?? 1))),
       onComplete: () => {
         setP(leaf, to);
@@ -263,8 +280,9 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
 
   // Test hook (scripts/drive): pose the current leaf at P without animating, or put it back.
   useEffect(() => {
-    const node = el.current as (HTMLDivElement & { __pose?: (P: number, back?: boolean, forceGl?: boolean) => boolean }) | null;
+    const node = el.current as (HTMLDivElement & { __pose?: (P: number, back?: boolean, forceGl?: boolean) => boolean; __p?: () => { leaf: number; p: number; index: number; gl: boolean } }) | null;
     if (!node) return;
+    node.__p = () => ({ leaf: s.current.leaf, p: s.current.p, index: s.current.index, gl: glLeaf.current >= 0 });
     node.__pose = (P, back = false, forceGl = false) => {
       const k = back ? s.current.index - 1 : s.current.index;
       if (k < 0) return false;
@@ -377,7 +395,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     if (!drag?.active || x == null) return;
     const dx = (x - drag.x0) / drag.scale;
     drag.moved = true;
-    const p = clamp01(drag.base - dx / (PAGE_W * 0.82));
+    const p = clamp01(drag.base - dx / DRAG_SPAN);
     const now = performance.now();
     const dt = Math.max(1, now - drag.t) / 1000;
     drag.v = drag.v * 0.6 + ((p - st.p) / dt) * 0.4;
@@ -392,14 +410,16 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     const st = s.current;
     st.swallowClick = false;
     const rect = el.current!.getBoundingClientRect();
-    const drag = { id: e.pointerId, x0: e.clientX, scale: rect.width / PAGE_W, base: 0, leaf: -1, active: false, v: 0, t: performance.now(), moved: false };
+    const drag = { id: e.pointerId, x0: e.clientX, scale: rect.width / PAGE_W, base: 0, leaf: -1, active: false, v: 0, t: performance.now(), moved: false, resume: null as number | null };
     if (!st.tween) st.grab = clamp01((e.clientY - rect.top) / rect.height);
     if (st.tween) {
+      // caught mid-turn: the sheet stops in the hand, exactly where it is (same grab, same P)
       st.tween.kill();
       st.tween = null;
       drag.active = true;
       drag.leaf = st.leaf;
       drag.base = st.p;
+      drag.resume = st.target;
     }
     st.drag = drag;
     if (drag.active) capture(e.pointerId);
@@ -457,9 +477,10 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     if (!drag.active || drag.leaf < 0) return;
     const stale = cancelled || performance.now() - drag.t > 120;
     const v = stale ? 0 : drag.v;
-    const to = v > 1.4 ? 1 : v < -1.4 ? 0 : st.p > 0.5 ? 1 : 0;
-    if (to === 1 && !cancelled) play('turn');
-    animate(drag.leaf, st.p, to, v || (to - st.p) * 3);
+    // held without moving during a turn: let it go on to where it was going
+    const to = !drag.moved && drag.resume != null ? drag.resume : v > 1 ? 1 : v < -1 ? 0 : st.p > 0.5 ? 1 : 0;
+    if (to === 1 && drag.moved && !cancelled) play('turn');
+    animate(drag.leaf, st.p, to, 'release', v);
   };
 
   const onPointerUp = (e: React.PointerEvent) => {
@@ -528,7 +549,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
         if (!(e.target as Element).closest('a')) props.current.onZoom(e.clientX, e.clientY);
       }}
     >
-      <div className="reader__stack" style={{ width: STEP * Math.min(MAX_EDGES, index), left: -STEP * Math.min(MAX_EDGES, index) }} aria-hidden="true" />
+      <EdgeStack count={stack} className="reader__stack" style={{ right: 'calc(100% - 2px)' }} />
       {Array.from({ length: Math.max(mounted, Math.min(PAGE_COUNT, index + 2)) }, (_, k) => (
         <Leaf key={k} issue={issue} k={k} far={k < lo || k > hi} register={register} />
       ))}
@@ -543,9 +564,3 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     </div>
   );
 });
-
-/** Tuck eases in and out so the sheet settles under the page rather than sliding at a constant rate. */
-function smoothTuck(t: number) {
-  const x = Math.min(1, Math.max(0, t));
-  return x * x * (3 - 2 * x);
-}

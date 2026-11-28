@@ -45,7 +45,7 @@ module.exports = async (t) => {
   t.mouse('mouseDown', s.x, s.y); t.mouse('mouseUp', s.x, s.y); t.mouse('mouseDown', s.x, s.y, { clickCount: 2 }); t.mouse('mouseUp', s.x, s.y, { clickCount: 2 });
   await t.wait(900);
   const zoomed = await t.js(`!!document.querySelector('.reader--crisp')`);
-  const z = await t.js(`(() => { const e = [...document.querySelectorAll('.reader .leaf:not(.leaf--far) [data-story]')].find((x) => { const b = x.getBoundingClientRect(); return b.top > 80 && b.bottom < innerHeight - 80 && b.left > 40 && b.right < innerWidth - 40; }); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left + Math.min(40, b.width / 2), y: b.top + Math.min(20, b.height / 2), id: e.dataset.story }; })()`);
+  const z = await t.js(`(() => { const e = [...document.querySelectorAll('.reader .leaf:not(.leaf--far) [data-story]')].find((x) => { const b = x.getBoundingClientRect(); if (!(b.top > 80 && b.bottom < innerHeight - 80 && b.left > 40 && b.right < innerWidth - 40)) return false; const h = document.elementFromPoint(b.left + Math.min(40, b.width / 2), b.top + Math.min(20, b.height / 2)); return !!h && h.closest('[data-story]') === x; }); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left + Math.min(40, b.width / 2), y: b.top + Math.min(20, b.height / 2), id: e.dataset.story }; })()`);
   if (z) await clickAt(z);
   t.log(`zoomed: ${zoomed}; single click while zoomed opened a card: ${await t.js(`!!document.querySelector('.rcard')`)} (${z && z.id})`);
   await t.shot('f4-zoom-card');
