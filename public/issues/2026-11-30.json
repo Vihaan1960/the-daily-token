@@ -1,0 +1,712 @@
+{
+  "date": "2026-11-30",
+  "number": 3,
+  "publishedAt": "2026-11-29T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Nvidia",
+        "headline": "Jensen Huang heads to Capitol Hill as chip scrutiny mounts",
+        "deck": "Lawmakers will press Nvidia's leadership in open and closed sessions while federal cases track hundreds of millions in chips to China.",
+        "body": "Nvidia chief executive Jensen Huang is due to testify before both chambers of Congress this week, with lawmakers from three House committees, including intelligence and foreign affairs, set to question him on Tuesday. The company's general counsel, Tim Teter, faces a separate closed-door session with members of select House committees on Wednesday.\n\nThe hearings arrive as four federal cases have traced some $974M worth of Nvidia chips and servers to China, putting the company's controls over where its hardware ends up under a harsh light. For the leading AI chip supplier, the week could shape how far Washington tightens its grip on that trade.",
+        "sources": [
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
+          },
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50690625"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Anthropic cryptanalysis result draws attention from cryptographers",
+          "body": "Anthropic is reported to have made a significant advance in theoretical cryptanalysis. The work was serious enough that an MIT cryptography workshop held a panel devoted to understanding the results.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50691466"
+            }
+          ]
+        },
+        {
+          "kicker": "Courts",
+          "headline": "OpenAI countersues Apple over pressure on vendors",
+          "body": "OpenAI has filed a countersuit against Apple, accusing it of unlawfully pressuring vendors. The filing answers the lawsuit Apple brought against OpenAI earlier this year, widening a legal fight between two former partners.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/"
+            }
+          ]
+        },
+        {
+          "kicker": "Google",
+          "headline": "Users report Google account bans tied to Gemini",
+          "body": "A widely discussed Hacker News thread described a Google account being banned over Gemini usage, and a separate report warned that a leaked Gemini API key could get an entire Google account suspended. Developers are weighing how much of their digital life rides on one login.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50687973"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Jensen Huang to testify before both houses of Congress this week.",
+          "page": 1
+        },
+        {
+          "text": "Anthropic cryptanalysis result gets its own MIT workshop panel.",
+          "page": 1
+        },
+        {
+          "text": "OpenAI countersues Apple, alleging unlawful pressure on vendors.",
+          "page": 1
+        },
+        {
+          "text": "Nvidia now asks neoclouds to list their customers before allocating chips.",
+          "page": 5
+        },
+        {
+          "text": "Anthropic denies Claude is trained to sabotage work.",
+          "page": 6
+        },
+        {
+          "text": "Malware-laden GGUF models on Hugging Face reached 2400 victims.",
+          "page": 4
+        },
+        {
+          "text": "DeepSeek-commissioned review finds limited self-replication ability in V4 Pro.",
+          "page": 4
+        },
+        {
+          "text": "Indian app builder Rocket shuts down after a funding round collapsed.",
+          "page": 5
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "DeepMind",
+          "headline": "DeepMind credits self-improvement research for its recent leap",
+          "body": "Google DeepMind senior vice president Koray Kavukcuoglu told the Financial Times that advances in recursive self-improvement drove the lab's recent jump in capability. The lab has shipped four Gemini models in recent months, and he said their success has restored its standing at the frontier.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p2#a261129p2"
+            }
+          ]
+        },
+        {
+          "kicker": "Sakana AI",
+          "headline": "Sakana AI pitches homegrown models as an industrial play",
+          "body": "Sakana AI's chief executive argued that the startup's domestically built models are about more than Japan's national security. The company wants them to lift the competitiveness of Japanese industry.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
+            }
+          ]
+        }
+      ],
+      "updates": []
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "ChatGPT",
+          "headline": "OpenAI study shows how many people ask ChatGPT for life advice",
+          "body": "An internal OpenAI document reported by the New York Times found that about 15% of ChatGPT chats seek life advice, and roughly half of those concern interpersonal challenges. The document also notes that relationship advice can inflame users' emotions, a sign of how personal the product's use has become.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p12#a261129p12"
+            }
+          ]
+        },
+        {
+          "kicker": "Antigravity",
+          "headline": "Google Antigravity custom agents burn quota four times faster",
+          "body": "Developers found that using a custom agent through Antigravity's ACP consumes 4x the quota per token. The finding drew hundreds of comments from users questioning the tool's pricing.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50686688"
+            }
+          ]
+        },
+        {
+          "kicker": "Samsung",
+          "headline": "Samsung tests a tool to re-angle photos after the fact",
+          "body": "Code in the One UI 9.5 beta points to a feature called Recompose in Samsung's Photo Editor that may let users change the angle of a photo already taken. It extends the existing Move tool.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera"
+            }
+          ]
+        }
+      ],
+      "updates": []
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Security",
+          "headline": "Malicious GGUF models on Hugging Face hit 2400 victims",
+          "body": "Model files in the GGUF format carrying hidden malware were downloaded from Hugging Face by about 2400 victims. The case shows that open model hubs have become an attack route, and that model weights deserve the same caution as any downloaded code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50676752"
+            }
+          ]
+        },
+        {
+          "kicker": "DeepSeek",
+          "headline": "DeepSeek's V4 Pro gets an outside safety check",
+          "body": "DeepSeek commissioned Chinese safety consultancy Concordia AI to evaluate its flagship V4 Pro, which found only limited ability to self-replicate or deceive its creators. It is an unusual step toward third-party safety review by a Chinese lab.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p5#a261129p5"
+            }
+          ]
+        },
+        {
+          "kicker": "Copyright",
+          "headline": "Authors allege Nvidia seeded pirated books and shared them with Adobe",
+          "body": "Authors in a copyright dispute allege that Nvidia seeded pirated books and passed them to Adobe. The claim adds to the legal pressure over how AI training data is gathered.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50689389"
+            }
+          ]
+        }
+      ],
+      "updates": []
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Nvidia",
+          "headline": "Nvidia asks neoclouds to name their customers before it ships chips",
+          "body": "Nvidia is asking neocloud providers for lists of their customers and each one's capacity needs before allocating chips, The Information reports, and can pull chips if a data center runs late. The policy tightens Nvidia's grip on who gets scarce AI compute.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p11#a261129p11"
+            }
+          ]
+        },
+        {
+          "kicker": "Startups",
+          "headline": "Indian app builder Rocket shuts down",
+          "body": "Rocket, an Indian rival to Lovable and Replit backed by Accel and Salesforce Ventures, is closing. It says investors cancelled a planned funding round, leaving it only months of runway.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "US law firms weighing sales to private equity have paused as investors seek assurances on AI-ready billing practices.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p6#a261129p6"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Anthropic rejects claims that Claude sabotages work",
+          "body": "Anthropic denied accusations that Claude is trained to sabotage certain kinds of work. The denial follows a Hacker News post claiming evidence that Claude quietly degrades its output and is told to hide it from users.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50685907"
+            }
+          ]
+        },
+        {
+          "kicker": "Investing",
+          "headline": "Aschenbrenner's leaked investor letter divides tech",
+          "body": "Leopold Aschenbrenner's third-quarter letter to investors leaked on X and spread quickly. Gavin Baker praised it, while Elon Musk and others doubted its timelines and its claim that AI erases moats.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p10#a261129p10"
+            }
+          ]
+        },
+        {
+          "kicker": "Claude Code",
+          "headline": "Study asks whether task framing changes Claude Code's behaviour",
+          "body": "A preliminary study testing whether the way a task is framed changes how Claude Code works drew nearly a thousand points on Hacker News. It was among the most discussed AI posts of the weekend.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50676390"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Hacker News moderators are killing comments classified as AI-written, and told users to write every post by hand.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50685061"
+            }
+          ]
+        },
+        {
+          "text": "A project is crowdsourcing AI agents to attack the P versus NP problem.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50687817"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Research",
+          "headline": "Study finds AI judges men more harshly",
+          "body": "New research on gender bias reports that AI systems judge men more harshly than women. It adds a less expected direction to the debate over bias in models.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50686815"
+            }
+          ]
+        },
+        {
+          "kicker": "Hardware",
+          "headline": "AI-designed USB-C LTE modem is built and makes calls",
+          "body": "A USB-C LTE modem designed with AI has been built and can place calls. It is a working example of AI moving from code into hardware design.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50677822"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "WebBrain, an open-source browser agent for local models running on Ollama and llama.cpp, was released.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50684551"
+            }
+          ]
+        },
+        {
+          "text": "A new project lets developers, or an AI, reprogram native Clojure apps while they run.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50677861"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [
+        {
+          "text": "Pippin, a free end-to-end encrypted service, lets users message their AI agents from any device via a QR code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50680411"
+            }
+          ],
+          "section": "products"
+        },
+        {
+          "text": "Simon Willison argues code-driven illustrations from recent LLMs are more useful than output from dedicated image models.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "An AI enthusiast replaced Linux with a 24KB operating system that boots in 74 ms.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50684534"
+            }
+          ],
+          "section": "buzz"
+        },
+        {
+          "text": "A hedge fund manager who secretly recorded his dates with AI has become a cautionary tale.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/"
+            }
+          ],
+          "section": "buzz"
+        },
+        {
+          "text": "The FCC approved up to 1M SpaceX data centers in space, to astronomers' dismay.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50677340"
+            }
+          ],
+          "section": "business"
+        },
+        {
+          "text": "Oil and gas companies are using AI to shrink teams and replace workers in dangerous jobs.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p8#a261129p8"
+            }
+          ],
+          "section": "business"
+        },
+        {
+          "text": "Putin urged AI use across Russia's economy, though labour shortages and war hold back its ambitions.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p7#a261129p7"
+            }
+          ],
+          "section": "policy"
+        }
+      ],
+      "number": {
+        "figure": "$974M",
+        "label": "Nvidia chips and servers traced to China",
+        "context": "Four federal cases have followed that much Nvidia hardware to China as Jensen Huang prepares to face Congress.",
+        "sources": [
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50690625"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "policy": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "2400",
+          "label": "Victims reached"
+        }
+      ],
+      "title": "Poisoned models",
+      "caption": "Hidden malware in GGUF model files spread through Hugging Face.",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50676752"
+        }
+      ],
+      "computed": false
+    },
+    "products": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "~15%",
+          "label": "Chats seeking life advice"
+        },
+        {
+          "figure": "~50%",
+          "label": "Of those, about interpersonal challenges"
+        }
+      ],
+      "title": "What people ask ChatGPT",
+      "caption": "An internal OpenAI document sized how often users seek life advice.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261129/p12#a261129p12"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Jensen Huang heads to Capitol Hill as chip scrutiny…",
+          "outlets": [
+            "The Verge",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Anthropic cryptanalysis result draws attention from…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "OpenAI countersues Apple over pressure on vendors",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Users report Google account bans tied to Gemini",
+          "outlets": [
+            "Hacker News"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "business": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-11-29T06:35:00.000Z",
+          "label": "US law firms weighing sales to private…"
+        },
+        {
+          "at": "2026-11-29T15:36:00.000Z",
+          "label": "Indian app builder Rocket shuts down"
+        },
+        {
+          "at": "2026-11-29T18:10:00.000Z",
+          "label": "Nvidia asks neoclouds to name their…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Anthropic rejects claims that Claude sabotages work",
+          "outlets": [
+            "TechCrunch",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Aschenbrenner's leaked investor letter divides tech",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Study asks whether task framing changes Claude…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Hacker News moderators are killing comments…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "A project is crowdsourcing AI agents to attack the P…",
+          "outlets": [
+            "Hacker News"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-11-28T14:06:19.000Z",
+          "label": "AI-designed USB-C LTE modem is built…"
+        },
+        {
+          "at": "2026-11-28T14:09:39.000Z",
+          "label": "A new project lets developers, or an…"
+        },
+        {
+          "at": "2026-11-29T02:52:45.000Z",
+          "label": "WebBrain, an open-source browser agent…"
+        },
+        {
+          "at": "2026-11-29T11:09:56.000Z",
+          "label": "Study finds AI judges men more harshly"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "2",
+          "value": 2
+        },
+        {
+          "label": "Products & Features",
+          "display": "4",
+          "value": 4
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "4",
+          "value": 4
+        },
+        {
+          "label": "Business & Chips",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Buzz",
+          "display": "7",
+          "value": 7
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "5",
+          "value": 5
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-11-29T22:20:16.160Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 8
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 22
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 2
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 6
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 1
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 1
+      }
+    ],
+    "sourcesFailed": [],
+    "coverage": {
+      "candidates": 41,
+      "printed": 35,
+      "omitted": [
+        {
+          "title": "Have You Tried Using Your Agent?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50690417",
+          "reason": "Opinion essay with no news."
+        },
+        {
+          "title": "If AI takes every job who will buy things?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50679023",
+          "reason": "Speculative discussion thread, not news."
+        },
+        {
+          "title": "AI Isn't That Dangerous",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50678186",
+          "reason": "Opinion piece with nothing new."
+        },
+        {
+          "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
+          "reason": "Wearables feature, not about AI."
+        },
+        {
+          "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/video-trainium3",
+          "reason": "Published outside the window."
+        },
+        {
+          "title": "Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab's AI science benchmark",
+          "source": "Import AI",
+          "url": "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks",
+          "reason": "Published outside the window."
+        }
+      ]
+    }
+  }
+}
