@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-01",
+    "number": 4,
+    "publishedAt": "2026-11-30T23:30:00.000Z",
+    "headline": "Anthropic reportedly set to announce a break of ML-KEM encryption"
+  },
+  {
     "date": "2026-11-30",
     "number": 3,
     "publishedAt": "2026-11-29T23:30:00.000Z",
