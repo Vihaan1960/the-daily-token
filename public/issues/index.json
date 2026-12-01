@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-02",
+    "number": 5,
+    "publishedAt": "2026-12-01T23:30:00.000Z",
+    "headline": "Anthropic's cryptography findings spark panic, then a cooler second look"
+  },
+  {
     "date": "2026-12-01",
     "number": 4,
     "publishedAt": "2026-11-30T23:30:00.000Z",
