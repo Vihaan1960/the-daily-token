@@ -10,7 +10,7 @@
         "https://tldr.tech/api/rss/ai"
       ],
       "feed": "https://tldr.tech/api/rss/ai",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "The Rundown AI",
@@ -21,7 +21,7 @@
         "https://www.therundown.ai/feed"
       ],
       "feed": "https://www.therundown.ai/feed",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Superhuman AI",
@@ -56,7 +56,7 @@
         "https://www.bensbites.com/feed"
       ],
       "feed": "https://www.bensbites.com/feed",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "AI News (smol.ai)",
@@ -67,7 +67,7 @@
         "https://news.smol.ai/rss.xml"
       ],
       "feed": "https://news.smol.ai/rss.xml",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Techmeme",
@@ -78,7 +78,7 @@
         "https://www.techmeme.com/feed.xml"
       ],
       "feed": "https://www.techmeme.com/feed.xml",
-      "lastOk": "2026-12-01",
+      "lastOk": "2026-12-02",
       "aiOnly": true
     },
     {
@@ -90,7 +90,7 @@
         "https://hn.algolia.com/api/v1/search_by_date"
       ],
       "feed": "https://hn.algolia.com/api/v1/search_by_date",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "The Verge",
@@ -101,7 +101,7 @@
         "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
       ],
       "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Reuters",
@@ -125,7 +125,7 @@
       ],
       "feed": "https://huggingface.co/api/daily_papers",
       "primary": true,
-      "lastOk": "2026-12-01",
+      "lastOk": "2026-12-02",
       "maxAgeHours": 96
     },
     {
@@ -138,7 +138,7 @@
       ],
       "feed": "https://openai.com/news/rss.xml",
       "primary": true,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Anthropic",
@@ -163,7 +163,7 @@
       ],
       "feed": "https://deepmind.google/blog/rss.xml",
       "primary": true,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Meta AI",
@@ -188,7 +188,7 @@
       ],
       "feed": "https://importai.substack.com/feed",
       "maxAgeHours": 192,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "The Batch",
@@ -213,7 +213,7 @@
       ],
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
       "maxAgeHours": 192,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "TechCrunch",
@@ -224,7 +224,7 @@
         "https://techcrunch.com/category/artificial-intelligence/feed/"
       ],
       "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Google AI",
@@ -236,7 +236,7 @@
       ],
       "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/",
       "primary": true,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Hugging Face Blog",
@@ -249,7 +249,7 @@
       "feed": "https://huggingface.co/blog/feed.xml",
       "primary": true,
       "maxAgeHours": 72,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "MIT Technology Review",
@@ -260,7 +260,7 @@
         "https://www.technologyreview.com/topic/artificial-intelligence/feed"
       ],
       "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Simon Willison",
@@ -272,7 +272,7 @@
       ],
       "feed": "https://simonwillison.net/atom/everything/",
       "aiOnly": true,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "Meta Newsroom",
@@ -285,7 +285,7 @@
       "feed": "https://about.fb.com/news/feed/",
       "primary": true,
       "aiOnly": true,
-      "lastOk": "2026-12-01"
+      "lastOk": "2026-12-02"
     },
     {
       "name": "GitHub Changelog",
