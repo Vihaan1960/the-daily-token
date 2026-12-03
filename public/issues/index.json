@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-04",
+    "number": 7,
+    "publishedAt": "2026-12-03T23:30:00.000Z",
+    "headline": "Tech giants back urgent move to post-quantum encryption"
+  },
+  {
     "date": "2026-12-03",
     "number": 6,
     "publishedAt": "2026-12-02T23:30:00.000Z",

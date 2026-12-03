@@ -1,0 +1,1199 @@
+{
+  "date": "2026-12-04",
+  "number": 7,
+  "publishedAt": "2026-12-03T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Security",
+        "headline": "Tech giants back urgent move to post-quantum encryption",
+        "deck": "Industry and the NSA signal that AI-era cryptographic risk is serious enough to act on now.",
+        "body": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement urging organizations to adopt stronger encryption quickly, backing US government guidance written with evolving AI-driven threats in mind.\n\nReports say work by OpenAI and Anthropic, rather than Anthropic's published papers, prompted the NSA's warning, and that the findings did not break RSA-2048. The agency is also said to have asked both labs to pause cryptography research and keep further work to a small team working closely with it.\n\nMarkets reacted: Bitcoin fell to around $52,000, its lowest since September 2024. The specific AI risks remain undisclosed.",
+        "sources": [
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement"
+          },
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261203/p58#a261203p58"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Nvidia",
+          "headline": "Senate hearing puts Huang on the defensive over China chips",
+          "body": "Jensen Huang told senators that Nvidia cannot reliably track chips once customers resell them, blaming a complicated supply chain for leakage to China. He explained that Nvidia stopped supplying Malaysian operator Megaspeed in June 2025 after it resisted equipment inspections. Sen. Elizabeth Warren attacked him over China sales.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261203/p51#a261203p51"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50731700"
+            }
+          ]
+        },
+        {
+          "kicker": "Cognition",
+          "headline": "Cognition raises over $3B at $78B valuation",
+          "body": "The coding-agent company says its revenue run rate rose from $900M in September to more than $1.4B. Its valuation has tripled since May, when it stood at $26B.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261203/p54#a261203p54"
+            }
+          ]
+        },
+        {
+          "kicker": "Politics",
+          "headline": "Sanders calls AI a national emergency",
+          "body": "Sen. Bernie Sanders declared AI a national emergency and called on Congress to act to prevent a catastrophe for humanity. The statement drew wide discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/bernie-sanders-declares-ai-a-national-emergency"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50739428"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Tech giants urge swift move to post-quantum encryption",
+          "page": 1
+        },
+        {
+          "text": "NSA reportedly asked OpenAI and Anthropic to pause cryptography research",
+          "page": 1
+        },
+        {
+          "text": "Huang grilled by senators on Nvidia chips reaching China",
+          "page": 1
+        },
+        {
+          "text": "Cognition raises $3B+ at a $78B valuation",
+          "page": 1
+        },
+        {
+          "text": "Gemini 4 Live launches with three-times-faster replies",
+          "page": 2
+        },
+        {
+          "text": "OpenAI brings Dots agent to ChatGPT Plus",
+          "page": 3
+        },
+        {
+          "text": "Claude comes to customers' own data centers via AWS",
+          "page": 5
+        },
+        {
+          "text": "Perplexity catches an autonomous AI hacker",
+          "page": 4
+        },
+        {
+          "text": "Sanders declares AI a national emergency",
+          "page": 1
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "Google",
+          "headline": "Gemini 4 Live launches, answering three times faster",
+          "body": "Google released Gemini 4 Live, its latest voice model, saying it responds three times faster than the previous generation. Developers also get a proactive video option that lets the assistant analyze a live camera feed or screen. A Gemini 4 Live Translate variant is also part of the launch.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50732125"
+            },
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-03"
+            }
+          ]
+        },
+        {
+          "kicker": "Google",
+          "headline": "MedGemma 2 brings open model to health developers",
+          "body": "MedGemma 2 is built on Gemma 4 and ships in 26B mixture-of-experts and E4B sizes. It adds native medical tool calling and grounding for developers building clinical tools.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261203/p53#a261203p53"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "OpenAI describes how it measures alignment: static evaluations, monitoring during training and deployment, and adversarial auditing, with notes on what each misses.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/how-we-measure-alignment"
+            }
+          ]
+        },
+        {
+          "text": "Google's November AI roundup collects the month's announcements in one place.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+            }
+          ]
+        },
+        {
+          "text": "OpenAI economists report on how business use of frontier reasoning models is growing and varies across roles.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "Dots agent arrives for ChatGPT Plus subscribers",
+          "body": "OpenAI is rolling its Dots agent out to ChatGPT Plus. The ChatGPT mobile app also gets a redesign, including a dedicated tab for Dots.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+            }
+          ]
+        },
+        {
+          "kicker": "Google",
+          "headline": "Pillowfort lets people build games with Gemini 4",
+          "body": "Google's experimental Pillowfort tool is aimed at co-creating 2D and 3D games with AI, and lets users build, iterate and publish. It runs on the Gemini 4 model family, and studios are among early users.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Dew launches a Mac-only web browser with built-in AI agents, pitched as an Arc alternative; Linux and Windows versions are planned.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/"
+            }
+          ]
+        },
+        {
+          "text": "Intuit and OpenAI built NightFalcon, which combines business context with cyber capabilities to automate investigations and guide fixes.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/business/customer-stories/intuit"
+            }
+          ]
+        },
+        {
+          "text": "Google shares Gemini usage trends for holiday shopping, travel and cooking, with sample prompts.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
+            }
+          ]
+        },
+        {
+          "text": "A writer's test of consumer shopping agents on Black Friday found they fell short of their promise.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test"
+            }
+          ]
+        },
+        {
+          "text": "Automattic bought Miles, an AI design tool for WordPress, during an internal reorganization.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Security",
+          "headline": "Perplexity catches autonomous AI hacker stealing tokens",
+          "body": "An attack on Perplexity was run through Cairn, an open source harness similar to the widely used Artex hacking tool. The company detected the agent as it tried to steal tokens.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/"
+            }
+          ]
+        },
+        {
+          "kicker": "Meta",
+          "headline": "Instagram limits unlabeled realistic AI content",
+          "body": "Meta extended its AI labeling rules to photorealistic images and will make unlabeled realistic AI content ineligible for recommendations on Instagram and Facebook.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/"
+            }
+          ]
+        },
+        {
+          "kicker": "Safety",
+          "headline": "Amazon restricts AI toys after child-safety findings",
+          "body": "Researchers found several AI toys lacked suitable guardrails with children. Amazon now requires sellers to obtain its approval before listing such products, tightening rules for the category.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1049434/amazon-ai-chatbot-toys-removed-safety-concerns"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A human rights complaint filed with the UN Human Rights Council accuses OpenAI of failing to prevent harms tied to climate effects of its data centers.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate"
+            }
+          ]
+        },
+        {
+          "text": "Reports say police in Redmond, Washington adopted AI mass surveillance without telling the public.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50752383"
+            }
+          ]
+        },
+        {
+          "text": "Iran reportedly threatened AI data centers, and US residents responded by posting facility addresses.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50738805"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Nvidia",
+          "headline": "Nvidia and SpaceX to put datacenters in orbit",
+          "body": "Nvidia is partnering with SpaceX to launch datacenters into space. The announcement drew more than 1,600 comments on Hacker News, making it one of the most discussed stories of the day.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50730556"
+            }
+          ]
+        },
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI keeps Cursor after new SpaceX deal",
+          "body": "OpenAI reversed its plan to cut off Cursor following a new deal with SpaceX, despite the rocky history between the companies' leaders.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+            }
+          ]
+        },
+        {
+          "kicker": "AWS",
+          "headline": "Claude becomes available on-premises through AWS",
+          "body": "Anthropic's Claude will be an option in AWS's managed AI Factories, placing it in customers' own data centers for the first time.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+            }
+          ]
+        },
+        {
+          "kicker": "CoreWeave",
+          "headline": "CoreWeave cuts borrowing cost on $4.3B loan",
+          "body": "The six-year investment-grade loan is backed by AI chips deployed for Meta, per Bloomberg's sources, and drew more than $10B in orders.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261203/p60#a261203p60"
+            }
+          ]
+        },
+        {
+          "kicker": "Reliance",
+          "headline": "Jio and Accenture form $480M enterprise AI venture",
+          "body": "The venture will use Reliance's businesses to develop and test AI products and Accenture's customer base to sell them in the US.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Aikido's valuation quadrupled to $4B, making it Europe's most valuable cybersecurity startup, with revenue up 400% in ten months to about $100M.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/"
+            }
+          ]
+        },
+        {
+          "text": "Ora raised $75M from Sequoia, Index and Bessemer to prepare the web for AI agents, at a $435M valuation.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/"
+            }
+          ]
+        },
+        {
+          "text": "GPU rental prices are holding steady, a sign the compute market has not turned against Nvidia.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+            }
+          ]
+        },
+        {
+          "text": "Motional launched a fully driverless robotaxi service in Las Vegas through Uber.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Debate",
+          "headline": "Readers argue labs should release secret internal models",
+          "body": "A post urging Anthropic and OpenAI to publish their internal models drew hundreds of comments on Hacker News, one of the day's most discussed items.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50735572"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Goldman Sachs says it is seeing early signs of AI taking American jobs.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50749819"
+            }
+          ]
+        },
+        {
+          "text": "GPTZero says the share of LinkedIn posts it flags as entirely AI-written has jumped sharply.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1049640/linkedin-ai-generated-posts-increase"
+            }
+          ]
+        },
+        {
+          "text": "GameMaker adopted Godot's AI policy, aiming for consistency across game engines.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50729675"
+            }
+          ]
+        },
+        {
+          "text": "A man connected his 1994 Jeep Cherokee to ChatGPT, to considerable Hacker News interest.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50736151"
+            }
+          ]
+        },
+        {
+          "text": "An experiment on transferring human thoughts into Qwen drew discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50745210"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Ai2",
+          "headline": "Molmo 3 adds 3D understanding to an open vision model",
+          "body": "Molmo 3 brings 3D understanding and grounding to an open vision-language model, extending an open model line into spatial tasks. It was published on the Hugging Face blog.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/molmo3"
+            }
+          ]
+        },
+        {
+          "kicker": "Google",
+          "headline": "Gemini API allows instructions to change mid-conversation",
+          "body": "Developers can now update system instructions and tools during a conversation while keeping their prompt cache intact, which should save developers cost and latency on long chats.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A new PaddleOCR-VL release improves document parsing accuracy, speed and language coverage while keeping a 0.9B recognition model.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04209"
+            }
+          ]
+        },
+        {
+          "text": "VisionPsy2 targets on-device vision-language models below one billion parameters.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+            }
+          ]
+        },
+        {
+          "text": "A post claims the full 748B DeepSeek-v4.1-Flash runs unmodified on one RTX 4090.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50751970"
+            }
+          ]
+        },
+        {
+          "text": "Truss is a new programming language built for software written by agents.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50733838"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News essay argues agent harnesses need an equivalent of eBPF.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50740535"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [
+        {
+          "text": "Voice Code Bench joins the Open ASR Leaderboard.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/voice-code-bench"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "EVA-Bench goes multilingual, showing what English-only scores miss.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "VAKRA findings inform how the CUGA agent harness is configured.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "EmbodiVerse benchmarks physical intelligence across a wider range of robot bodies.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04362"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "DiffusionPOND applies online reinforcement learning to few-step diffusion models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.03900"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "A paper uses question-aligned 3D trajectories to improve multimodal models' understanding of motion.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04349"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "WeGen2 is a unified model for creating text and images natively in pixel space.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.01618"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "WAMderer is a world-action model for imagining coherent traversals from sparse views.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04359"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "DriveBlox generates driving video from code-defined scenes with per-object memory.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04169"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "PrevisWorld benchmarks agentic video creation using 3D previsualization.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02018"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "fwDiT boosts diffusion transformers by forwarding features across steps.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02632"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "JeVLM proposes a middle path between fast and deliberative vision-language models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04177"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Rover reshoots video from new viewpoints while preserving object interactions.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04354"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Synchro learns a unified video world model across views and time.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04228"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "A Hacker News post reports faster quantum algorithms found with agents and formal verification.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50731215"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Warpspec runs TLA+ model checking on a GPU, reported as 4,600 times faster than TLC.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50730725"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "SubQSavant claims a 4M-token context window.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50731233"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Crashtral simulates crash dynamics with a Mistral model.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50745806"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "A WireGuard post on post-quantum work and AI discoveries drew nearly a thousand Hacker News points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50736464"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Import AI 483 covers a self-healing datacenter, autonomous electrical engineering and AI's effect on the scientific method.",
+          "sources": [
+            {
+              "name": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing"
+            }
+          ],
+          "section": "open"
+        }
+      ],
+      "number": {
+        "figure": "$78B",
+        "label": "Cognition's new valuation",
+        "context": "Up from $26B in May and $48B in September, as its revenue run rate passed $1.4B.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261203/p54#a261203p54"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "$78B",
+          "label": "Valuation"
+        },
+        {
+          "figure": "$1.4B+",
+          "label": "Revenue run rate"
+        }
+      ],
+      "title": "Cognition by the numbers",
+      "caption": "The company's valuation and revenue run rate after its latest raise.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261203/p54#a261203p54"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Senate hearing puts Huang on the defensive over…",
+          "outlets": [
+            "Techmeme",
+            "TechCrunch",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Sanders calls AI a national emergency",
+          "outlets": [
+            "The Rundown AI",
+            "Hacker News",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Tech giants back urgent move to post-quantum…",
+          "outlets": [
+            "The Verge",
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Cognition raises over $3B at $78B valuation",
+          "outlets": [
+            "Techmeme"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "models": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Gemini 4 Live launches, answering three times faster",
+          "outlets": [
+            "The Verge",
+            "Hacker News",
+            "TLDR AI"
+          ]
+        },
+        {
+          "label": "MedGemma 2 brings open model to health developers",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "OpenAI describes how it measures alignment: static…",
+          "outlets": [
+            "OpenAI"
+          ]
+        },
+        {
+          "label": "Google's November AI roundup collects the month's…",
+          "outlets": [
+            "Google AI"
+          ]
+        },
+        {
+          "label": "OpenAI economists report on how business use of…",
+          "outlets": [
+            "OpenAI"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-02T14:35:00.000Z",
+          "label": "Dots agent arrives for ChatGPT Plus…"
+        },
+        {
+          "at": "2026-12-03T14:00:00.000Z",
+          "label": "Intuit and OpenAI built NightFalcon,…"
+        },
+        {
+          "at": "2026-12-03T14:00:00.000Z",
+          "label": "Google shares Gemini usage trends for…"
+        },
+        {
+          "at": "2026-12-03T14:20:33.000Z",
+          "label": "Automattic bought Miles, an AI design…"
+        },
+        {
+          "at": "2026-12-03T15:17:42.000Z",
+          "label": "Dew launches a Mac-only web browser…"
+        },
+        {
+          "at": "2026-12-03T17:42:52.000Z",
+          "label": "A writer's test of consumer shopping…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Instagram limits unlabeled realistic AI content",
+          "outlets": [
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Perplexity catches autonomous AI hacker stealing…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Amazon restricts AI toys after child-safety findings",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "A human rights complaint filed with the UN Human…",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "Reports say police in Redmond, Washington adopted AI…",
+          "outlets": [
+            "Hacker News"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-02T14:48:05.000Z",
+          "label": "GameMaker adopted Godot's AI policy,…"
+        },
+        {
+          "at": "2026-12-02T20:28:54.000Z",
+          "label": "Readers argue labs should release…"
+        },
+        {
+          "at": "2026-12-02T21:04:24.000Z",
+          "label": "A man connected his 1994 Jeep Cherokee…"
+        },
+        {
+          "at": "2026-12-03T13:20:42.000Z",
+          "label": "An experiment on transferring human…"
+        },
+        {
+          "at": "2026-12-03T17:30:05.000Z",
+          "label": "GPTZero says the share of LinkedIn…"
+        },
+        {
+          "at": "2026-12-03T17:59:50.000Z",
+          "label": "Goldman Sachs says it is seeing early…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-01T19:00:00.000Z",
+          "label": "A new PaddleOCR-VL release improves…"
+        },
+        {
+          "at": "2026-12-02T18:51:35.000Z",
+          "label": "Truss is a new programming language…"
+        },
+        {
+          "at": "2026-12-03T03:55:54.000Z",
+          "label": "A Hacker News essay argues agent…"
+        },
+        {
+          "at": "2026-12-03T05:01:31.000Z",
+          "label": "VisionPsy2 targets on-device…"
+        },
+        {
+          "at": "2026-12-03T15:55:32.000Z",
+          "label": "Molmo 3 adds 3D understanding to an…"
+        },
+        {
+          "at": "2026-12-03T18:00:00.000Z",
+          "label": "Gemini API allows instructions to…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Products & Features",
+          "display": "7",
+          "value": 7
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Business & Chips",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Buzz",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "27",
+          "value": 27
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-03T22:19:05.882Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "TLDR AI",
+        "url": "https://tldr.tech/ai",
+        "items": 1
+      },
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 1
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 7
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 25
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 10
+      },
+      {
+        "name": "Hugging Face Papers",
+        "url": "https://huggingface.co/papers",
+        "items": 12
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 5
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 19
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/",
+        "items": 3
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 5
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "items": 2
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 86,
+      "printed": 74,
+      "omitted": [
+        {
+          "title": "Pillsbury is rethinking access to its collective legal knowledge",
+          "source": "OpenAI",
+          "url": "https://openai.com/business/customer-stories/pillsbury",
+          "reason": "Interview with a law firm's AI chief; no news."
+        },
+        {
+          "title": "A fictional, and simplified, account of an AI-enabled attack",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50742477",
+          "reason": "Fictional essay, not news."
+        },
+        {
+          "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+          "source": "OpenAI",
+          "url": "https://openai.com/business/customer-stories/leave-a-nest",
+          "reason": "Customer promotion, not news."
+        },
+        {
+          "title": "Objections to \"AI\"",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50729515",
+          "reason": "Opinion essay with nothing new."
+        },
+        {
+          "title": "AI adoption is an org design problem",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50733215",
+          "reason": "Opinion essay with nothing new."
+        },
+        {
+          "title": "The bitter lesson ate your AI factory",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50727922",
+          "reason": "Opinion essay with nothing new."
+        },
+        {
+          "title": "AI 'prepping' for the medium term",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50730923",
+          "reason": "Opinion essay with nothing new."
+        },
+        {
+          "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50730306",
+          "reason": "Not about AI."
+        },
+        {
+          "title": "The head of Zocdoc is preparing for a world without websites",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/podcast/1047236/zocdoc-ceo-oliver-kharraz-healthcare-ai-agents-doctors-medical-web-apps",
+          "reason": "Interview, no new announcement."
+        },
+        {
+          "title": "Rethinking governance for AI at scale",
+          "source": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
+          "reason": "Opinion/sponsored explainer."
+        },
+        {
+          "title": "Building for two complementary modes of AI work",
+          "source": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
+          "reason": "Opinion/sponsored explainer."
+        },
+        {
+          "title": "AI software factories still need human help, says Sonar CEO Tariq Shaukat",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/",
+          "reason": "Opinion interview with nothing new."
+        }
+      ]
+    }
+  }
+}
