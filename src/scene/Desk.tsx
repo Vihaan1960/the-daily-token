@@ -75,7 +75,8 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
 
   const S = useRef({
     u: 0, uT: 0, world: 0, drop: 0, arrive: 0,
-    zoom: 0, zoomT: 0, zx: 0, zy: 0, zxT: 0, zyT: 0,
+    // zoom, and where the zoomed sheet sits (top-left, screen px): px/py follow pxT/pyT
+    zoom: 0, zoomT: 0, px: 0, py: 0, pxT: 0, pyT: 0, restS: 1, restX: 0, restY: 0,
     fileP: 0, fileWheelAt: 0, wheelAt: 0, paperLeft: -1,
     vw: window.innerWidth, vh: window.innerHeight,
     dirty: true, unfolded: false, busy: false, loading: false, booted: false, movingUntil: 0, moving: false,
@@ -127,14 +128,15 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
     const sin = Math.sin(rad);
     let Tx = Cx - (cos * s * wv - sin * s * hv) / 2;
     let Ty = Cy - (sin * s * wv + cos * s * hv) / 2;
-    if (S.zoom > 0.001) {
+    S.restS = s;
+    S.restX = Tx;
+    S.restY = Ty;
+    if (S.zoom > 0.0001) {
+      // scale and position are both linear in z, so every point travels in a straight line
       const z = S.zoom;
-      const sZ = s * (1 + z);
-      const fx = clamp01((S.zx - vw * 0.2) / (vw * 0.6)) * PAGE_W;
-      const fy = clamp01((S.zy - vh * 0.1) / (vh * 0.8)) * PAGE_H;
-      Tx = lerp(Tx, lerp(vw / 2 - (sZ * PAGE_W) / 2, S.zx - sZ * fx, 0.5), z);
-      Ty = lerp(Ty, S.zy - sZ * fy, z);
-      s = sZ;
+      Tx = lerp(Tx, S.px, z);
+      Ty = lerp(Ty, S.py, z);
+      s *= 1 + z;
     }
     const transform = `translate3d(${Tx.toFixed(2)}px,${Ty.toFixed(2)}px,0) rotate(${rot.toFixed(3)}deg) scale(${s.toFixed(5)})`;
     const opacity = S.drop > 0.72 ? (1 - seg(S.drop, 0.72, 1)).toFixed(3) : '1';
@@ -154,14 +156,41 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
     if (world.current) world.current.style.transform = `translate3d(0,${(-S.world).toFixed(2)}px,0)`;
   };
 
+  /* ── the reading glass: scroll, drag or arrow keys move the sheet under it ── */
+  /** Keeps the zoomed sheet on screen: centred where it fits, edge to edge where it does not. */
+  const clampPan = () => {
+    const w = PAGE_W * S.restS * 2;
+    const h = PAGE_H * S.restS * 2;
+    const fit = (v: number, size: number, lo: number, hi: number) => (size <= hi - lo ? (lo + hi - size) / 2 : Math.min(lo, Math.max(hi - size, v)));
+    S.pxT = fit(S.pxT, w, 16, S.vw - 16);
+    S.pyT = fit(S.pyT, h, 16, S.vh - FRONT_H - 16);
+  };
+  const pan = (dx: number, dy: number, direct = false) => {
+    if (!live.current.zoomed) return;
+    S.pxT += dx;
+    S.pyT += dy;
+    clampPan();
+    if (direct) {
+      S.px = S.pxT;
+      S.py = S.pyT;
+    }
+    mark();
+  };
+
   /* ── actions ────────────────────────────────────────────────────────────── */
   const setZoom = (on: boolean, x?: number, y?: number) => {
     if (on === live.current.zoomed) return;
     if (on && (!S.unfolded || S.busy)) return;
     S.zoomT = on ? 1 : 0;
-    if (x != null && y != null) {
-      S.zx = S.zxT = x;
-      S.zy = S.zyT = y;
+    if (on) {
+      // the point that was double-clicked stays under the pointer
+      const cx = x ?? S.vw / 2;
+      const cy = y ?? S.vh / 2;
+      S.pxT = 2 * S.restX - cx;
+      S.pyT = 2 * S.restY - cy;
+      clampPan();
+      S.px = S.pxT;
+      S.py = S.pyT;
     }
     setZoomed(on);
     mark();
@@ -276,8 +305,8 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
     play('tick');
   };
 
-  const api = useRef({ fileIt, unfold, toggleArchive, setZoom });
-  api.current = { fileIt, unfold, toggleArchive, setZoom };
+  const api = useRef({ fileIt, unfold, toggleArchive, setZoom, pan, clampPan });
+  api.current = { fileIt, unfold, toggleArchive, setZoom, pan, clampPan };
 
   /* ── entrances ──────────────────────────────────────────────────────────── */
   useEffect(() => {
@@ -347,18 +376,17 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
         if (Math.abs(S.uT - S.u) < 0.0005) S.u = S.uT;
         S.dirty = true;
       }
-      if (S.zoom !== S.zoomT || S.zoomT) {
-        const k = 1 - Math.exp(-dt * 10);
-        const nz = Math.abs(S.zoomT - S.zoom) < 0.001 ? S.zoomT : S.zoom + (S.zoomT - S.zoom) * k;
-        const nx = S.zx + (S.zxT - S.zx) * k;
-        const ny = S.zy + (S.zyT - S.zy) * k;
-        if (nz !== S.zoom || Math.abs(nx - S.zx) > 0.05 || Math.abs(ny - S.zy) > 0.05) {
-          if (nz !== S.zoom) S.movingUntil = now + 160;
-          S.zoom = nz;
-          S.zx = nx;
-          S.zy = ny;
-          S.dirty = true;
-        }
+      if (S.zoom !== S.zoomT) {
+        const k = prefersReducedMotion() ? 1 : 1 - Math.exp(-dt * 10);
+        S.zoom = Math.abs(S.zoomT - S.zoom) < 0.001 ? S.zoomT : S.zoom + (S.zoomT - S.zoom) * k;
+        S.movingUntil = now + 160;
+        S.dirty = true;
+      }
+      if (S.px !== S.pxT || S.py !== S.pyT) {
+        const k = prefersReducedMotion() ? 1 : 1 - Math.exp(-dt * 18);
+        S.px = Math.abs(S.pxT - S.px) < 0.3 ? S.pxT : S.px + (S.pxT - S.px) * k;
+        S.py = Math.abs(S.pyT - S.py) < 0.3 ? S.pyT : S.py + (S.pyT - S.py) * k;
+        S.dirty = true;
       }
       // settle a half-finished unfold once the wheel goes quiet
       if (S.wheelAt && now - S.wheelAt > 340 && !S.busy) {
@@ -404,8 +432,15 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
       }
       if (L.card) return; // the reading card scrolls itself
       e.preventDefault();
-      if (!L.onDesk || S.busy || S.arrive > 0.05 || L.zoomed) return;
-      const dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? S.vh : 1);
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? S.vh : 1;
+      if (L.zoomed) {
+        // shift turns a plain mouse wheel sideways; trackpads send deltaX themselves
+        const sideways = e.shiftKey && !e.deltaX;
+        api.current.pan(-(sideways ? e.deltaY : e.deltaX) * unit, -(sideways ? 0 : e.deltaY) * unit);
+        return;
+      }
+      if (!L.onDesk || S.busy || S.arrive > 0.05) return;
+      const dy = e.deltaY * unit;
       if (!S.unfolded || (dy < 0 && L.pageIndex === 0 && reading.get() < 0.001)) {
         if (S.uT === 0 && dy > 0) play('rustle');
         gsap.killTweensOf(S, 'uT');
@@ -429,6 +464,15 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
         return;
       }
       if (L.archiveOpen || !L.onDesk || S.busy) return;
+      if (L.zoomed) {
+        const page = S.vh * 0.75;
+        const step: Record<string, [number, number]> = { ArrowUp: [0, 120], ArrowDown: [0, -120], ArrowLeft: [120, 0], ArrowRight: [-120, 0], PageUp: [0, page], PageDown: [0, -page] };
+        if (step[e.key]) {
+          e.preventDefault();
+          api.current.pan(...step[e.key]);
+        }
+        return;
+      }
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
         if (S.unfolded) reader.current?.turn(1);
@@ -442,28 +486,24 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
       }
     };
 
-    const onMove = (e: PointerEvent) => {
-      if (!live.current.zoomed) return;
-      S.zxT = e.clientX;
-      S.zyT = e.clientY;
-    };
-
     const onResize = () => {
       S.vw = window.innerWidth;
       S.vh = window.innerHeight;
       if (live.current.archiveOpen) S.world = S.vh - 104;
       S.dirty = true;
+      if (live.current.zoomed) {
+        apply();
+        api.current.clampPan();
+      }
     };
 
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('keydown', onKey);
-    window.addEventListener('pointermove', onMove);
     window.addEventListener('resize', onResize);
     return () => {
       gsap.ticker.remove(tick);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointermove', onMove);
       window.removeEventListener('resize', onResize);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -478,6 +518,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
   const onFile = useCallback(() => api.current.fileIt(false), []);
   const onBack = useCallback(() => api.current.fileIt(true), []);
   const onShare = useCallback(() => void share(), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const onPan = useCallback((dx: number, dy: number) => api.current.pan(dx, dy, true), []);
   const onStory = useCallback((path: string) => setCard(path), []);
   const onCloseCard = useCallback(() => setCard(null), []);
 
@@ -521,7 +562,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
                   aria-label={unfolded ? undefined : 'Folded newspaper. Scroll, or press Enter, to unfold it.'}
                 >
                   <Fold key={`f${date}`} ref={fold} issue={onDesk.issue} index={foldIndex} hidden={unfolded} />
-                  <Reader key={`r${date}`} ref={reader} issue={onDesk.issue} hidden={!unfolded} locked={busy || !!card} crisp={zoomed} onIndex={onIndex} onZoom={onZoom} onStory={onStory} />
+                  <Reader key={`r${date}`} ref={reader} issue={onDesk.issue} hidden={!unfolded} locked={busy || !!card} crisp={zoomed} onIndex={onIndex} onZoom={onZoom} onPan={onPan} onStory={onStory} />
                 </div>
               </>
             )}

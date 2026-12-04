@@ -73,11 +73,13 @@ interface ReaderProps {
   crisp: boolean;
   onIndex(index: number): void;
   onZoom(x: number, y: number): void;
+  /** Zoomed in, dragging moves the sheet by this many screen pixels. */
+  onPan(dx: number, dy: number): void;
   /** A plain click on a story: open it in the reading card. */
   onStory?(path: string): void;
 }
 
-export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ issue, hidden, locked, crisp, onIndex, onZoom, onStory }, ref) {
+export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ issue, hidden, locked, crisp, onIndex, onZoom, onPan, onStory }, ref) {
   const [index, setIndex] = useState(0);
   const [mounted, setMounted] = useState(1);
   const els = useRef(new Map<number, LeafEls>());
@@ -87,7 +89,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     leaf: -1,
     p: 0,
     tween: null as gsap.core.Tween | null,
-    drag: null as null | { id: number; x0: number; scale: number; base: number; leaf: number; active: boolean; v: number; t: number; moved: boolean; resume: number | null },
+    drag: null as null | { id: number; x0: number; y0: number; panning: boolean; scale: number; base: number; leaf: number; active: boolean; v: number; t: number; moved: boolean; resume: number | null },
     swallowClick: false,
     grab: 0.62,
     /** where the running tween is headed: a press that does not move lets it carry on there */
@@ -100,8 +102,8 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     stackRef.current = n;
     setStackState(n);
   };
-  const props = useRef({ locked, onIndex, onZoom, onStory });
-  props.current = { locked, onIndex, onZoom, onStory };
+  const props = useRef({ locked, onIndex, onZoom, onPan, onStory });
+  props.current = { locked, onIndex, onZoom, onPan, onStory };
   const storyTimer = useRef(0);
   const crispRef = useRef(crisp);
   crispRef.current = crisp;
@@ -410,7 +412,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     const st = s.current;
     st.swallowClick = false;
     const rect = el.current!.getBoundingClientRect();
-    const drag = { id: e.pointerId, x0: e.clientX, scale: rect.width / PAGE_W, base: 0, leaf: -1, active: false, v: 0, t: performance.now(), moved: false, resume: null as number | null };
+    const drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, panning: false, scale: rect.width / PAGE_W, base: 0, leaf: -1, active: false, v: 0, t: performance.now(), moved: false, resume: null as number | null };
     if (!st.tween) st.grab = clamp01((e.clientY - rect.top) / rect.height);
     if (st.tween) {
       // caught mid-turn: the sheet stops in the hand, exactly where it is (same grab, same P)
@@ -439,9 +441,21 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     const drag = st.drag;
     if (!drag || drag.id !== e.pointerId) return;
     if (!drag.active) {
+      if (crispRef.current) {
+        // zoomed: a drag moves the sheet under the glass, it never turns a page
+        if (!drag.panning) {
+          if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+          drag.panning = true;
+          st.swallowClick = true;
+          capture(e.pointerId);
+        }
+        props.current.onPan(e.clientX - drag.x0, e.clientY - drag.y0);
+        drag.x0 = e.clientX;
+        drag.y0 = e.clientY;
+        return;
+      }
       const dx = (e.clientX - drag.x0) / drag.scale;
       if (Math.abs(dx) < 6) return;
-      if (crispRef.current) return; // zoomed: moving the pointer pans, it never turns
       if (dx < 0 && st.index < PAGE_COUNT - 1) {
         drag.leaf = st.index;
         drag.base = 0;
@@ -489,6 +503,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     if (!drag || drag.id !== e.pointerId) return;
     if (!drag.active) {
       st.drag = null;
+      if (drag.panning) return;
       if ((e.target as Element).closest('a')) return; // the click opens the link
       // A plain click: the outer eighth of the page turns it; a story opens in the reading card,
       // after a beat, so that a double-click can still zoom instead.

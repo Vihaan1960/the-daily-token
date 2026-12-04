@@ -125,7 +125,7 @@ export const Hud = memo(function Hud(p: HudProps) {
 
   let hint: ReactNode = null;
   if (p.issue && !p.busy && !p.archiveOpen && !p.card) {
-    if (p.zoomed) hint = <>Move to pan · double-click or Esc to step back</>;
+    if (p.zoomed) hint = <>Scroll to pan · double-click or Esc to step back</>;
     else if (!p.unfolded && !p.persist.hints.unfold)
       hint = (
         <>
