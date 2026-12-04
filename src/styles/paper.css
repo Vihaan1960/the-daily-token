@@ -168,8 +168,12 @@
 .flow--1 { columns: 1; }
 .flow--2 { columns: 2; }
 .flow--3 { columns: 3; }
-.news { break-inside: avoid; padding-bottom: 0.9em; margin-bottom: 0.9em; border-bottom: 1px solid rgba(28, 24, 20, 0.45); }
-.news .kicker { font-size: 0.62em; margin-bottom: 0.45em; }
+/* stories run on from one column to the next, as in a newspaper, so full pages fill evenly */
+.news { break-inside: auto; padding-bottom: 0.9em; margin-bottom: 0.9em; border-bottom: 1px solid rgba(28, 24, 20, 0.45); }
+.news .kicker { font-size: 0.62em; margin-bottom: 0.45em; break-after: avoid; }
+.flow .news__hl { break-after: avoid; break-inside: avoid; }
+.flow .src { break-before: avoid; break-inside: avoid; }
+.front__lower .news { break-inside: avoid; }
 .news__hl { margin: 0 0 0.35em; font: 700 1.28em/1.12 var(--f-head); letter-spacing: -0.01em; text-wrap: balance; }
 .news--m .news__hl { font-size: 1.7em; font-weight: 800; line-height: 1.06; }
 .also { break-inside: auto; }

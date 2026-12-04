@@ -4,7 +4,7 @@
  * places the "Today in 60 seconds" pointers, checks that every cluster is printed exactly once or
  * omitted with a reason, and checks the Number of the Day against the fetched text.
  */
-import { BUDGETS, CAPACITY, UPDATE_LOAD, validatePages, type ValidationError } from '../src/lib/schema';
+import { BUDGETS, CAPACITY, STORY_EXTRA, UPDATE_EXTRA, UPDATE_LOAD, sectionLoad, validatePages, type ValidationError } from '../src/lib/schema';
 import { PAGE_KEYS, PAGE_SCOPE, PAGE_TITLES, SECTION_KEYS, type Coverage, type IssuePages, type PageKey, type PrintedGraphic, type SectionKey, type SourceRef, type Story, type Update } from '../src/lib/types';
 import { buildGraphics, type DraftGraphic, type Placed } from './graphics';
 
@@ -32,14 +32,14 @@ export interface Material {
   note: string;
   pages: Record<string, { title: string; scope: string }>;
   budgets: typeof BUDGETS;
-  capacity: typeof CAPACITY & { updateCost: number };
+  capacity: typeof CAPACITY & { storyExtra: number; updateExtra: number; quickLine: number };
   sourcesUsed: { name: string; url: string; items: number }[];
   sourcesFailed: { name: string; reason: string }[];
   clusters: MaterialCluster[];
 }
 
 export const materialPages = () => Object.fromEntries(PAGE_KEYS.map((k) => [k, { title: PAGE_TITLES[k], scope: PAGE_SCOPE[k] }]));
-export const materialCapacity = () => ({ ...CAPACITY, updateCost: UPDATE_LOAD });
+export const materialCapacity = () => ({ ...CAPACITY, storyExtra: STORY_EXTRA, updateExtra: UPDATE_EXTRA, quickLine: UPDATE_LOAD });
 
 /* ── draft (what the editor writes; see editor/draft.schema.json) ──────── */
 
@@ -186,6 +186,13 @@ export function draftToPages(draft: Draft, material: Material): DraftResult {
     });
   }
   if (pages) errors.push(...validatePages(pages));
+  // no section page may be left thin while its own news sits in Quick Hits
+  for (const key of SECTION_KEYS) {
+    if (!pages) break;
+    const load = sectionLoad(pages[key].stories, pages[key].updates);
+    const waiting = pages.quick.updates.filter((u) => u.section === key).length;
+    if (load < CAPACITY.fill && waiting) errors.push({ path: key, message: `${PAGE_TITLES[key]} is thin (${load} of ${CAPACITY.fill} at least) while ${waiting} of its items are in Quick Hits: move them back to the page, as stories where the material supports it`, kind: 'fill' });
+  }
   const coverage: Coverage = { candidates: material.clusters.length, printed: usedAt.size, omitted };
   const { graphics, warnings } = pages ? buildGraphics(draft?.graphics, placed, material.clusters, pages) : { graphics: {}, warnings: [] };
   return { pages, graphics, coverage, errors, warnings };

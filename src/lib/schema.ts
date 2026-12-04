@@ -1,16 +1,18 @@
 import { PAGE_TITLES, SECTION_KEYS, type Issue, type IssuePages, type SectionKey, type SourceRef, type Story, type Update } from './types';
 
 /**
- * Word budgets and page capacities. Stories say what happened and why it matters in two or
- * three sentences; the lead runs to about 120 words; everything else is a one-line update.
- * A page's load is its story words plus a fixed allowance per update line; the renderer is
- * laid out to hold CAPACITY of load without shrinking type below a readable size.
+ * Word budgets and page capacities. Stories explain their headline in plain words (what
+ * happened, what it means, why it matters); the lead runs to about 120 words; everything else
+ * is a one-sentence update. A page's load is measured in words of column space: each story or
+ * update costs its words plus a fixed allowance for its headline, credit line and spacing;
+ * a section page holds CAPACITY of load at the one body size, and should carry at least `fill`
+ * of it when the day has the news.
  */
 export const BUDGETS = {
   lead: { min: 80, max: 130 },
-  story: { min: 22, max: 80 },
+  story: { min: 40, max: 110 },
   frontStory: { min: 22, max: 60 }, // the front's four stories share one row
-  update: { min: 5, max: 32 },
+  update: { min: 5, max: 40 },
   headline: { max: 14 },
   deck: { max: 26 },
   sixty: { min: 3, max: 10, words: 16 },
@@ -18,9 +20,13 @@ export const BUDGETS = {
   numberContext: { max: 40 },
 } as const;
 
-export const UPDATE_LOAD = 20; // one update line costs about as much room as 20 words of story
+export const UPDATE_LOAD = 20; // one Quick Hits line (short) on the quick page
+/** Column space beyond the words themselves, on section pages. */
+export const STORY_EXTRA = 30; // headline, kicker, credit line, rule
+export const UPDATE_EXTRA = 12; // bullet, inline credit, spacing
 export const CAPACITY = {
-  section: 400, // per section page (2-6) at the fixed 17.5px body, with the page's graphic
+  section: 680, // per section page (2-7) at the fixed 17.5px body, with the page's graphic
+  fill: 520, // a section page below this should take its Quick Hits back
   quick: 600, // page 8: updates only (plus the Number of the Day and credits, laid out separately)
 } as const;
 
@@ -31,7 +37,7 @@ const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
 export interface ValidationError {
   path: string;
   message: string;
-  kind: 'structure' | 'length' | 'capacity';
+  kind: 'structure' | 'length' | 'capacity' | 'fill';
 }
 
 function checkText(path: string, text: unknown, min: number, max: number, errs: ValidationError[]) {
@@ -79,8 +85,9 @@ function checkUpdate(path: string, u: Update | undefined, errs: ValidationError[
   checkSources(path, u, errs);
 }
 
-/** Room a section's content needs, in words. */
-export const sectionLoad = (stories: Story[], updates: Update[]) => stories.reduce((a, s) => a + wordCount(s.body) + 8, 0) + updates.length * UPDATE_LOAD;
+/** Room a section's content needs, in words of column space. */
+export const sectionLoad = (stories: Story[], updates: Update[]) =>
+  stories.reduce((a, s) => a + wordCount(s.body ?? '') + STORY_EXTRA, 0) + updates.reduce((a, u) => a + wordCount(u.text ?? '') + UPDATE_EXTRA, 0);
 
 /** Validates the editorial part of an issue. Returns [] when it is fit to print. */
 export function validatePages(p: IssuePages | undefined): ValidationError[] {

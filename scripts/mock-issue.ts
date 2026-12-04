@@ -1,6 +1,6 @@
 import type { Issue, SectionKey } from '../src/lib/types';
 import { draftToPages, materialCapacity, materialPages, type Draft, type Material, type MaterialCluster } from './draft';
-import { BUDGETS, CAPACITY, UPDATE_LOAD } from '../src/lib/schema';
+import { BUDGETS, CAPACITY, UPDATE_LOAD, STORY_EXTRA, UPDATE_EXTRA } from '../src/lib/schema';
 
 /**
  * Specimen edition for `npm run generate -- --mock`: placeholder copy at realistic lengths,
@@ -107,17 +107,22 @@ export function buildMockIssue(date: string, number: number, opts: { stress?: bo
   let base = SPECIMEN;
   if (opts.stress) {
     // Fill every page to its limit, never past it: the layout must hold the worst valid day.
+    const STORY = Number(process.env.DT_STRESS_STORY || 85);
+    const UPD = Number(process.env.DT_STRESS_UPDATE || 24);
     const words = (t: string) => t.split(/\s+/).length;
-    const cost = (s: Spec) => (s.kind === 'story' ? words(s.body) + 8 : UPDATE_LOAD);
+    const cost = (s: Spec) => words(s.body) + (s.kind === 'story' ? STORY_EXTRA : UPDATE_EXTRA);
     const pad = (text: string, n: number) => {
       let out = text;
       while (words(out) < n) out += ' ' + text;
       return out.split(/\s+/).slice(0, n).join(' ').replace(/[,;:]?$/, '.');
     };
+    const sections: SectionKey[] = ['models', 'products', 'policy', 'business', 'buzz', 'open'];
+    // stories and updates as long as a real edition writes them
+    const grown = SPECIMEN.map((s) => (s.place === 'lead' || s.place === 'front' || s.place === 'quick' ? s : { ...s, body: pad(s.body, s.kind === 'story' ? STORY : UPD) }));
     const extra: Spec[] = [];
     const target = Number(process.env.DT_STRESS_LOAD || CAPACITY.section);
-    for (const k of ['models', 'products', 'policy', 'business', 'buzz', 'open'] as SectionKey[]) {
-      const pool = SPECIMEN.filter((s) => s.place === k);
+    for (const k of sections) {
+      const pool = grown.filter((s) => s.place === k);
       let load = pool.reduce((a, s) => a + cost(s), 0);
       for (let i = 0; i < 200; i++) {
         const s = pool[i % pool.length];
@@ -129,11 +134,11 @@ export function buildMockIssue(date: string, number: number, opts: { stress?: bo
         load += cost(s);
       }
     }
-    const quick = SPECIMEN.filter((s) => s.place === 'quick');
+    const quick = grown.filter((s) => s.place === 'quick');
     const room = Math.floor(CAPACITY.quick / UPDATE_LOAD) - quick.length;
     for (let i = 0; i < room; i++) extra.push({ ...quick[i % quick.length] });
     // the front at its longest: a 150-word lead, four 80-word stories with long headlines
-    base = [...SPECIMEN, ...extra].map((s) =>
+    base = [...grown, ...extra].map((s) =>
       s.place === 'lead'
         ? { ...s, body: pad(s.body, BUDGETS.lead.max) }
         : s.place === 'front'
@@ -212,7 +217,7 @@ export function buildMockIssue(date: string, number: number, opts: { stress?: bo
   };
   const { pages, graphics, coverage, errors, warnings } = draftToPages(draft, material);
   if (!warnings.some((w) => w.includes('Invented Figures'))) throw new Error('the graphics check failed to refuse invented figures');
-  const fatal = errors.filter((e) => e.kind !== 'length');
+  const fatal = errors.filter((e) => e.kind !== 'length' && e.kind !== 'fill');
   if (!pages || fatal.length) throw new Error(`specimen draft is invalid:\n${fatal.map((e) => `  ${e.path}: ${e.message}`).join('\n')}`);
   return {
     date,

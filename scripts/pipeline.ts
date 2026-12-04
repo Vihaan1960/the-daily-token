@@ -47,6 +47,10 @@ interface Item {
 }
 
 const TIMEOUT = 10_000;
+/** Feed text kept per item: more for the biggest stories, so the editor can explain them. */
+const SNIPPET_LONG = 1500;
+const SNIPPET_SHORT = 500;
+const DEEP_CLUSTERS = 35;
 const MAX_AGE_H = 36;
 const UA = 'Mozilla/5.0 (compatible; DailyTokenBot/1.0; daily AI news digest)';
 
@@ -93,7 +97,8 @@ function parseFeed(xml: string): { title: string; url: string; date: string; sni
       url = alt ? decode(alt[1]) : '';
     }
     const date = strip(tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date'));
-    const snippet = strip(tag(b, 'description') || tag(b, 'summary') || tag(b, 'media:description') || tag(b, 'content:encoded') || tag(b, 'content'));
+    // the fullest text the feed carries, whichever element it is in
+    const snippet = ['description', 'summary', 'media:description', 'content:encoded', 'content'].map((name) => strip(tag(b, name))).sort((a, b) => b.length - a.length)[0];
     return { title: strip(tag(b, 'title')), url: url || strip(tag(b, 'guid')), date, snippet };
   });
 }
@@ -206,7 +211,7 @@ async function fetchSource(def: SourceDef, now: number): Promise<FetchResult> {
           group: def.group,
           primary: !!def.primary,
           publishedAt: x.date,
-          snippet: clip(x.snippet, 500),
+          snippet: clip(x.snippet, SNIPPET_LONG),
           points: 'points' in x ? (x.points as number | undefined) : undefined,
           article: 'article' in x ? (x.article as string | undefined) : undefined,
         }));
@@ -300,12 +305,12 @@ function cluster(items: Item[], now: number): Cluster[] {
 
 /* ── material for the editor ──────────────────────────────────────────── */
 
-const toMaterial = (c: Cluster): MaterialCluster => ({
+const toMaterial = (c: Cluster, rank: number): MaterialCluster => ({
   id: c.id,
   score: Math.round(c.score * 100) / 100,
   groups: [...new Set(c.items.map((i) => i.group))],
   sources: c.sources,
-  items: c.items.map((i) => ({ source: i.source, title: i.title, url: i.url, publishedAt: i.publishedAt, snippet: i.snippet, ...(i.points ? { points: i.points } : {}) })),
+  items: c.items.map((i) => ({ source: i.source, title: i.title, url: i.url, publishedAt: i.publishedAt, snippet: clip(i.snippet, rank < DEEP_CLUSTERS ? SNIPPET_LONG : SNIPPET_SHORT), ...(i.points ? { points: i.points } : {}) })),
 });
 
 /** Fetches every source and returns ALL distinct stories in the window (no shortlist), with ids. */
