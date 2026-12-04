@@ -1,7 +1,7 @@
 import { forwardRef, memo, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { PAGE_COUNT, type Issue } from '../lib/types';
-import { clamp01, reading } from '../lib/bus';
+import { clamp01, motion, reading, whenStill } from '../lib/bus';
 import { play } from '../lib/sound';
 import { PAGE_W, prefersReducedMotion } from '../tokens';
 import { Page } from '../paper/Page';
@@ -39,7 +39,7 @@ interface LeafEls {
   cast: HTMLDivElement;
 }
 
-const Leaf = memo(function Leaf({ issue, k, far, register }: { issue: Issue; k: number; far: boolean; register: (k: number, els: LeafEls | null) => void }) {
+const Leaf = memo(function Leaf({ issue, k, far, current, register }: { issue: Issue; k: number; far: boolean; current: boolean; register: (k: number, els: LeafEls | null) => void }) {
   const root = useRef<HTMLDivElement>(null);
   const clip = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ const Leaf = memo(function Leaf({ issue, k, far, register }: { issue: Issue; k: 
     return () => register(k, null);
   }, [k, register]);
   return (
-    <div className={`leaf${far ? ' leaf--far' : ''}`} ref={root} style={{ zIndex: PAGE_COUNT - k }}>
+    <div className={`leaf${far ? ' leaf--far' : ''}${current ? ' leaf--current' : ''}`} ref={root} style={{ zIndex: PAGE_COUNT - k }}>
       <div className="leaf__clip" ref={clip}>
         <div className="leaf__page" ref={page}>
           <Page issue={issue} index={k} />
@@ -202,12 +202,16 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     const e = els.current.get(k);
     if (!e) return;
     const f = PAGE_W * (1 - p);
-    e.clip.style.transform = `translate3d(${f - PAGE_W}px,0,0)`;
-    e.page.style.transform = `translate3d(${PAGE_W - f}px,0,0)`;
+    const mid = p > 0.0005 && p < 0.9995;
+    // A sheet lying flat carries no transforms and no peel parts: each would be a page-sized
+    // layer, redrawn at every step of a zoom.
+    const flat = p <= 0.0005;
+    e.clip.style.transform = flat ? '' : `translate3d(${f - PAGE_W}px,0,0)`;
+    e.page.style.transform = flat ? '' : `translate3d(${PAGE_W - f}px,0,0)`;
+    e.flap.style.display = e.edge.style.display = e.fold.style.display = e.cast.style.display = mid ? '' : 'none';
     e.flap.style.transform = `translate3d(${f}px,0,0)`;
     e.edge.style.transform = `translate3d(${f - 110}px,0,0)`;
     e.cast.style.transform = `translate3d(${f}px,0,0)`;
-    const mid = p > 0.0005 && p < 0.9995;
     const k2 = mid ? (0.3 + 0.7 * Math.sin(Math.PI * p)).toFixed(3) : '0';
     e.edge.style.opacity = e.fold.style.opacity = e.cast.style.opacity = k2;
     e.root.style.visibility = p >= 0.9995 ? 'hidden' : 'visible';
@@ -303,20 +307,13 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   // Mount the remaining pages one at a time while idle, so no turn ever waits on layout.
   useEffect(() => {
     if (mounted >= PAGE_COUNT) return;
-    let cancelled = false;
+    let cancel = () => {};
     const step = () => {
-      if (cancelled) return;
-      if (gsap.globalTimeline.getChildren(false, true, false).some((t) => t.isActive()) || s.current.drag) {
-        id = window.setTimeout(step, 250);
-        return;
-      }
-      setMounted((m) => Math.min(PAGE_COUNT, m + 1));
+      if (s.current.drag) cancel = whenStill(step, 250);
+      else setMounted((m) => Math.min(PAGE_COUNT, m + 1));
     };
-    let id = window.setTimeout(step, mounted < 2 ? 60 : 260);
-    return () => {
-      cancelled = true;
-      clearTimeout(id);
-    };
+    cancel = whenStill(step, mounted < 2 ? 60 : 260);
+    return () => cancel();
   }, [mounted]);
 
   useEffect(() => () => void s.current.tween?.kill(), []);
@@ -332,8 +329,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       const order = [...Array(PAGE_COUNT).keys()].sort((a, b) => Math.abs(a - at) - Math.abs(b - at));
       const k = order.find((i) => !bitmaps.current.has(i) && els.current.has(i));
       if (k == null) return;
-      const busy = s.current.tween || s.current.drag || gsap.globalTimeline.getChildren(false, true, false).some((t) => t.isActive());
-      if (busy) {
+      if (s.current.drag || motion.busy()) {
         id = window.setTimeout(step, 300);
         return;
       }
@@ -538,9 +534,12 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   }, []);
 
 
-  // Pages within reach stay painted (under the current one), so a turn never waits on paint.
-  const lo = Math.max(0, index - 1);
-  const hi = Math.min(PAGE_COUNT - 1, index + 2);
+  // Pages within reach stay painted (under the current one), so a turn never waits on paint. The
+  // reach moves on a beat after a turn lands, so painting the new page never snags the landing.
+  const [reach, setReach] = useState(0);
+  useEffect(() => whenStill(() => setReach(index), 350), [index]);
+  const lo = Math.max(0, reach - 1);
+  const hi = Math.min(PAGE_COUNT - 1, reach + 2);
   return (
     <div
       className={`reader${hidden ? ' reader--hidden' : ''}${crisp ? ' reader--crisp' : ''}`}
@@ -566,7 +565,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     >
       <EdgeStack count={stack} className="reader__stack" style={{ right: 'calc(100% - 2px)' }} />
       {Array.from({ length: Math.max(mounted, Math.min(PAGE_COUNT, index + 2)) }, (_, k) => (
-        <Leaf key={k} issue={issue} k={k} far={k < lo || k > hi} register={register} />
+        <Leaf key={k} issue={issue} k={k} far={k < lo || k > hi} current={k === index} register={register} />
       ))}
       <canvas
         ref={curlEl}

@@ -33,6 +33,8 @@ export function App() {
   const [boot, setBoot] = useState<Boot>({ status: 'loading', entries: [], offline: false, error: null });
   const [assets, setAssets] = useState(false);
   const [introDone, setIntroDone] = useState(false);
+  const [curtain, setCurtain] = useState(false); // the intro is holding still
+  const [staged, setStaged] = useState(false); // the desk is set behind it
   const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
   const [proofIssue, setProofIssue] = useState<Issue | null>(null);
   const initialDate = useRef(deepLinkDate()).current;
@@ -64,8 +66,16 @@ export function App() {
     return () => mq.removeEventListener('change', onMq);
   }, [refresh, proof]);
 
-  const ready = assets && boot.status !== 'loading';
+  const ready = assets && boot.status !== 'loading' && (narrow || staged);
   const onIntroDone = useCallback(() => setIntroDone(true), []);
+  const onHold = useCallback(() => setCurtain(true), []);
+  const onStaged = useCallback(() => setStaged(true), []);
+  // never keep the curtain down for a slow edition: it can arrive on the open desk
+  useEffect(() => {
+    if (!curtain) return;
+    const id = window.setTimeout(onStaged, 6000);
+    return () => clearTimeout(id);
+  }, [curtain, onStaged]);
 
   if (proof) {
     return (
@@ -80,8 +90,8 @@ export function App() {
     <>
       <InkDefs />
       {assets && narrow && boot.status !== 'loading' && <Stacked entries={boot.entries} initialDate={initialDate} error={boot.error} />}
-      {assets && !narrow && <Desk entries={boot.entries} offline={boot.offline} initialDate={initialDate} revealed={introDone && boot.status !== 'loading'} bootError={boot.error} onRefresh={refresh} />}
-      {!introDone && <Intro ready={ready} onDone={onIntroDone} />}
+      {assets && !narrow && curtain && <Desk entries={boot.entries} offline={boot.offline} initialDate={initialDate} staging={curtain && boot.status !== 'loading'} onStaged={onStaged} revealed={introDone && boot.status !== 'loading'} bootError={boot.error} onRefresh={refresh} />}
+      {!introDone && <Intro ready={ready} onHold={onHold} onDone={onIntroDone} />}
       {!narrow && <Cursor />}
     </>
   );

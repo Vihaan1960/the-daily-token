@@ -1,12 +1,14 @@
 /**
- * Renders the app icon, favicon and link-preview image from the masthead type.
- *   npm run assets   →  build/icon.png (1024²), public/favicon.png (64²), public/og.png (1200×630)
+ * Renders the app icon, favicon, link-preview image and the paper and wood textures.
+ *   npm run assets   →  build/icon.png (1024²), public/favicon.png (64²), public/og.png (1200×630),
+ *                       src/assets/textures/*.webp
  * Runs inside Electron so the real fonts and an offscreen Chromium do the typesetting.
  */
 const { app, BrowserWindow } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
+const TEXTURES = require('./texture-svgs.cjs');
 
 const ROOT = path.join(__dirname, '..');
 const font = (p) => pathToFileURL(path.join(ROOT, 'node_modules', p)).href;
@@ -92,6 +94,30 @@ async function render(html, width, height, out, outSize = width) {
   console.log(`  wrote ${path.relative(ROOT, out)} (${outSize}×${outH})`);
 }
 
+/** Each noise SVG, rasterised once and saved as WebP. */
+async function bake() {
+  const win = new BrowserWindow({ show: false, webPreferences: { offscreen: true } });
+  await win.loadURL('data:text/html,<meta charset="utf-8">');
+  const dir = path.join(ROOT, 'src', 'assets', 'textures');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [name, markup, w, h] of TEXTURES) {
+    const url = await win.webContents.executeJavaScript(`(async () => {
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(${JSON.stringify(markup)});
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = ${w};
+      c.height = ${h};
+      c.getContext('2d').drawImage(img, 0, 0, ${w}, ${h});
+      return c.toDataURL('image/webp', 0.9);
+    })()`);
+    const data = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+    fs.writeFileSync(path.join(dir, `${name}.webp`), data);
+    console.log(`  wrote src/assets/textures/${name}.webp (${Math.round(data.length / 1024)} KB)`);
+  }
+  win.destroy();
+}
+
 app.disableHardwareAcceleration();
 app.on('window-all-closed', () => {}); // keep running between renders
 app.whenReady().then(async () => {
@@ -99,6 +125,7 @@ app.whenReady().then(async () => {
     await render(ICON(1024), 1024, 1024, path.join(ROOT, 'build', 'icon.png'));
     await render(ICON(256), 256, 256, path.join(ROOT, 'public', 'favicon.png'), 64);
     await render(OG, 1200, 630, path.join(ROOT, 'public', 'og.png'));
+    await bake();
   } catch (err) {
     console.error(err);
     process.exitCode = 1;

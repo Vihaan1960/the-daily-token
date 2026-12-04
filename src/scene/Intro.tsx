@@ -1,17 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ease, prefersReducedMotion } from '../tokens';
+import { EdgeStack } from './EdgeStack';
 
 /**
  * About three seconds: the nameplate inks in on black, a rule draws, then the camera pulls
  * back and the black lifts to reveal the desk. Fonts, textures and the first edition load
- * behind it; if they are slow the nameplate simply holds. Any click or key skips.
+ * behind it. Once the nameplate is drawn and still (`onHold`), the paper is set behind the
+ * curtain, where a busy moment cannot be seen; the pull-back starts when it is ready.
+ * Any click or key skips.
  */
-export function Intro({ ready, onDone }: { ready: boolean; onDone(): void }) {
+export function Intro({ ready, onHold, onDone }: { ready: boolean; onHold(): void; onDone(): void }) {
   const root = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const state = useRef({ ready, skip: false, held: false, finished: false });
   const [waiting, setWaiting] = useState(false);
+  const [warm, setWarm] = useState(false);
   state.current.ready = ready;
 
   useLayoutEffect(() => {
@@ -33,7 +37,10 @@ export function Intro({ ready, onDone }: { ready: boolean; onDone(): void }) {
       t.add(finish);
       t.pause();
       tl.current = t;
-      gsap.delayedCall(0.2, () => st.ready && t.play());
+      gsap.delayedCall(0.2, () => {
+        onHold();
+        if (st.ready) t.play();
+      });
       st.held = true;
       return () => void t.kill();
     }
@@ -44,6 +51,8 @@ export function Intro({ ready, onDone }: { ready: boolean; onDone(): void }) {
     t.fromTo(el.querySelector('.intro__tag'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: ease.out }, 1.05);
     t.addLabel('hold', 1.75);
     t.add(() => {
+      setWarm(true);
+      onHold();
       if (!st.ready && !st.finished) {
         st.held = true;
         setWaiting(true);
@@ -60,7 +69,17 @@ export function Intro({ ready, onDone }: { ready: boolean; onDone(): void }) {
     }, 'out');
     t.add(finish, 'out+=1.15');
     tl.current = t;
-    return () => void t.kill();
+    // start inking once the nameplate's type is in and the window has painted: nothing to stutter
+    t.pause();
+    let alive = true;
+    const painted = new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    void Promise.all([painted, document.fonts.load('1em "Manufacturing Consent"').catch(() => [])]).then(() => {
+      if (alive && !st.skip) t.play();
+    });
+    return () => {
+      alive = false;
+      t.kill();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -77,6 +96,7 @@ export function Intro({ ready, onDone }: { ready: boolean; onDone(): void }) {
     const skip = () => {
       const st = state.current;
       st.skip = true;
+      onHold();
       if (st.ready) tl.current?.progress(1);
     };
     window.addEventListener('pointerdown', skip);
@@ -89,6 +109,13 @@ export function Intro({ ready, onDone }: { ready: boolean; onDone(): void }) {
 
   return (
     <div className="intro" ref={root} role="presentation">
+      {/* drawn once, unseen, while the nameplate holds still: the graphics card sets up these
+          effects now, not as the first page turns */}
+      {warm && (
+        <div className="intro__warm" aria-hidden="true">
+          <EdgeStack count={7} />
+        </div>
+      )}
       <div className="intro__inner">
         <div className="intro__rule" />
         <div className="intro__name" aria-label="The Daily Token">

@@ -41,7 +41,15 @@
 .rig, .rigshadow { position: absolute; left: 0; top: 0; width: 1100px; height: 1700px; transform-origin: 0 0; }
 .rig { transform-style: preserve-3d; }
 .rig--moving { will-change: transform; }
-.rig__shadow { position: absolute; left: 0; top: 0; width: 550px; height: 850px; transform-origin: 0 0; background: rgba(0, 0, 0, 0.7); border-radius: 10px; filter: blur(30px); }
+/* While the paper is moving (or under the reading glass) only what can be seen is drawn: the
+   sheets beneath the current one, and the ink's faint bleed, would be repainted every frame. */
+.rig--moving .leaf:not(.leaf--current), .reader--crisp .leaf:not(.leaf--current) { visibility: hidden !important; }
+.rig--moving .page__ink { text-shadow: none; mix-blend-mode: normal; }
+.rig--moving .page { isolation: auto; }
+.rigshadow:has(+ .rig--moving) { will-change: transform; }
+.rig__shadow { position: absolute; left: 0; top: 0; width: 550px; height: 850px; transform-origin: 0 0; }
+/* soft edge from a box shadow: a blur filter is recomputed on every frame of a move */
+.rig__shadow::before { content: ''; position: absolute; inset: 36px; background: rgba(0, 0, 0, 0.7); border-radius: 10px; box-shadow: 0 0 60px 36px rgba(0, 0, 0, 0.7); }
 .rig__paper { position: absolute; inset: 0; transform-style: preserve-3d; outline: none; }
 .rig__paper:focus-visible .fold__tl { outline: 6px solid var(--c-cream); outline-offset: 8px; }
 
@@ -79,6 +87,8 @@
 .leaf__clip { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
 .leaf__page { position: absolute; inset: 0; will-change: transform; }
 .reader--crisp .leaf__clip, .reader--crisp .leaf__page, .leaf--far .leaf__clip, .leaf--far .leaf__page { will-change: auto; }
+/* while the sheet is travelling its picture is only stretched; it is redrawn sharp once it stops */
+.rig--moving .leaf--current .leaf__clip, .rig--moving .leaf--current .leaf__page { will-change: transform; }
 .leaf__flap {
   position: absolute;
   inset: 0;
@@ -246,8 +256,11 @@
 .intro__rule { width: min(74vw, 940px); height: 3px; margin: 0 auto 28px; background: currentColor; transform: scaleX(0); }
 .intro__rule--thin { height: 1px; margin: 24px auto 20px; }
 .intro__tag { font: 500 13px/1 var(--f-sans); letter-spacing: 0.44em; text-transform: uppercase; opacity: 0; }
+.intro__warm { position: absolute; left: 60px; top: 0; width: 60px; height: 100%; opacity: 0.004; pointer-events: none; }
 .intro__wait { position: absolute; left: 0; right: 0; bottom: 14vh; text-align: center; font: 400 11px/1 var(--f-sans); letter-spacing: 0.3em; text-transform: uppercase; opacity: 0; transition: opacity var(--d-medium) var(--e-out); }
-.intro__wait.is-on { opacity: 0.55; }
+.intro__wait.is-on { opacity: 0.55; transition-delay: 0.9s; }
+/* the pull-back moves two whole screens: each gets its own layer while the intro is up */
+.intro, .intro__inner, #root:has(> .intro) > .desk { will-change: transform, opacity; }
 .intro__skip { position: absolute; right: 28px; bottom: 24px; font: 400 10.5px/1 var(--f-sans); letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.32; }
 
 /* ── narrow-screen fallback ───────────────────────────────────────────────── */
@@ -277,11 +290,13 @@
 /* WebGL turning sheet: drawn over the leaves, never takes pointer events */
 .reader__curl { position: absolute; z-index: 20; pointer-events: none; visibility: hidden; }
 /* turned pages: the rounded bundle at the spine (EdgeStack), under the turning sheet */
-.reader__stack { z-index: 0; }
+/* its own small layer, so a growing bundle never repaints the page behind it */
+.reader__stack { z-index: 0; will-change: transform; }
 .reader--hidden .reader__stack, .reader--hidden .reader__curl { display: none; }
 
 /* turned pages, edge-on: a bundle of rounded newspaper folds (EdgeStack.tsx) */
-.estack { position: absolute; top: 0; bottom: 0; pointer-events: none; filter: drop-shadow(-5px 7px 7px rgba(0, 0, 0, 0.32)); }
+/* the bundle's shadow is a box shadow on its sheets: a drop-shadow filter stalls the frame it appears in */
+.estack { position: absolute; top: 0; bottom: 0; pointer-events: none; }
 .estack i {
   position: absolute;
   width: 16px;
@@ -290,4 +305,7 @@
   /* a rounded fold: shadow at the far edge, a highlight on the crown, paper toward the page */
   background: linear-gradient(90deg, rgba(92, 70, 40, 0.55) 0%, #d9cfba 22%, #fbf6ea 42%, #f1eadb 62%, #e6dcc7 100%);
   box-shadow: inset 0 3px 3px -2px rgba(255, 252, 244, 0.7), inset 0 -3px 4px -2px rgba(80, 60, 30, 0.35), -1px 0 0 rgba(70, 50, 25, 0.22);
+}
+.estack i:last-child {
+  box-shadow: inset 0 3px 3px -2px rgba(255, 252, 244, 0.7), inset 0 -3px 4px -2px rgba(80, 60, 30, 0.35), -5px 7px 9px rgba(0, 0, 0, 0.32);
 }

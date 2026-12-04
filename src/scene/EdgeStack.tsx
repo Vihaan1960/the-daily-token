@@ -9,8 +9,7 @@ import type { CSSProperties } from 'react';
 const SHEET = 6; // page px of thickness per turned sheet
 
 export function EdgeStack({ count, className = '', style }: { count: number; className?: string; style?: CSSProperties }) {
-  if (count <= 0) return null;
-  const n = Math.min(count, 7);
+  const n = Math.max(0, Math.min(count, 7));
   return (
     <div className={`estack ${className}`} style={{ ...style, width: n * SHEET + 10 }} aria-hidden="true">
       {Array.from({ length: n }, (_, i) => {

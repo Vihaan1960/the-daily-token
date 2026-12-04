@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { PAGE_COUNT, type IndexEntry, type Issue } from '../lib/types';
 import { loadIssue, shareUrl } from '../lib/issues';
 import { fileIssue, markProgress, seeHint, useStore } from '../lib/store';
-import { clamp01, easeInOut, lerp, reading, seg, smooth } from '../lib/bus';
+import { clamp01, easeInOut, lerp, motion, reading, seg, smooth } from '../lib/bus';
 import { lightAt } from '../lib/time';
 import { play } from '../lib/sound';
 import { d, dur, ease, PAGE_H, PAGE_W, prefersReducedMotion } from '../tokens';
@@ -41,12 +41,15 @@ interface DeskProps {
   entries: IndexEntry[];
   offline: boolean;
   initialDate: string | null;
+  /** The intro curtain is still: set the paper behind it now. */
+  staging: boolean;
+  onStaged(): void;
   revealed: boolean;
   bootError: string | null;
   onRefresh(): void;
 }
 
-export function Desk({ entries, offline, initialDate, revealed, bootError, onRefresh }: DeskProps) {
+export function Desk({ entries, offline, initialDate, staging, onStaged, revealed, bootError, onRefresh }: DeskProps) {
   const persist = useStore();
   const latest = entries[0] ?? null;
   const today = latest && !persist.filed[latest.date] ? latest : null;
@@ -142,7 +145,8 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
     const opacity = S.drop > 0.72 ? (1 - seg(S.drop, 0.72, 1)).toFixed(3) : '1';
     // Hints live in the margin beside the paper, never over it.
     const left = Math.max(0, Math.round(Math.min(Tx, Tx - Math.sin(rad) * s * hv)));
-    if (Math.abs(left - S.paperLeft) > 2) {
+    // not during a zoom: a change on the root restyles the whole document, every frame
+    if (S.zoom === S.zoomT && Math.abs(left - S.paperLeft) > 2) {
       S.paperLeft = left;
       document.documentElement.style.setProperty('--paper-left', `${left}px`);
     }
@@ -239,7 +243,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
   };
 
   const unfold = () => {
-    if (S.busy || !live.current.onDesk || S.unfolded) return;
+    if (S.busy || !live.current.onDesk || S.unfolded || S.arrive > 0.05) return;
     seeHint('unfold');
     play('rustle');
     if (prefersReducedMotion()) {
@@ -309,14 +313,20 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
   api.current = { fileIt, unfold, toggleArchive, setZoom, pan, clampPan };
 
   /* ── entrances ──────────────────────────────────────────────────────────── */
+  // A fresh paper waits just off the desk until the curtain is up, then lands.
+  useEffect(() => {
+    if (!onDesk || !revealed || S.arrive !== 1) return;
+    play('rustle');
+    gsap.to(S, { arrive: 0, duration: 1.15, ease: ease.paper, delay: 0.1, onUpdate: mark });
+    gsap.delayedCall(0.55, () => play('thud'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onDesk, revealed]);
+
   useEffect(() => {
     if (!onDesk) return;
     mark();
-    if (S.arrive > 0) {
-      play('rustle');
-      gsap.to(S, { arrive: 0, duration: 1.15, ease: ease.paper, delay: 0.1, onUpdate: mark });
-      gsap.delayedCall(0.55, () => play('thud'));
-    }
+    // two frames on, the pages are set and painted
+    requestAnimationFrame(() => requestAnimationFrame(onStaged));
     if (S.drop > 0) {
       play('drawer');
       const tl = gsap.timeline({ onUpdate: mark, delay: 0.05 });
@@ -332,17 +342,19 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
 
   /* ── delivery: what belongs on the desk right now ───────────────────────── */
   useEffect(() => {
-    if (!revealed || onDesk || S.loading || S.busy || archiveOpen) return;
+    if (!staging || onDesk || S.loading || S.busy || archiveOpen) return;
+    const lay = (date: string, origin: Origin) => void place(date, origin, 'arrive').then((ok) => ok || onStaged());
     if (!S.booted) {
       S.booted = true;
       if (initialDate && entries.some((e) => e.date === initialDate)) {
-        void place(initialDate, initialDate === today?.date ? 'today' : 'archive', 'arrive');
+        lay(initialDate, initialDate === today?.date ? 'today' : 'archive');
         return;
       }
     }
-    if (today) void place(today.date, 'today', 'arrive');
+    if (today) lay(today.date, 'today');
+    else onStaged();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [revealed, onDesk, today?.date, busy, archiveOpen]);
+  }, [staging, onDesk, today?.date, busy, archiveOpen]);
 
   // Look for a new edition every minute and whenever the window comes back.
   useEffect(() => {
@@ -417,6 +429,7 @@ export function Desk({ entries, offline, initialDate, revealed, bootError, onRef
         S.dirty = false;
       }
       const moving = now < S.movingUntil;
+      if (moving) motion.hold(60);
       if (moving !== S.moving) {
         S.moving = moving;
         rig.current?.classList.toggle('rig--moving', moving);

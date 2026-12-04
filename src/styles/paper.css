@@ -50,9 +50,13 @@
     linear-gradient(180deg, transparent calc(50% - 70px), rgba(255, 252, 240, 0.1) calc(50% - 14px), rgba(70, 48, 20, 0.055) calc(50% + 6px), transparent calc(50% + 70px)),
     /* gutter shade at the spine and a thumb-worn outer edge */
     linear-gradient(90deg, rgba(60, 40, 15, 0.16), transparent 2.2%, transparent 97%, rgba(60, 40, 15, 0.12)),
+    linear-gradient(90deg, rgba(120, 84, 30, 0.07), transparent 36px, transparent calc(100% - 36px), rgba(120, 84, 30, 0.07)),
+    linear-gradient(180deg, rgba(120, 84, 30, 0.07), transparent 36px, transparent calc(100% - 36px), rgba(120, 84, 30, 0.07)),
     var(--tx-speck);
-  background-size: 100% 100%, 100% 100%, 512px 512px;
-  box-shadow: inset 0 0 36px rgba(120, 84, 30, 0.08), inset 0 0 5px rgba(60, 40, 15, 0.25);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 512px 512px;
+  /* edge shading is in the gradients above and the hairline below: a blurred inset shadow was
+     the costliest thing on the page to redraw while zooming */
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 15, 0.22);
 }
 
 /* ── masthead ─────────────────────────────────────────────────────────────── */
