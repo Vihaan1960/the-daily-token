@@ -14,3 +14,9 @@ import { App } from './App';
 
 applyTokens();
 createRoot(document.getElementById('root')!).render(<App />);
+
+// The web app installs on phones and opens offline. The desktop app has its own cache.
+const secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if (import.meta.env.PROD && secure && !window.dailyToken && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}

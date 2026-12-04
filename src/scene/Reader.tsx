@@ -15,8 +15,6 @@ import { EdgeStack } from './EdgeStack';
  * (turnPose in curl.ts). Going back plays the same motion in reverse. Coffee, dragging and
  * releasing all work on P, whatever draws it.
  */
-/** A drag across this many page widths turns a sheet all the way. */
-const DRAG_SPAN = PAGE_W * 1.5;
 
 /**
  * The reader: eight leaves stacked, one visible. A turning page is a bitmap of that page bent
@@ -27,6 +25,8 @@ const DRAG_SPAN = PAGE_W * 1.5;
  */
 export interface ReaderHandle {
   turn(dir: 1 | -1): void;
+  /** Drops whatever the pointer is doing (a second finger came down to pinch). */
+  cancel(): void;
 }
 
 interface LeafEls {
@@ -77,9 +77,11 @@ interface ReaderProps {
   onPan(dx: number, dy: number): void;
   /** A plain click on a story: open it in the reading card. */
   onStory?(path: string): void;
+  /** Page widths a drag covers to turn a sheet all the way (less on a small screen). */
+  span?: number;
 }
 
-export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ issue, hidden, locked, crisp, onIndex, onZoom, onPan, onStory }, ref) {
+export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ issue, hidden, locked, crisp, onIndex, onZoom, onPan, onStory, span = 1.5 }, ref) {
   const [index, setIndex] = useState(0);
   const [mounted, setMounted] = useState(1);
   const els = useRef(new Map<number, LeafEls>());
@@ -105,6 +107,8 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   const props = useRef({ locked, onIndex, onZoom, onPan, onStory });
   props.current = { locked, onIndex, onZoom, onPan, onStory };
   const storyTimer = useRef(0);
+  const lastTap = useRef({ t: 0, x: 0, y: 0 });
+  const touching = useRef(false);
   const crispRef = useRef(crisp);
   crispRef.current = crisp;
 
@@ -282,7 +286,11 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       animate(st.index - 1, 1, 0);
     }
   };
-  useImperativeHandle(ref, () => ({ turn }));
+  const cancel = () => {
+    clearTimeout(storyTimer.current);
+    release(true);
+  };
+  useImperativeHandle(ref, () => ({ turn, cancel }));
 
   // Test hook (scripts/drive): pose the current leaf at P without animating, or put it back.
   useEffect(() => {
@@ -393,7 +401,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
     if (!drag?.active || x == null) return;
     const dx = (x - drag.x0) / drag.scale;
     drag.moved = true;
-    const p = clamp01(drag.base - dx / DRAG_SPAN);
+    const p = clamp01(drag.base - dx / (PAGE_W * span));
     const now = performance.now();
     const dt = Math.max(1, now - drag.t) / 1000;
     drag.v = drag.v * 0.6 + ((p - st.p) / dt) * 0.4;
@@ -403,6 +411,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0 || props.current.locked) return;
+    touching.current = e.pointerType === 'touch';
     e.preventDefault();
     window.getSelection()?.removeAllRanges();
     const st = s.current;
@@ -501,13 +510,27 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       st.drag = null;
       if (drag.panning) return;
       if ((e.target as Element).closest('a')) return; // the click opens the link
+      // two taps in quick succession zoom (touch screens do not send a reliable double-click)
+      if (e.pointerType === 'touch') {
+        const last = lastTap.current;
+        const now = performance.now();
+        if (now - last.t < 300 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 30) {
+          lastTap.current = { t: 0, x: 0, y: 0 };
+          clearTimeout(storyTimer.current);
+          props.current.onZoom(e.clientX, e.clientY);
+          return;
+        }
+        lastTap.current = { t: now, x: e.clientX, y: e.clientY };
+      }
       // A plain click: the outer eighth of the page turns it; a story opens in the reading card,
       // after a beat, so that a double-click can still zoom instead.
       const rect = el.current!.getBoundingClientRect();
       const rel = (e.clientX - rect.left) / rect.width;
       // (zoomed in, the page edges are not turn zones: any click on a story reads it)
-      if (rel > 0.875 && !crispRef.current) turn(1);
-      else if (rel < 0.125 && !crispRef.current) turn(-1);
+      // (nor on a touch screen, where a swipe turns and every tap reads)
+      const edges = !crispRef.current && e.pointerType !== 'touch';
+      if (rel > 0.875 && edges) turn(1);
+      else if (rel < 0.125 && edges) turn(-1);
       else {
         const story = (e.target as Element).closest<HTMLElement>('.leaf [data-story]')?.dataset.story;
         clearTimeout(storyTimer.current);
@@ -549,7 +572,8 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
-      onLostPointerCapture={onPointerCancel}
+      // (a touch is first captured by the text under the finger; losing that is not a cancel)
+      onLostPointerCapture={(e) => e.target === e.currentTarget && onPointerCancel(e)}
       onDragStart={(e) => e.preventDefault()}
       onClickCapture={(e) => {
         if (s.current.swallowClick) {
@@ -559,6 +583,7 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
         }
       }}
       onDoubleClick={(e) => {
+        if (touching.current) return; // handled as two taps
         clearTimeout(storyTimer.current);
         if (!(e.target as Element).closest('a')) props.current.onZoom(e.clientX, e.clientY);
       }}

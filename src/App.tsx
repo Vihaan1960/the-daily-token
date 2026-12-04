@@ -8,7 +8,7 @@ import { Cursor } from './scene/Cursor';
 import { Desk } from './scene/Desk';
 import { Intro } from './scene/Intro';
 import { Proof } from './scene/Proof';
-import { Stacked } from './scene/Stacked';
+import { Phone } from './scene/Phone';
 import { TurnProof } from './scene/TurnProof';
 
 interface Boot {
@@ -18,7 +18,8 @@ interface Boot {
   error: string | null;
 }
 
-const NARROW = '(max-width: 899px)';
+/** Phones, upright or on their side, and narrow windows: the paper without the desk. */
+const NARROW = '(max-width: 899px), (max-height: 520px) and (pointer: coarse)';
 const proofMatch = () => /#\/proof\/(\d|turn)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
 
 /** Older editions that were never filed go straight to the drawer, marked unread. */
@@ -66,7 +67,7 @@ export function App() {
     return () => mq.removeEventListener('change', onMq);
   }, [refresh, proof]);
 
-  const ready = assets && boot.status !== 'loading' && (narrow || staged);
+  const ready = assets && boot.status !== 'loading' && staged;
   const onIntroDone = useCallback(() => setIntroDone(true), []);
   const onHold = useCallback(() => setCurtain(true), []);
   const onStaged = useCallback(() => setStaged(true), []);
@@ -89,7 +90,7 @@ export function App() {
   return (
     <>
       <InkDefs />
-      {assets && narrow && boot.status !== 'loading' && <Stacked entries={boot.entries} initialDate={initialDate} error={boot.error} />}
+      {assets && narrow && curtain && boot.status !== 'loading' && <Phone entries={boot.entries} offline={boot.offline} initialDate={initialDate} error={boot.error} onRefresh={refresh} onStaged={onStaged} />}
       {assets && !narrow && curtain && <Desk entries={boot.entries} offline={boot.offline} initialDate={initialDate} staging={curtain && boot.status !== 'loading'} onStaged={onStaged} revealed={introDone && boot.status !== 'loading'} bootError={boot.error} onRefresh={refresh} />}
       {!introDone && <Intro ready={ready} onHold={onHold} onDone={onIntroDone} />}
       {!narrow && <Cursor />}

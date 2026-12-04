@@ -160,6 +160,7 @@ function Flow({ slot, cols = 3, className = '', children }: { slot: string; cols
 function Front({ issue }: { issue: Issue }) {
   const { lead, stories, sixty } = issue.pages.front;
   const lower = useOverflowFlag<HTMLDivElement>('lower');
+  const list = useFit<HTMLOListElement>('sixty', 0.7, 1, overflows); // a long list sets a size smaller
   return (
     <>
       <Masthead issue={issue} />
@@ -175,7 +176,7 @@ function Front({ issue }: { issue: Issue }) {
         </div>
         <aside className="sixty">
           <div className="sixty__label">Today in 60 Seconds</div>
-          <ol>
+          <ol ref={list}>
             {sixty.map((l, i) => (
               <li key={i}>
                 <span>{l.text}</span>

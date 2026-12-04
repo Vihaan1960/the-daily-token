@@ -54,9 +54,9 @@ module.exports = async (t) => {
   t.log('after double-click: zoomed', await t.js(`!!document.querySelector('.reader--crisp')`), 'card', await t.js(`!!document.querySelector('.rcard')`));
   // narrow layout
   t.win.setMinimumSize(400, 400); t.win.setSize(760, 900); await t.wait(3000);
-  const st = await t.js(`(() => { const e = document.querySelector('.stacked__sheet [data-story]'); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left + 20, y: b.top + 10, id: e.dataset.story }; })()`);
+  const st = await t.js(`(() => { const e = document.querySelector('.phone .leaf:not(.leaf--far) [data-story]'); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left + 20, y: b.top + 10, id: e.dataset.story }; })()`);
   if (st) { await clickAt(st); }
-  t.log(`narrow layout: ${await t.js(`!!document.querySelector('.stacked')`)}; tap opened a card: ${await t.js(`!!document.querySelector('.rcard')`)} (${st && st.id}); links in card: ${JSON.stringify(await cardLinks())}`);
+  t.log(`narrow layout: ${await t.js(`!!document.querySelector('.phone')`)}; tap opened a card: ${await t.js(`!!document.querySelector('.rcard')`)} (${st && st.id}); links in card: ${JSON.stringify(await cardLinks())}`);
   await t.shot('f4-narrow-card');
   t.win.setSize(1440, 900);
 };

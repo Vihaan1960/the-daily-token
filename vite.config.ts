@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -32,10 +33,27 @@ function absoluteShareImage(): Plugin {
   };
 }
 
+/** Writes sw.js with the list of files the installed web app needs to open offline. */
+function serviceWorker(): Plugin {
+  const extra = ['./', 'manifest.webmanifest', 'favicon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  return {
+    name: 'service-worker',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      // scripts, styles, textures and the Latin type; other alphabets are cached if ever used
+      const built = Object.keys(bundle).filter((f) => /\.(js|css|webp)$/.test(f) || (/-latin-/.test(f) && f.endsWith('.woff2') && !/latin-ext/.test(f)));
+      const files = [...extra, ...built.sort()];
+      const version = createHash('sha256').update(files.join()).digest('hex').slice(0, 10);
+      const source = `const VERSION = '${version}';\nconst FILES = ${JSON.stringify(files)};\n${readFileSync(new URL('./src/sw.js', import.meta.url), 'utf8')}`;
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+    },
+  };
+}
+
 // Relative base: the same build runs on GitHub Pages (any sub-path) and from file:// inside Electron.
 export default defineConfig({
   base: './',
-  plugins: [react(), absoluteShareImage()],
+  plugins: [react(), absoluteShareImage(), serviceWorker()],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
   server: { port: 5173, strictPort: false, proxy: liveIssues() },
 });

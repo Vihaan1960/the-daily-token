@@ -1,7 +1,7 @@
 /**
  * Renders the app icon, favicon, link-preview image and the paper and wood textures.
  *   npm run assets   →  build/icon.png (1024²), public/favicon.png (64²), public/og.png (1200×630),
- *                       src/assets/textures/*.webp
+ *                       public/icons/*.png (installed phone app), src/assets/textures/*.webp
  * Runs inside Electron so the real fonts and an offscreen Chromium do the typesetting.
  */
 const { app, BrowserWindow } = require('electron');
@@ -31,18 +31,21 @@ html, body { width: ${w}px; height: ${h}px; overflow: hidden; background: transp
 ${css}
 </style></head><body>${body}</body></html>`;
 
-const ICON = (size) =>
+// `full`: edge to edge with the mark drawn smaller, for phones that cut the icon to their own shape
+const ICON = (size, full = false) =>
   page(
     size,
     size,
     // A "DT" monogram, not a lone blackletter T (which would read as another paper's app icon).
-    `<div class="tile"><div class="t">DT</div><i class="r1"></i><i class="r2"></i></div>`,
+    `<div class="tile"><div class="m"><div class="t">DT</div><i class="r1"></i><i class="r2"></i></div></div>`,
     `
 .tile { position: absolute; inset: ${size * 0.06}px; border-radius: ${size * 0.2}px; background: ${grain}, radial-gradient(120% 90% at 40% 30%, #f4ecd9, ${PAPER} 55%, #d9cba8); box-shadow: inset 0 0 ${size * 0.06}px rgba(90, 60, 20, 0.35), 0 ${size * 0.02}px ${size * 0.04}px rgba(0,0,0,0.35); overflow: hidden; }
 .t { position: absolute; left: 0; right: 0; top: ${size * 0.16}px; text-align: center; font: ${size * 0.47}px/1 Black; letter-spacing: -0.02em; color: ${INK}; }
 .r1, .r2 { position: absolute; left: ${size * 0.17}px; right: ${size * 0.17}px; background: ${INK}; }
 .r1 { bottom: ${size * 0.18}px; height: ${Math.max(2, size * 0.022)}px; }
 .r2 { bottom: ${size * 0.14}px; height: ${Math.max(1, size * 0.008)}px; background: ${OXBLOOD}; }
+.m { position: absolute; inset: 0; }
+${full ? '.tile { inset: 0; border-radius: 0; box-shadow: none; } .m { transform: scale(0.82); }' : ''}
 `,
   );
 
@@ -124,6 +127,11 @@ app.whenReady().then(async () => {
   try {
     await render(ICON(1024), 1024, 1024, path.join(ROOT, 'build', 'icon.png'));
     await render(ICON(256), 256, 256, path.join(ROOT, 'public', 'favicon.png'), 64);
+    const icons = path.join(ROOT, 'public', 'icons');
+    await render(ICON(1024), 1024, 1024, path.join(icons, 'icon-192.png'), 192);
+    await render(ICON(1024), 1024, 1024, path.join(icons, 'icon-512.png'), 512);
+    await render(ICON(1024, true), 1024, 1024, path.join(icons, 'icon-maskable-512.png'), 512);
+    await render(ICON(1024, true), 1024, 1024, path.join(icons, 'apple-touch-icon.png'), 180);
     await render(OG, 1200, 630, path.join(ROOT, 'public', 'og.png'));
     await bake();
   } catch (err) {
