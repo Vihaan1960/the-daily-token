@@ -2,7 +2,8 @@
    The desk. `.world` is everything the camera sees; it slides up to reveal the drawer.
    ───────────────────────────────────────────────────────────────────────────── */
 .desk { position: fixed; inset: 0; overflow: hidden; -webkit-user-select: none; user-select: none; background: var(--c-walnutDeep); transform-origin: 50% 46%; }
-.world { position: absolute; inset: 0; }
+/* a layer of its own: tilting down to the drawer moves a picture instead of redrawing the desk */
+.world { position: absolute; inset: 0; will-change: transform; }
 
 .surface { position: absolute; inset: 0; overflow: hidden; }
 .surface__wood { position: absolute; inset: 0; background: #34200f var(--tx-wood); background-size: 1024px 1024px; }
@@ -41,6 +42,8 @@
 .rig, .rigshadow { position: absolute; left: 0; top: 0; width: 1100px; height: 1700px; transform-origin: 0 0; }
 .rig { transform-style: preserve-3d; }
 .rig--moving { will-change: transform; }
+/* the folded quarters are layers from the start, so unfolding never stops to draw them */
+.fold:not(.fold--hidden) .fold__q { will-change: transform; }
 /* While the paper is moving (or under the reading glass) only what can be seen is drawn: the
    sheets beneath the current one, and the ink's faint bleed, would be repainted every frame. */
 .rig--moving .leaf:not(.leaf--current), .reader--crisp .leaf:not(.leaf--current) { visibility: hidden !important; }
