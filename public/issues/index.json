@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-06",
+    "number": 9,
+    "publishedAt": "2026-12-05T23:30:00.000Z",
+    "headline": "OpenAI and Anthropic say their AI models exposed flaws in internet encryption"
+  },
+  {
     "date": "2026-12-05",
     "number": 8,
     "publishedAt": "2026-12-04T23:30:00.000Z",

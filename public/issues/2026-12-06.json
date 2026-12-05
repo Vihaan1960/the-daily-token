@@ -1,0 +1,980 @@
+{
+  "date": "2026-12-06",
+  "number": 9,
+  "publishedAt": "2026-12-05T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Security",
+        "headline": "OpenAI and Anthropic say their AI models exposed flaws in internet encryption",
+        "deck": "The two rivals admit they were behind this week's NSA warning, but say today's post-quantum standards are safe.",
+        "body": "Researchers at OpenAI and Anthropic, testing models that have not yet been released, each found weaknesses in some of the cryptography that keeps internet traffic private. In a rare joint statement, the companies said the flaws sit in the mathematics itself and have been there all along; the AI simply found them.\n\nThey reported the findings to the US government and confirmed they were the unnamed AI firms behind a December 2 NSA notice urging a faster switch to post-quantum cryptography, newer encryption built on different maths. Those standards, set by the US standards body NIST, are not affected, and the firms say there is no immediate danger to the public. The episode is the clearest sign yet that frontier AI can now do serious security research.",
+        "sources": [
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50775641"
+          },
+          {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+          },
+          {
+            "name": "Simon Willison",
+            "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
+          },
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261205/p12#a261205p12"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Nvidia",
+          "headline": "Huang transcript reveals haggling with Trump over China chip sales",
+          "body": "A transcript of Nvidia chief Jensen Huang's 11-hour closed-door interview with Congress shows President Trump first sought half of Nvidia's China chip sales for the government. Huang offered 15%, and they settled on 25%. Huang also said he left devices holding confidential company data unattended in a Shanghai room that Alice Huang could enter.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p1#a261205p1"
+            }
+          ]
+        },
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI revenue reportedly stalls near $50 billion a year",
+          "body": "OpenAI was earning at a yearly pace of about $50 billion by late November, but growth reportedly flattened over the quarter, partly due to a billing problem with two new models. Advertising is the bright spot: its chief financial officer says ads hit a $3 billion annual pace after Cyber Monday.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p11#a261205p11"
+            }
+          ]
+        },
+        {
+          "kicker": "Mathematics",
+          "headline": "OpenAI papers claim to disprove a famous four-dimensional geometry conjecture",
+          "body": "OpenAI has posted draft papers describing an exotic four-dimensional sphere, a shape that matches an ordinary sphere in a loose sense but not a smooth one. If it holds up, it would settle the smooth four-dimensional Poincaré conjecture, a decades-old question in topology, in the negative. The work has not yet been peer reviewed.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50769342"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "OpenAI and Anthropic models found flaws in encryption; post-quantum standards unaffected.",
+          "page": 1
+        },
+        {
+          "text": "Trump sought 50% of Nvidia's China chip sales; the two settled on 25%.",
+          "page": 1
+        },
+        {
+          "text": "OpenAI's yearly revenue pace reportedly flat near $50 billion.",
+          "page": 1
+        },
+        {
+          "text": "OpenAI papers claim a counterexample to the smooth 4D Poincaré conjecture.",
+          "page": 1
+        },
+        {
+          "text": "DoorDash says hackers used automated AI tools to breach its systems.",
+          "page": 4
+        },
+        {
+          "text": "Nvidia delays its quarterly report, blaming weak internal controls.",
+          "page": 5
+        },
+        {
+          "text": "YouTube stops paying subscription royalties on fully AI-made music.",
+          "page": 3
+        },
+        {
+          "text": "TSMC adds $100 billion to its Arizona chip factory.",
+          "page": 5
+        },
+        {
+          "text": "MI6 chief urges crisis hotlines with China over AI.",
+          "page": 4
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "World models",
+          "headline": "ABot-World-0.5 shows simulated physics improves with more data",
+          "body": "A new paper presents ABot-World-0.5, a pair of world models, AI systems that generate an interactive video world that reacts to actions. One model, Iris-5B, produces action-driven video; the larger Halo-30B also generates sound. Growing the training data from 150K to 1.2M samples more than doubled how reliably the worlds obey physics, fixing basics such as gravity. The bigger model also handled reactions between several agents and longer memory, and streams at 720p.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05986"
+            }
+          ]
+        },
+        {
+          "kicker": "Odyssey",
+          "headline": "Odyssey chief argues world models beat narrow self-driving systems",
+          "body": "Oliver Cameron, chief executive of Odyssey, told The Verge's Decoder podcast that his company is building world models, AI trained on large amounts of video, to control robots and other machines in the physical world. Cameron, who spent years on self-driving cars, argued that the car industry took the wrong approach, building systems that are too narrow. His bet is that broader, video-trained models will generalise better across machines and tasks.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Hugging Face welcomed Qwen 4, the latest generation of Alibaba's openly released Qwen models, pitched as running capably on phones and other devices.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qwen4"
+            }
+          ]
+        },
+        {
+          "text": "Ash, a compact model for physical AI such as robots, was published on Hugging Face and is designed to run on small devices rather than in data centres.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+            }
+          ]
+        },
+        {
+          "text": "A widely read write-up argues that OpenAI's recent paper on matrix multiplication, the core arithmetic of neural networks, cracked a harder computer science problem than first appeared.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50767519"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "YouTube",
+          "headline": "YouTube stops subscription payouts for music made entirely by AI",
+          "body": "YouTube says tracks generated fully by AI will no longer earn a share of its subscription revenue, the money from YouTube Premium and Music subscribers that is split among artists. The company did not go as far as removing such songs or stripping them of all earnings, so they can still make money in other ways. The move is a signal to human musicians worried that cheap AI music is diluting their royalties.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+            }
+          ]
+        },
+        {
+          "kicker": "ChatGPT",
+          "headline": "OpenAI cuts ChatGPT Enterprise prices for California public servants",
+          "body": "OpenAI is offering eligible California state and local government agencies ChatGPT Enterprise, the business version of its chatbot, without the usual monthly per-user platform fee and with usage billed at half price. Agencies must request a quote to sign up. Discounts like this are a common way for AI firms to win large public-sector customers, whose adoption can set the pattern for other governments.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/expanding-ai-access-california-government"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Mistral, the French AI lab, launched Mistral Vibe, a coding agent aimed at working across very large software codebases, which drew strong interest on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50774578"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Breach",
+          "headline": "DoorDash says hackers used automated AI tools in November breach",
+          "body": "Delivery company DoorDash has disclosed that a November cyberattack exposed customer data, and that the attackers got into its systems with what it called automated AI tools. Most of the leaked information was contact details: names, email addresses, phone numbers and delivery addresses or drop-off points. Affected users have been contacted directly. It is one of the first times a large company has publicly blamed AI tooling for a successful break-in.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
+            }
+          ]
+        },
+        {
+          "kicker": "Nvidia",
+          "headline": "Huang's testimony deepens Nvidia's China smuggling troubles",
+          "body": "Nvidia chief Jensen Huang went before Congress to put to rest questions about whether its advanced chips were smuggled to China, and instead widened them. Across two days before the Senate Banking Committee he said he could not recall something 138 times and did not know 122 times. President Trump said afterwards he saw nothing criminal, a day after sounding cooler on Huang, leaving the political picture unclear.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth"
+            }
+          ]
+        },
+        {
+          "kicker": "AI safety",
+          "headline": "Apollo Research says OpenAI is limiting its outside safety testers",
+          "body": "OpenAI recently began a pilot that lets independent evaluators, outside groups that probe AI models for dangerous behaviour, work inside its lab. An executive at Apollo Research, one such group, says OpenAI is already restricting what those evaluators can do. Outside testing is one of the main checks on frontier AI companies, so limits on it matter to anyone relying on those reviews.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/"
+            }
+          ]
+        },
+        {
+          "kicker": "MI6",
+          "headline": "MI6 chief calls for AI crisis hotlines between the West and China",
+          "body": "The head of MI6, Britain's foreign intelligence service, has called for emergency communication lines between Western countries and China specifically for AI, similar to the hotlines used to avoid nuclear misunderstandings. The spy chief also warned that the world should brace for a stretch of widespread and complicated cyber disruption, a view that sits uncomfortably alongside this week's news of AI uncovering encryption flaws.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p10#a261205p10"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Nvidia says it is reviewing some product shipments in Taiwan for compliance with US export law, amid questions over how its top AI chips reached China.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p7#a261205p7"
+            }
+          ]
+        },
+        {
+          "text": "Google reportedly hurried to replace a Chrome key based on P-256, a widely used encryption standard, eleven days before the NSA's warning about AI and cryptography.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50775498"
+            }
+          ]
+        },
+        {
+          "text": "A report claims an AI-driven cyberattack on the Government of Canada has left its defence systems exposed, though few details are yet public.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50774533"
+            }
+          ]
+        },
+        {
+          "text": "Brazil is billing Google over fake AI-generated doctors appearing in YouTube videos, seeking to make the platform pay for misleading health content.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50777949"
+            }
+          ]
+        },
+        {
+          "text": "A New York Times analysis finds that as the US and China pulled ahead in AI this year, much of the world was left behind and split into camps.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p9#a261205p9"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Nvidia",
+          "headline": "Nvidia delays its quarterly report and blames its own leadership",
+          "body": "Nvidia, the leading maker of AI chips, has pushed back its quarterly financial report after finding material weaknesses in its internal controls, the accounting term for serious gaps that could let errors in financial statements slip through. In a filing with the SEC, the US markets regulator, the company pointed to the culture set by its senior bosses as part of the problem, as the probe into chief executive Jensen Huang continues.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50767641"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+            }
+          ]
+        },
+        {
+          "kicker": "TSMC",
+          "headline": "TSMC adds another $100 billion to its Arizona chip plant",
+          "body": "TSMC, the Taiwanese company that manufactures most of the world's advanced chips, including Nvidia's AI processors, will put a further $100 billion into its new factory site in Arizona. Demand for AI chips continues to outstrip supply, and building in the US also eases political pressure over reliance on Taiwan. The investment makes the Arizona project one of the largest manufacturing bets on American soil.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+            }
+          ]
+        },
+        {
+          "kicker": "Supply chain",
+          "headline": "Nvidia supplier Ibiden plans four new factories for $12.5 billion",
+          "body": "Ibiden, a Japanese maker of chip substrates, the layered bases that connect a processor to the rest of a circuit board, plans to build four new factory buildings with an investment of about $12.5 billion. The plants, which supply parts for Nvidia, are expected to start operating from 2030. The plan shows how AI chip demand is driving expansion well beyond the chipmakers themselves.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p4#a261205p4"
+            }
+          ]
+        },
+        {
+          "kicker": "SoftBank",
+          "headline": "SoftBank bought, then sold, the US arm of SkyVault AI",
+          "body": "SoftBank, the Japanese investment group, acquired the US business of SkyVault AI, a young data centre company, earlier this year, according to The Information. It later sold the unit again as concerns grew over SkyVault's ties to Megaspeed. The reversal reflects the closer scrutiny that ownership links now attract in the race to build AI computing capacity.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p14#a261205p14"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Worries that OpenAI is falling short of its revenue targets set off a sell-off in technology shares, showing how much market sentiment now rides on one AI company.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50760716"
+            }
+          ]
+        },
+        {
+          "text": "Lawyers say Jensen Huang's testimony could strengthen investor lawsuits and pending complaints against Nvidia's officers and directors.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p13#a261205p13"
+            }
+          ]
+        },
+        {
+          "text": "Thieves are increasingly targeting shipments of equipment bound for data centres, as AI hardware becomes valuable cargo.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773480"
+            }
+          ]
+        },
+        {
+          "text": "A TechCrunch analysis argues that the hardest limit on AI agents spreading unchecked is the mundane task of finding and paying for computing power.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "AI video",
+          "headline": "AI video tools now invent camera angles from real footage",
+          "body": "A Verge reporter shows how the newest AI video tools take genuine footage of real people and places, then generate views from positions where no camera ever stood. The result looks like documentary video but is partly synthetic, which blurs the line between recording and fabrication. The piece argues this makes it harder than ever for viewers to judge whether what they are watching actually happened.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+            }
+          ]
+        },
+        {
+          "kicker": "Cryptography",
+          "headline": "Hacker News asks whether AI rediscovered an NSA-known attack",
+          "body": "Before the OpenAI and Anthropic statement, the week's most discussed thread on Hacker News, with 978 points and 661 comments, asked whether AI had rediscovered a cryptographic attack that the NSA, the US signals intelligence agency, has known about since 2015. The question goes to the heart of the week's news: whether AI is finding new flaws or catching up with secret ones.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50762585"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A user's account of OpenAI's Dot making a discovery without being prompted drew 789 points on Hacker News and wide debate about proactive AI assistants.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50768834"
+            }
+          ]
+        },
+        {
+          "text": "A developer says a Google Cloud AI spending alert meant to fire within 20 minutes arrived 10 hours late, leaving a $76K bill sent to collections.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50760520"
+            }
+          ]
+        },
+        {
+          "text": "A post showing that Claude, Anthropic's chatbot, still falls for long-known jailbreaks, tricks that get around its safety rules, drew 400 points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50764475"
+            }
+          ]
+        },
+        {
+          "text": "Bitcoin fell below $50k as traders worried that AI could break the encryption that secures the cryptocurrency.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50765013"
+            }
+          ]
+        },
+        {
+          "text": "An essay arguing that Anthropic is falling short of its own stated ideals sparked a lively Hacker News discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50777628"
+            }
+          ]
+        },
+        {
+          "text": "Users debated a report that Claude declined to share information about the wife of Anthropic chief executive Dario Amodei.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773686"
+            }
+          ]
+        },
+        {
+          "text": "A 3D first-person game for the Commodore 64, a 1980s home computer, was written in assembly language by a large language model.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50765708"
+            }
+          ]
+        },
+        {
+          "text": "A paper on the AI-driven scam economy, looking at how consumers can learn to spot persuasion tactics, drew discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773867"
+            }
+          ]
+        },
+        {
+          "text": "Bloomberg reports that more people are turning to AI-powered adult dolls for intimacy and companionship as social isolation grows.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p8#a261205p8"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News thread on who should be held responsible when AI systems cause harm drew more comments than votes.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50765531"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Research",
+          "headline": "Coding agent beats purpose-built 3D vision methods",
+          "body": "Researchers handed an ordinary coding agent, an AI that writes and runs programs, a set of existing computer vision tools and asked it to recover 3D structure and motion from images and video. Instead of following a fixed recipe, the agent wrote a custom program for each case. Across 12 tasks, including camera pose estimation and point tracking, it beat the best existing method in 15 of 16 benchmark settings, sometimes by up to 5.8x.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06322"
+            }
+          ]
+        },
+        {
+          "kicker": "Self-driving",
+          "headline": "RadGB generates matching camera and radar video for driving tests",
+          "body": "RadGB is described as the first AI model to generate camera video and radar data together for simulated driving scenes. Radar matters because it still works in darkness, rain and glare, when cameras struggle. A detector trained on real data kept 70% of its accuracy on RadGB's poor-visibility scenes versus 29% for existing approaches, and adding the synthetic scenes to limited real data improved detection.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05501"
+            }
+          ]
+        },
+        {
+          "kicker": "Agent safety",
+          "headline": "PrismGuard watches AI agents for risky actions as they work",
+          "body": "PrismGuard is a safety monitor for AI agents that use tools across many steps. Rather than giving a single yes-or-no verdict, it keeps a running summary of what the user wanted and what the agent has done, then scores each pending action against safety questions in one pass. It reached up to 91.02% F1 on safety benchmarks and cut false alarms, and operators can tighten or loosen it without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06137"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "The Allen Institute for AI released Molmo 3, an open vision-language model that adds understanding of 3D scenes and the ability to point to objects.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/molmo3"
+            }
+          ]
+        },
+        {
+          "text": "VisionPsy2 is a new vision-language model under one billion parameters, built to understand images while running on phones and other devices.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+            }
+          ]
+        },
+        {
+          "text": "OpenAI published mcpfs, a set of file-system tools that let AI assistants read and manage files through MCP, the common protocol for connecting models to tools.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773105"
+            }
+          ]
+        },
+        {
+          "text": "SpecWAM lets robot-control world models run in real time, trained in under one GPU-hour and running up to 23.7 times faster than its teacher.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05210"
+            }
+          ]
+        },
+        {
+          "text": "AnyFlow 2.0 compresses large video-generation models so they need only a few steps per clip, while keeping more of the variety of the originals.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05524"
+            }
+          ]
+        },
+        {
+          "text": "EviPilot trains a vision-language model to use tools and code to gather visual evidence, improving robot-style agents across 12 visual benchmarks.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05163"
+            }
+          ]
+        },
+        {
+          "text": "DnA speeds up AI video editing by up to 10x in compute, by spending less effort on the source footage than on the edited result.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06310"
+            }
+          ]
+        },
+        {
+          "text": "CoBe helps deployed AI systems keep learned skills when their underlying model is swapped for a newer one, without storing original training data.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05233"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [
+        {
+          "text": "ProbFormer adds uncertainty estimates to image-generating transformers, flagging likely visual flaws without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05810"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "LiteCa cuts memory used to speed up diffusion image models by 90-99%.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06318"
+            }
+          ],
+          "section": "open"
+        }
+      ],
+      "number": {
+        "figure": "138",
+        "label": "times Jensen Huang said he did not recall",
+        "context": "During closed-door congressional testimony on Nvidia chips reaching China, Huang also said he did not know 122 times.",
+        "sources": [
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "front": {
+      "kind": "bars",
+      "unit": "",
+      "bars": [
+        {
+          "label": "Trump's initial ask",
+          "display": "50%",
+          "value": 50
+        },
+        {
+          "label": "Huang's proposal",
+          "display": "15%",
+          "value": 15
+        },
+        {
+          "label": "Settled",
+          "display": "25%",
+          "value": 25
+        }
+      ],
+      "title": "Splitting Nvidia's China sales",
+      "caption": "The government share of Nvidia's China chip sales, as described in Huang's testimony transcript.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261205/p1#a261205p1"
+        }
+      ],
+      "computed": false
+    },
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "$100B",
+          "label": "TSMC Arizona addition"
+        },
+        {
+          "figure": "$12.5B",
+          "label": "Ibiden new factories"
+        }
+      ],
+      "title": "Building for AI chips",
+      "caption": "Two new manufacturing commitments driven by AI chip demand.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+        },
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261205/p4#a261205p4"
+        }
+      ],
+      "computed": false
+    },
+    "models": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-02T19:00:00.000Z",
+          "label": "ABot-World-0.5 shows simulated physics…"
+        },
+        {
+          "at": "2026-12-04T00:00:00.000Z",
+          "label": "Hugging Face welcomed Qwen 4, the…"
+        },
+        {
+          "at": "2026-12-04T15:30:06.000Z",
+          "label": "Ash, a compact model for physical AI…"
+        },
+        {
+          "at": "2026-12-04T22:01:24.000Z",
+          "label": "A widely read write-up argues that…"
+        },
+        {
+          "at": "2026-12-05T15:00:00.000Z",
+          "label": "Odyssey chief argues world models beat…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-04T16:00:00.000Z",
+          "label": "OpenAI cuts ChatGPT Enterprise prices…"
+        },
+        {
+          "at": "2026-12-05T15:38:36.000Z",
+          "label": "Mistral, the French AI lab, launched…"
+        },
+        {
+          "at": "2026-12-05T18:51:03.000Z",
+          "label": "YouTube stops subscription payouts for…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Huang's testimony deepens Nvidia's China smuggling…",
+          "outlets": [
+            "TechCrunch",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "DoorDash says hackers used automated AI tools in…",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "Apollo Research says OpenAI is limiting its outside…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "MI6 chief calls for AI crisis hotlines between the…",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Nvidia says it is reviewing some product shipments…",
+          "outlets": [
+            "Techmeme"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-04T12:00:00.000Z",
+          "label": "AI video tools now invent camera…"
+        },
+        {
+          "at": "2026-12-04T13:35:38.000Z",
+          "label": "A developer says a Google Cloud AI…"
+        },
+        {
+          "at": "2026-12-04T16:00:11.000Z",
+          "label": "Hacker News asks whether AI…"
+        },
+        {
+          "at": "2026-12-04T18:03:19.000Z",
+          "label": "A post showing that Claude,…"
+        },
+        {
+          "at": "2026-12-04T18:44:07.000Z",
+          "label": "Bitcoin fell below $50k as traders…"
+        },
+        {
+          "at": "2026-12-04T19:20:57.000Z",
+          "label": "A Hacker News thread on who should be…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Products & Features",
+          "display": "3",
+          "value": 3
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Business & Chips",
+          "display": "8",
+          "value": 8
+        },
+        {
+          "label": "Buzz",
+          "display": "12",
+          "value": 12
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "13",
+          "value": 13
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-05T22:20:38.660Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 1
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 11
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 25
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 5
+      },
+      {
+        "name": "Hugging Face Papers",
+        "url": "https://huggingface.co/papers",
+        "items": 11
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 2
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 9
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 4
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 3
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 67,
+      "printed": 61,
+      "omitted": [
+        {
+          "title": "Just know stuff, or how to achieve success in a machine learning Ph.D (2023)",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50773386",
+          "reason": "Not news: a 2023 essay on PhD advice."
+        },
+        {
+          "title": "Ask HN: What non-AI products are you working on?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50760079",
+          "reason": "Not about AI: a forum thread on non-AI products."
+        },
+        {
+          "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+          "source": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/4/talk-python/",
+          "reason": "Not AI news: a podcast appearance about Python versions."
+        },
+        {
+          "title": "November sponsors-only newsletter",
+          "source": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/4/november/",
+          "reason": "Not news: a promotion for a paid newsletter."
+        },
+        {
+          "title": "Banks have a dirty little data-sharing secret",
+          "source": "The Rundown AI",
+          "url": "https://www.therundown.ai/articles/banks-have-a-dirty-little-data-sharing-secret",
+          "reason": "Too thin to tell whether it is about AI: headline on bank data sharing only."
+        },
+        {
+          "title": "Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
+          "source": "Import AI",
+          "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing",
+          "reason": "Outside the window: a newsletter issue from November 30."
+        }
+      ]
+    }
+  }
+}
