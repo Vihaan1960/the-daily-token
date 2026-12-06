@@ -22,10 +22,10 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url || steps.deploy_last.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -54,5 +54,27 @@ jobs:
         with:
           path: dist
 
+      # GitHub Pages sometimes fails a deploy on its own side ("No artifacts named
+      # github-pages were found", "Deployment failed, try again later"). Re-running the
+      # failed job doesn't help (it then finds two artifacts), so try again here, in the
+      # same run, after a pause. Only the last try can fail the run.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait, then try the deploy again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait longer, then try the deploy a last time
+        if: steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome == 'failure'
+        run: sleep 300
+
+      - id: deploy_last
+        if: steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
