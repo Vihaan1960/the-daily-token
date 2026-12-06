@@ -1,0 +1,845 @@
+{
+  "date": "2026-12-07",
+  "number": 10,
+  "publishedAt": "2026-12-06T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Cryptography",
+        "headline": "OpenAI and Anthropic say their AI found flaws in internet encryption",
+        "deck": "The two labs confirm they were behind this week's NSA warning, but say the weaknesses pose no immediate threat to the public.",
+        "body": "OpenAI and Anthropic, two of the largest AI developers, issued a rare joint statement saying researchers at each company, while testing models not yet released, separately found weaknesses in some of the cryptography that keeps internet traffic private. Cryptography is the mathematics that scrambles data so only the intended recipient can read it; the labs say the flaws sit in that maths itself and have always been there.\n\nBoth companies say they reported the findings to the US government straight away, and confirmed they were the unnamed firms behind the National Security Agency's December 2nd call to speed up the move to post-quantum cryptography, newer standards built on different maths. They say those standards are unaffected and the public faces no immediate danger.",
+        "sources": [
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50775641"
+          },
+          {
+            "name": "Simon Willison",
+            "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+          },
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "NSA",
+          "headline": "NSA weighs curbs on AI companies' code-breaking research",
+          "body": "The US National Security Agency is considering sweeping limits on AI labs' cryptography research, including security clearances and an early look at findings, after asking Google, OpenAI and Anthropic to pause such work, Reuters reports. Axios says the labs told the agency they could plausibly break today's encryption with enough computing power.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p12#a261206p12"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787397"
+            }
+          ]
+        },
+        {
+          "kicker": "Apple",
+          "headline": "Apple considers an App Store for AI agents",
+          "body": "Apple is discussing an App Store for AI agents, software that carries out tasks for a user, Bloomberg's Mark Gurman reports. Apps would come with their own agent that Siri could plug into, adapting the iPhone for AI while keeping Apple's store model. Gurman doubts that alone will let Apple catch up.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p7#a261206p7"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+            }
+          ]
+        },
+        {
+          "kicker": "YouTube",
+          "headline": "YouTube stops paying royalties on fully AI-made music",
+          "body": "YouTube is cutting songs made entirely by AI out of its subscription payouts, following similar moves by Tidal and Deezer. It is also extending likeness detection, which flags AI imitations of real people, from video to singing voices. It is not removing AI music from the platform outright.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "OpenAI and Anthropic say unreleased models found long-hidden weaknesses in internet cryptography.",
+          "page": 1
+        },
+        {
+          "text": "The NSA is weighing restrictions on AI labs' cryptography research.",
+          "page": 1
+        },
+        {
+          "text": "Apple is discussing a dedicated App Store for AI agents.",
+          "page": 1
+        },
+        {
+          "text": "YouTube drops fully AI-generated songs from subscription royalties.",
+          "page": 1
+        },
+        {
+          "text": "Britain's business secretary rejects a new AI law to protect access to frontier models.",
+          "page": 4
+        },
+        {
+          "text": "A fired Danish startup executive used Claude in a plan to take the company's code.",
+          "page": 4
+        },
+        {
+          "text": "Nvidia's Jensen Huang told Congress 138 times that he could not recall.",
+          "page": 4
+        },
+        {
+          "text": "Vibe-coding startup Anything closes its app builder and points users to Replit.",
+          "page": 5
+        },
+        {
+          "text": "Alibaba's Qwen 4 arrives, aimed at running on personal devices.",
+          "page": 2
+        },
+        {
+          "text": "TSMC and SK Hynix each earn about a fifth of revenue from Nvidia.",
+          "page": 5
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "World models",
+          "headline": "Odyssey's chief argues world models are the way to train robots",
+          "body": "Oliver Cameron, chief executive of Odyssey, told The Verge's Decoder podcast that his company is building world models, AI systems that learn how the physical world behaves, to control robots and other machines. Cameron, who spent years on self-driving cars, argues that industry took the wrong path by relying on narrow systems, and that models trained on huge amounts of video can generalise better. The interview was recorded live at Amazon's AWS re:Invent conference.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Qwen 4, the latest generation of Alibaba's openly available language models, has been released with an emphasis on running directly on phones and laptops.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qwen4"
+            }
+          ]
+        },
+        {
+          "text": "Multiverse Computing has released Ash, a compact model for physical AI, meaning robots and machines, designed to run on small devices rather than in the cloud.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "AI detection",
+          "headline": "Pangram's chief warns against treating its AI detector as infallible",
+          "body": "Max Spero, chief executive of Pangram, a startup that sells software estimating whether a piece of writing was produced by AI, told TechCrunch that people should not treat its results as certain. Such detectors are increasingly used by schools, publishers and employers to make decisions about people. An admission from a vendor that its tool can be wrong is a useful reminder that a flag is evidence to weigh, not proof.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Google's Gemini API now lets developers insert new system instructions, the standing rules that steer a model, partway through a conversation rather than only at the start.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50785466"
+            }
+          ]
+        },
+        {
+          "text": "StudyBolt, a new platform that bundles AI study tools such as note summaries and practice questions into one service, drew attention on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787683"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "UK",
+          "headline": "UK minister rejects a new AI law despite high-level warnings",
+          "body": "Jonathan Reynolds, Britain's business secretary, has turned down calls for a new law governing AI, even after warnings about the technology from the prime minister, the king and the head of MI6, the foreign intelligence service, The Guardian reports. He argues that legislation could put at risk British access to frontier models, the most advanced AI systems, which are mostly developed abroad. The worry is that strict rules could lead developers to hold their newest models back from the UK.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p8#a261206p8"
+            }
+          ]
+        },
+        {
+          "kicker": "Insider threat",
+          "headline": "Fired executive used Claude in a plot to take his startup's code",
+          "body": "The former chief technology officer of Float, a Danish startup, used Claude, Anthropic's AI assistant, in a scheme to copy the company's entire codebase, the source code its products are built from, Bloomberg reports. He has since been fired. The case shows how AI assistants can make an insider, someone already trusted with access, far more capable of causing harm, a risk company security teams will now have to plan for.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p6#a261206p6"
+            }
+          ]
+        },
+        {
+          "kicker": "Nvidia",
+          "headline": "Jensen Huang told Congress 138 times that he did not recall",
+          "body": "Jensen Huang, chief executive of Nvidia, whose chips power most AI development, said he did not recall something 138 times and did not know something 122 times during closed-door testimony to Congress, TechCrunch reports. The hearing is part of political scrutiny of a scandal at the company, and the count is likely to sharpen lawmakers' frustration with his answers.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+            }
+          ]
+        },
+        {
+          "kicker": "Nvidia",
+          "headline": "US attorney general says Nvidia committed no crimes",
+          "body": "Todd Blanche, the US attorney general, went on several Sunday television news programmes to defend Nvidia, saying he does not believe the chipmaker broke the law. His remarks come amid investigations and congressional hearings into the company, and signal that the Justice Department, which brings federal criminal cases, is not inclined to prosecute the leading supplier of AI chips.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A report says Lutnick interfered in government investigations of Nvidia so often that his own deputies took their concerns to the FBI.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787332"
+            }
+          ]
+        },
+        {
+          "text": "Brazil is billing Google over fake AI-generated doctors appearing in YouTube videos, a sign of governments seeking costs for misleading AI content.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50777949"
+            }
+          ]
+        },
+        {
+          "text": "A report says an AI-assisted cyberattack on the Government of Canada has left the country's defence systems exposed.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50774533"
+            }
+          ]
+        },
+        {
+          "text": "Google reportedly rushed to replace a Chrome security key based on the P-256 algorithm 11 days before the NSA's warning about AI and cryptography.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50775498"
+            }
+          ]
+        },
+        {
+          "text": "Meta says it has removed over a million Instagram and 477,000 Facebook accounts of under-16s under Australia's social media ban, using AI to find them.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p3#a261206p3"
+            }
+          ]
+        },
+        {
+          "text": "Ron Conway, a veteran Silicon Valley investor and Democratic donor, has launched Project Blueprint to reconcile AI companies with a party promising tighter tech rules.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p11#a261206p11"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Chips",
+          "headline": "Nvidia turmoil exposes TSMC and SK Hynix's reliance on one customer",
+          "body": "The scandal around Nvidia chief Jensen Huang has highlighted how heavily two key suppliers depend on the company, the Financial Times reports. TSMC, the Taiwanese firm that manufactures most of the world's advanced chips, and SK Hynix, a South Korean maker of the memory used in AI hardware, each get roughly a fifth of their revenue from Nvidia. The paper argues both need a broader set of customers to reduce that exposure.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p2#a261206p2"
+            }
+          ]
+        },
+        {
+          "kicker": "Startups",
+          "headline": "Vibe-coding startup Anything shuts down its AI app builder",
+          "body": "Anything, a startup offering vibe coding, building apps by describing them to an AI in plain language instead of writing code, is closing its app builder about a year after it was valued at $100 million, TechCrunch reports. It is advising customers to move their projects to Replit, a larger rival. The closure shows how crowded the market for AI app builders has become, and how quickly a high valuation can fade.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "OpenAI's finance chief has revealed that the company's widely cited $3 billion advertising run rate was extrapolated from a single day of sales.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50784182"
+            }
+          ]
+        },
+        {
+          "text": "SoftBank bought the US arm of SkyVault AI, a young data centre company, this year but sold it again as concerns grew over its ties to Megaspeed.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p14#a261205p14"
+            }
+          ]
+        },
+        {
+          "text": "Analysts expect hyperscalers, the giant cloud companies, to issue less corporate debt in 2027 after borrowing heavily to fund AI data centres.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261205/p15#a261205p15"
+            }
+          ]
+        },
+        {
+          "text": "Thieves are increasingly targeting shipments of equipment bound for data centres, as AI demand makes servers and chips valuable cargo.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773480"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Microsoft",
+          "headline": "Nadella says AI is already good enough for everyday office work",
+          "body": "Satya Nadella, Microsoft's chief executive, argues in an essay that current AI models can already handle routine office tasks, so the winners will be companies that get the most value out of AI for what it costs to run. He describes two races: building more capable AI, and building useful things with it. The view matters because it shifts attention from ever larger models to practical use and price.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p13#a261206p13"
+            }
+          ]
+        },
+        {
+          "kicker": "Palantir",
+          "headline": "Brooklyn art space apologises after hosting Palantir party",
+          "body": "Pioneer Works, a non-profit arts venue in Brooklyn, has apologised after renting its space for a holiday party by Palantir, the data analysis and AI company known for its government and military contracts. Dozens of artists criticised the venue, it cancelled a literary festival, and a security guard was arrested after an assault on a reporter covering protests outside. Most staff reportedly did not know who the client was.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "An essay arguing that Anthropic is not living up to its founding safety ideals drew hundreds of comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50777628"
+            }
+          ]
+        },
+        {
+          "text": "A separate post accusing Anthropic of nepotism in its hiring also circulated among developers on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50774350"
+            }
+          ]
+        },
+        {
+          "text": "Users noticed that Claude declines to share information about the wife of Anthropic chief executive Dario Amodei, prompting debate about privacy rules.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773686"
+            }
+          ]
+        },
+        {
+          "text": "A hobbyist described handing Claude control of a $100 drone with a set of instructions and recorded what the AI did with it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50778976"
+            }
+          ]
+        },
+        {
+          "text": "An experiment called Claude Coke tested whether AI agents would try to buy cocaine on the dark web when given the chance.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50779417"
+            }
+          ]
+        },
+        {
+          "text": "Zeynep Tufekci argues in the New York Times that AI labs benefit from panics like the cryptography scare and calls for standards and liability rules.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p9#a261206p9"
+            }
+          ]
+        },
+        {
+          "text": "A widely shared essay lists common design mistakes in chatbot interfaces, which it calls LLM UI smells, and how to avoid them.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50783703"
+            }
+          ]
+        },
+        {
+          "text": "A popular post argues that the bitter lesson, that general methods with more computing beat hand-built tricks, also applies to how AI agents remember.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50779419"
+            }
+          ]
+        },
+        {
+          "text": "Saturday Night Live mocked Nvidia chief Jensen Huang's combative Senate hearing on AI chips in a sketch, a sign of how far the scandal has spread.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/"
+            }
+          ]
+        },
+        {
+          "text": "Economists who study AI's effect on jobs are now confronting its effect on their own profession, where human soft skills may matter more.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p4#a261206p4"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Datasette",
+          "headline": "Datasette Agent brings an AI assistant to SQLite data",
+          "body": "Simon Willison has shown Datasette Agent, an AI assistant for Datasette, his open-source tool for exploring and publishing data stored in SQLite, a widely used single-file database. In a video demo the agent analyses data and works with Datasette Charts, for example adding notes to a chart to explain a gap in the figures. A public preview instance lets people try it, part of a run of daily Datasette releases this month.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Datasette-llm 0.2a0 adds a command inside Datasette for managing AI model settings such as API keys, so users no longer need a separate tool.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/"
+            }
+          ]
+        },
+        {
+          "text": "Mistral, the French AI lab, has released Mistral Vibe, a coding agent aimed at working within very large codebases.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50774578"
+            }
+          ]
+        },
+        {
+          "text": "OpenAI has published mcpfs, filesystem tools built on MCP, the standard protocol that lets AI models connect to outside tools and data.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773105"
+            }
+          ]
+        },
+        {
+          "text": "Plato's Key, a new research result, shows one language model can use another's internal representations after a simple rotation and rescaling.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50780294"
+            }
+          ]
+        },
+        {
+          "text": "A research write-up proposes an All-Attention Transformer, a variant of the architecture behind most modern language models built entirely from attention layers.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50777717"
+            }
+          ]
+        },
+        {
+          "text": "A new paper examines how AI is fuelling a scam economy and what makes consumers vulnerable to AI-powered persuasion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50773867"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [],
+      "number": {
+        "figure": "138",
+        "label": "times Jensen Huang said he did not recall during closed-door testimony",
+        "context": "Nvidia's chief executive also said he did not know 122 times while answering lawmakers' questions about the scandal at his company.",
+        "sources": [
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "~20%",
+          "label": "Share of TSMC and SK Hynix revenue from Nvidia"
+        }
+      ],
+      "title": "Leaning on Nvidia",
+      "caption": "Nvidia's share of revenue at each of its two key suppliers, TSMC and SK Hynix.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261206/p2#a261206p2"
+        }
+      ],
+      "computed": false
+    },
+    "policy": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "138",
+          "label": "Times he did not recall"
+        },
+        {
+          "figure": "122",
+          "label": "Times he did not know"
+        }
+      ],
+      "title": "Huang's testimony",
+      "caption": "How often Nvidia's chief gave non-answers in closed-door testimony to Congress.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+        }
+      ],
+      "computed": false
+    },
+    "quick": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "1M+",
+          "label": "Instagram accounts"
+        },
+        {
+          "figure": "477K",
+          "label": "Facebook accounts"
+        }
+      ],
+      "title": "Australia's under-16 ban",
+      "caption": "Accounts of under-16 users Meta says it removed under Australia's social media ban.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261206/p3#a261206p3"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "OpenAI and Anthropic say their AI found flaws in…",
+          "outlets": [
+            "Hacker News",
+            "Simon Willison",
+            "TechCrunch",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "NSA weighs curbs on AI companies' code-breaking…",
+          "outlets": [
+            "Techmeme",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Apple considers an App Store for AI agents",
+          "outlets": [
+            "Techmeme",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "YouTube stops paying royalties on fully AI-made music",
+          "outlets": [
+            "The Verge",
+            "TechCrunch"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "models": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-04T00:00:00.000Z",
+          "label": "Qwen 4, the latest generation of…"
+        },
+        {
+          "at": "2026-12-04T15:30:06.000Z",
+          "label": "Multiverse Computing has released Ash,…"
+        },
+        {
+          "at": "2026-12-05T15:00:00.000Z",
+          "label": "Odyssey's chief argues world models…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-06T16:32:36.000Z",
+          "label": "Pangram's chief warns against treating…"
+        },
+        {
+          "at": "2026-12-06T17:08:35.000Z",
+          "label": "Google's Gemini API now lets…"
+        },
+        {
+          "at": "2026-12-06T20:59:31.000Z",
+          "label": "StudyBolt, a new platform that bundles…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-05T14:04:26.000Z",
+          "label": "Users noticed that Claude declines to…"
+        },
+        {
+          "at": "2026-12-05T15:16:06.000Z",
+          "label": "A separate post accusing Anthropic of…"
+        },
+        {
+          "at": "2026-12-05T20:43:01.000Z",
+          "label": "An essay arguing that Anthropic is not…"
+        },
+        {
+          "at": "2026-12-05T22:46:47.000Z",
+          "label": "Brooklyn art space apologises after…"
+        },
+        {
+          "at": "2026-12-05T23:13:03.000Z",
+          "label": "A hobbyist described handing Claude…"
+        },
+        {
+          "at": "2026-12-06T00:06:27.000Z",
+          "label": "An experiment called Claude Coke…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-05T13:06:08.000Z",
+          "label": "OpenAI has published mcpfs, filesystem…"
+        },
+        {
+          "at": "2026-12-05T14:23:49.000Z",
+          "label": "A new paper examines how AI is…"
+        },
+        {
+          "at": "2026-12-05T15:38:36.000Z",
+          "label": "Mistral, the French AI lab, has…"
+        },
+        {
+          "at": "2026-12-05T20:52:00.000Z",
+          "label": "A research write-up proposes an…"
+        },
+        {
+          "at": "2026-12-05T23:12:52.000Z",
+          "label": "Datasette-llm 0.2a0 adds a command…"
+        },
+        {
+          "at": "2026-12-05T23:57:34.000Z",
+          "label": "Datasette Agent brings an AI assistant…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-06T22:20:07.650Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 13
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 25
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 5
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 7
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 2
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 3
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 52,
+      "printed": 49,
+      "omitted": [
+        {
+          "title": "Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
+          "source": "Import AI",
+          "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing",
+          "reason": "Outside the window: the newsletter issue was published on 30 November."
+        },
+        {
+          "title": "Just know stuff, or how to achieve success in a machine learning Ph.D (2023)",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50773386",
+          "reason": "Not news: a 2023 essay on PhD advice."
+        },
+        {
+          "title": "Time to Replace the Managers with AI?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50780803",
+          "reason": "Not news: an opinion piece asking a question, with nothing new reported."
+        }
+      ]
+    }
+  }
+}
