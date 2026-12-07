@@ -1,0 +1,984 @@
+{
+  "date": "2026-12-08",
+  "number": 11,
+  "publishedAt": "2026-12-07T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Nvidia",
+        "headline": "Nvidia's hidden 2020 deal with Beijing helped train a Chinese model",
+        "deck": "Chinese filings describe chip supply promises Nvidia made to win approval for a takeover, and DeepSeek says it benefited.",
+        "body": "Filings in China, reported by CBS News, describe an agreement Nvidia struck with the Chinese government in 2020 to win approval for its purchase of Mellanox, a maker of high-speed networking equipment for data centres. Its terms included supplying Nvidia chips to China, and according to the reports the arrangement was not disclosed to the US until last week.\n\nTechCrunch reports that DeepSeek, one of China's leading AI labs, said it used technology covered by the deal to train a frontier large language model in 2024. That matters because Washington limits sales of advanced AI chips to China precisely to slow labs like DeepSeek. The disclosure adds to the pressure on Nvidia, whose leaders are already being questioned by Congress over the company's dealings in China.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261207/p46#a261207p46"
+          },
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50797401"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Agents",
+          "headline": "Nvidia, OpenAI, Microsoft and Notion pledge to make AI agents interoperable",
+          "body": "The four companies have formed a group backing shared standards so AI agents, programs that carry out tasks for a user, can pass data, skills, plugins and instructions to one another. They will adopt existing standards and jointly write new ones where none exist, so work done with one company's agent is not locked inside it.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p47#a261207p47"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+            }
+          ]
+        },
+        {
+          "kicker": "California",
+          "headline": "California bill would put auditors inside AI companies",
+          "body": "California lawmakers have introduced the Assure Act, which would place auditors inside large AI developers such as OpenAI and Anthropic and give state officials emergency powers to stop a model's training. The bill responds to growing public worry about the technology and would be among the most direct state controls on how frontier models are built.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p52#a261207p52"
+            }
+          ]
+        },
+        {
+          "kicker": "NSA",
+          "headline": "NSA weighs limits on AI labs' cryptography research",
+          "body": "The National Security Agency is reported to be considering restrictions on cryptography work at leading AI labs, after their models found weaknesses in encryption. Commentators describe the agency as quietly applying a brake to frontier AI, with some models reportedly paused at its discretion. The step would mark an unusually direct role for a spy agency in AI research.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787397"
+            },
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/the-nsa-quiet-brake-on-frontier-ai"
+            },
+            {
+              "name": "AI Explained",
+              "url": "https://www.youtube.com/watch?v=S402tNrNeg4"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Chinese filings detail Nvidia's secret 2020 deal with Beijing; DeepSeek says it benefited.",
+          "page": 1
+        },
+        {
+          "text": "Nvidia, OpenAI, Microsoft and Notion back shared standards for AI agents.",
+          "page": 1
+        },
+        {
+          "text": "California's Assure Act would embed auditors in AI firms and allow training halts.",
+          "page": 1
+        },
+        {
+          "text": "The NSA is weighing curbs on cryptography research at AI labs.",
+          "page": 1
+        },
+        {
+          "text": "OpenAI's chief scientist calls for a coordinated stopping point in AI development.",
+          "page": 2
+        },
+        {
+          "text": "MiniMax delays releasing M4's weights over encryption-breaking concerns.",
+          "page": 2
+        },
+        {
+          "text": "Meta's Muse personal agent launches in the European Union.",
+          "page": 3
+        },
+        {
+          "text": "YouTube stops paying out on AI-generated music.",
+          "page": 3
+        },
+        {
+          "text": "Polish agent startup Viktor raises $100M at a $2B valuation.",
+          "page": 5
+        },
+        {
+          "text": "Cohere releases Transcribe 2 speech-to-text models, including a small nano version.",
+          "page": 7
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI's chief scientist calls for an agreed stopping point",
+          "body": "Jakub Pachocki, OpenAI's chief scientist, told MIT Technology Review that without slowdowns coordinated across companies and countries, AI could produce systems smarter than people that no one can control. He argues that one lab holding back alone only hands the lead to whoever does not.\n\nHe wants the industry to adopt perplexity, a measure of how well a model predicts text, as a shared warning gauge, because existing benchmarks are too easy to game. The interview also touches on Anthropic sharing its own perplexity scores and on progress towards AI that improves itself.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p45#a261207p45"
+            }
+          ]
+        },
+        {
+          "kicker": "MiniMax",
+          "headline": "MiniMax holds back parts of its M4 model over encryption fears",
+          "body": "MiniMax, a Chinese AI developer, is restricting access to some of what its new M4 model can do and has postponed releasing its weights, the files that would let anyone run the model themselves. Its head of safety told the South China Morning Post that the model managed to break several encryption algorithms that had been submitted to NIST, the US standards body. The delay shows a lab holding back an open release on safety grounds.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p54#a261207p54"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Google and Kaggle, its data-science community site, have opened registration for a five-day course on how to evaluate AI systems.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "Meta",
+          "headline": "Meta's Muse agent arrives in the European Union",
+          "body": "Muse, Meta's personal AI agent, is now available in the EU, inside its app and in WhatsApp. Users describe a task, such as booking travel or sending an email, and Muse plans and carries it out across connected apps and websites, asking approval before important steps.\n\nIt runs on Muse Spark, the first model from Meta Superintelligence Labs. Each user's agent gets its own virtual computer in the cloud, where logins are kept separate from Meta's other services, and no other user's agent can reach them.",
+          "sources": [
+            {
+              "name": "Meta Newsroom",
+              "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+            }
+          ]
+        },
+        {
+          "kicker": "YouTube",
+          "headline": "YouTube stops paying out on AI-generated music",
+          "body": "YouTube is removing the ability to earn advertising money from AI-generated music across its services, following streaming services Tidal and Deezer, which have pulled most fully AI-made tracks from their royalty pools. It is also extending its likeness detection, which flags AI imitations of real people, from video to singing voices, so artists can find tracks that copy how they sound.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music"
+            }
+          ]
+        },
+        {
+          "kicker": "Apple",
+          "headline": "Apple may build an App Store for AI agents",
+          "body": "Apple is working to turn Siri into a chatbot that can act on a user's behalf through other companies' services. According to Bloomberg's Mark Gurman, it may let developers bundle an AI agent with their app for Siri to call on, rather than simply giving these extensions their own App Store section. That would let Apple adapt to agents while keeping the App Store business it depends on.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+            }
+          ]
+        },
+        {
+          "kicker": "Suno",
+          "headline": "Suno proposes a new label for AI-assisted music",
+          "body": "Suno, a service that generates songs from text prompts, has introduced a label meant to change what counts as AI-generated music. TechCrunch notes the label does not mean that AI played little or no part in making a track. The move comes as streaming platforms tighten their rules on AI music.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "StudyBolt, a new study platform shown on Hacker News, bundles several kinds of AI study tools into a single service for students.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787683"
+            }
+          ]
+        },
+        {
+          "text": "Max Spero, chief executive of AI-writing detector Pangram, says people should stop treating his company's tool as if it never gets it wrong.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Encryption",
+          "headline": "AI's encryption scare exposed a public communication problem",
+          "body": "MIT Technology Review argues that last week's news that AI models had found weaknesses in encryption, the maths that protects bank details and state secrets, was badly explained to the public. The NSA urged an immediate move to stronger encryption while industry leaders signalled both alarm and calm, making it hard to tell serious findings from minor ones. With trust in AI already thin, the piece sees the episode as a rehearsal for future AI crises.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/"
+            }
+          ]
+        },
+        {
+          "kicker": "Nvidia",
+          "headline": "Congress releases transcript of Nvidia lawyer's closed-door interview",
+          "body": "Two House committees, on foreign affairs and on China, have published a 183-page transcript of their hours-long interview with Tim Teter, Nvidia's general counsel. In it Teter says he does not know what chief executive Jensen Huang was thinking in bringing personal devices to China, and that he and other Nvidia executives use loaner devices there. Bloomberg says the testimony left lawmakers with more questions about how Nvidia has handled China.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p56#a261207p56"
+            }
+          ]
+        },
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI moves to dismiss school shooting lawsuits",
+          "body": "OpenAI has asked a court to throw out lawsuits over the Tumbler Ridge school shooting, denying it is legally responsible. The filing comes days after a federal judge refused its request to keep excerpts of ChatGPT conversations linked to the case under seal, meaning they can be made public.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Vice President JD Vance says Jensen Huang was told he is not under Justice Department investigation, and that Huang's testimony shows Congress must tighten chip export controls.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p55#a261207p55"
+            }
+          ]
+        },
+        {
+          "text": "Attorney General Todd Blanche used Sunday television interviews to defend Nvidia, saying he does not believe the company committed any crimes.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/"
+            }
+          ]
+        },
+        {
+          "text": "A report says Commerce Secretary Howard Lutnick interfered in government probes of Nvidia so often that his own deputies went to the FBI.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787332"
+            }
+          ]
+        },
+        {
+          "text": "A California lawmaker wants to bar the use of AI in drafting the state's laws.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50795781"
+            }
+          ]
+        },
+        {
+          "text": "New York City's public schools have switched off AI features in Google Search on their systems, calling the decision a stand on principle.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50798847"
+            }
+          ]
+        },
+        {
+          "text": "A widely shared blog post examines what the NSA may be telling AI labs about cryptography behind closed doors.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50792833"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Funding",
+          "headline": "Viktor's valuation quadruples to $2B ten months after launch",
+          "body": "Viktor, a Polish startup building an AI agent that works like a virtual colleague, has raised $100M in a Series B round led by DST, an investment firm. The round values it at $2B, up from $450M in May. The jump shows how quickly investors are paying up for agent companies, even young ones outside Silicon Valley.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p44#a261207p44"
+            }
+          ]
+        },
+        {
+          "kicker": "Payments",
+          "headline": "JPMorgan in talks to let AI agents shop with Chase cards",
+          "body": "JPMorgan Chase is discussing direct integrations with several leading AI companies that would let agents pay with a customer's Chase card when making purchases for them, The Information reports. If agreed, it would be one of the largest banks to open its cards to automated shoppers, a step needed before agents can complete purchases on their own.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p50#a261207p50"
+            }
+          ]
+        },
+        {
+          "kicker": "Startups",
+          "headline": "App builder Anything shuts down a year after $100M valuation",
+          "body": "Anything, a vibe-coding startup whose tool built apps from plain-language descriptions, is closing its app builder about a year after it was valued at $100M. It is advising customers to move to Replit, a rival coding platform. The closure is a reminder that crowded corners of the AI market can turn quickly.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+            }
+          ]
+        },
+        {
+          "kicker": "Defence",
+          "headline": "Arondite raises $30M to coordinate military drones and robots",
+          "body": "Arondite, a London startup founded by a former British Army officer, raised a $30M Series A. Its AI software lets armed forces manage drones, ground robots and sensors from different manufacturers as one system. The company has already won several UK government contracts.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p49#a261207p49"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Kora Security, which builds AI agents that handle security work through ready-made integrations, came out of stealth with a $20M seed round led by Team8 and Striker.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p43#a261207p43"
+            }
+          ]
+        },
+        {
+          "text": "QIZ Security raised a $19M Series A to strengthen encryption, an overlooked layer of security now under scrutiny as AI finds weaknesses.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/"
+            }
+          ]
+        },
+        {
+          "text": "Maxwell says it got DeepSeek-v4.1-Flash running faster on Nvidia's B200 chips than on comparable systems built on the newer GB300.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50792703"
+            }
+          ]
+        },
+        {
+          "text": "New York has overtaken the Bay Area in emerging fund closes for the first time in over 20 years, as AI money flows to large Bay Area firms.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p53#a261207p53"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Design",
+          "headline": "Developers catalogue the telltale signs of AI-designed interfaces",
+          "body": "A list of UI smells, recurring habits that give away a screen designed by an AI model, drew more than a thousand votes on Hacker News. Compiled by Taylor Finley, it flags patterns such as small all-caps labels above every section, cards with coloured curved tops and copy that reads like an anxious startup advert. Simon Willison notes the list can be pasted into a coding agent to audit a project, and says it caught something he had missed.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50783703"
+            },
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+            }
+          ]
+        },
+        {
+          "kicker": "Hollywood",
+          "headline": "Audiences now suspect AI even where there is none",
+          "body": "The Verge describes a growing paranoia among viewers who refuse to support entertainment made with AI. Because many studios do not say when they use the technology, audiences increasingly claim to spot AI in work where it has not been shown to exist, as happened with a recent DreamWorks teaser. Secrecy, the piece argues, is feeding the suspicion.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A Hacker News thread complains that Claude now spends users' own tokens, the units of paid usage, on preparing bug reports for Anthropic.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50788769"
+            }
+          ]
+        },
+        {
+          "text": "A post claiming OpenAI's widely quoted $3B advertising run rate was extrapolated from a single day's revenue drew heavy discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50784182"
+            }
+          ]
+        },
+        {
+          "text": "Saturday Night Live mocked the cross-party grilling Jensen Huang received at his Senate hearing.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/"
+            }
+          ]
+        },
+        {
+          "text": "An essay arguing that AI is speeding up the flattening of culture into sameness sparked a long debate among readers.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50795092"
+            }
+          ]
+        },
+        {
+          "text": "An essay warns that sovereign AI agents, running with no human able to switch them off, could lead to an irreversible loss of control.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50790538"
+            }
+          ]
+        },
+        {
+          "text": "A popular post argues that putting data centres in orbit does not work.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50789257"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News discussion asks whether skill at using AI matters, with the original poster arguing domain knowledge and model quality decide the results.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50796504"
+            }
+          ]
+        },
+        {
+          "text": "A critical essay titled The Nvidia Trainwreck circulated as the chipmaker's China troubles deepened.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50792257"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Cohere",
+          "headline": "Cohere releases Transcribe 2 speech models, including a nano version",
+          "body": "Cohere has released Transcribe 2, a pair of speech-to-text models under the Apache 2.0 licence, which lets anyone use and modify them freely. The full model is 4.32GB and the nano version 933MB, small enough for modest hardware, and both rank well on Hugging Face's public leaderboard for speech recognition. A cleaning mode tidies speech for dictation. Simon Willison built a web app that adds live transcription, which the models do not offer natively.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A new benchmark from startup BosonAI, Higgs-Multilingual, tests how well AI systems can clone voices across 110 languages.",
+          "sources": [
+            {
+              "name": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai"
+            }
+          ]
+        },
+        {
+          "text": "Google's Gemini API now lets developers send new system instructions partway through a conversation rather than only at its start.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50785466"
+            }
+          ]
+        },
+        {
+          "text": "A team running a network of honeypots, decoy systems that attract attackers, shared what it learned about how people try to abuse LLMs.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787125"
+            }
+          ]
+        },
+        {
+          "text": "A write-up looks at how AI helped with work on a multiplication algorithm faster than n log n, showing what AI-assisted mathematics is like.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50792109"
+            }
+          ]
+        },
+        {
+          "text": "A comparison pits Amazon Ergo against Claude on reviewing code, offering a new benchmark for AI code review.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50795511"
+            }
+          ]
+        },
+        {
+          "text": "Opsh, a new open project, is a terminal AI assistant that helps administer Linux servers over SSH.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50785564"
+            }
+          ]
+        },
+        {
+          "text": "Hugging Face's blog calls for harness adapters to be available to all, in a new post on how models connect to agent software.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/harness-adapters-for-all"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [],
+      "number": {
+        "figure": "183-page",
+        "label": "Length of the Nvidia general counsel's interview transcript",
+        "context": "Two House committees released the transcript of Tim Teter's closed-door interview, adding to scrutiny of Nvidia's dealings in China.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261207/p56#a261207p56"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "business": {
+      "kind": "bars",
+      "unit": "",
+      "bars": [
+        {
+          "label": "Viktor",
+          "display": "$100M",
+          "value": 100000000
+        },
+        {
+          "label": "Arondite",
+          "display": "$30M",
+          "value": 30000000
+        },
+        {
+          "label": "Kora Security",
+          "display": "$20M",
+          "value": 20000000
+        },
+        {
+          "label": "QIZ Security",
+          "display": "$19M",
+          "value": 19000000
+        }
+      ],
+      "title": "Today's AI funding rounds",
+      "caption": "Agent and security startups led the day's announced raises.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261207/p44#a261207p44"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/"
+        }
+      ],
+      "computed": false
+    },
+    "open": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "4.32GB",
+          "label": "Full model"
+        },
+        {
+          "figure": "933MB",
+          "label": "Nano model"
+        }
+      ],
+      "title": "Transcribe 2 by size",
+      "caption": "Cohere's nano model is roughly a fifth the size of the full one.",
+      "sources": [
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Nvidia's hidden 2020 deal with Beijing helped train…",
+          "outlets": [
+            "Techmeme",
+            "Hacker News",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "NSA weighs limits on AI labs' cryptography research",
+          "outlets": [
+            "Hacker News",
+            "The Rundown AI",
+            "AI Explained"
+          ]
+        },
+        {
+          "label": "Nvidia, OpenAI, Microsoft and Notion pledge to make…",
+          "outlets": [
+            "Techmeme",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "California bill would put auditors inside AI companies",
+          "outlets": [
+            "Techmeme"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "models": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "OpenAI's chief scientist calls for an agreed…",
+          "outlets": [
+            "MIT Technology Review",
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "MiniMax holds back parts of its M4 model over…",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Google and Kaggle, its data-science community site,…",
+          "outlets": [
+            "Google AI"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-06T16:21:15.000Z",
+          "label": "YouTube stops paying out on…"
+        },
+        {
+          "at": "2026-12-06T16:32:36.000Z",
+          "label": "Max Spero, chief executive of…"
+        },
+        {
+          "at": "2026-12-06T19:11:59.000Z",
+          "label": "Apple may build an App Store for AI…"
+        },
+        {
+          "at": "2026-12-06T20:59:31.000Z",
+          "label": "StudyBolt, a new study platform shown…"
+        },
+        {
+          "at": "2026-12-07T14:00:55.000Z",
+          "label": "Meta's Muse agent arrives in the…"
+        },
+        {
+          "at": "2026-12-07T20:00:00.000Z",
+          "label": "Suno proposes a new label for…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-06T20:21:36.000Z",
+          "label": "A report says Commerce Secretary…"
+        },
+        {
+          "at": "2026-12-06T20:29:22.000Z",
+          "label": "Attorney General Todd Blanche used…"
+        },
+        {
+          "at": "2026-12-07T08:45:33.000Z",
+          "label": "A widely shared blog post examines…"
+        },
+        {
+          "at": "2026-12-07T14:40:50.000Z",
+          "label": "A California lawmaker wants to bar the…"
+        },
+        {
+          "at": "2026-12-07T15:47:33.000Z",
+          "label": "OpenAI moves to dismiss school…"
+        },
+        {
+          "at": "2026-12-07T18:28:21.000Z",
+          "label": "AI's encryption scare exposed a public…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Developers catalogue the telltale signs of…",
+          "outlets": [
+            "Hacker News",
+            "Simon Willison"
+          ]
+        },
+        {
+          "label": "Audiences now suspect AI even where there is none",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "A Hacker News thread complains that Claude now…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "A post claiming OpenAI's widely quoted $3B…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Saturday Night Live mocked the cross-party grilling…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "3",
+          "value": 3
+        },
+        {
+          "label": "Products & Features",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Business & Chips",
+          "display": "8",
+          "value": 8
+        },
+        {
+          "label": "Buzz",
+          "display": "10",
+          "value": 10
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "8",
+          "value": 8
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-07T22:19:50.347Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "TLDR AI",
+        "url": "https://tldr.tech/ai",
+        "items": 1
+      },
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 1
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 13
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 21
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 4
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 2
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 10
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/",
+        "items": 1
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 1
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "items": 2
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 2
+      },
+      {
+        "name": "Meta Newsroom",
+        "url": "https://about.fb.com/news/",
+        "items": 1
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 58,
+      "printed": 55,
+      "omitted": [
+        {
+          "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+          "reason": "Tesla and SpaceX merger talks are not an AI story."
+        },
+        {
+          "title": "Gemini growth 📈, Anthropic OpenAI cryptography 🔒, harness bitter lesson 👨‍💻",
+          "source": "TLDR AI",
+          "url": "https://tldr.tech/ai/2026-12-07",
+          "reason": "Newsletter index with only topic labels and no reportable detail; its topics are covered elsewhere."
+        },
+        {
+          "title": "Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
+          "source": "Import AI",
+          "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing",
+          "reason": "Outside the window: published on 30 November."
+        }
+      ]
+    }
+  }
+}
