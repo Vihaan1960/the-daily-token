@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-09",
+    "number": 12,
+    "publishedAt": "2026-12-08T23:30:00.000Z",
+    "headline": "Anthropic bars Claude from research aimed at breaking encryption"
+  },
+  {
     "date": "2026-12-08",
     "number": 11,
     "publishedAt": "2026-12-07T23:30:00.000Z",

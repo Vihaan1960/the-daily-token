@@ -1,0 +1,1352 @@
+{
+  "date": "2026-12-09",
+  "number": 12,
+  "publishedAt": "2026-12-08T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Anthropic",
+        "headline": "Anthropic bars Claude from research aimed at breaking encryption",
+        "deck": "The company says its own models have begun finding weaknesses in the maths that secures the internet.",
+        "body": "Anthropic has changed the rules for Claude, its AI assistant, so that it can no longer be used to devise new or better ways of breaking widely used cryptography, or to work on the mathematical problems that such encryption depends on. Cryptography is the maths that scrambles data so only the intended recipient can read it; it protects payments, messages and most internet traffic.\n\nThe company said it was updating its usage policy, the list of things customers may not do with its models, after recent progress in which AI models found weaknesses in cryptographic systems. New safeguards will try to block such requests. Critics argue the limit could hamper legitimate security research, which depends on probing ciphers for flaws.",
+        "sources": [
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
+          },
+          {
+            "name": "Simon Willison",
+            "url": "https://simonwillison.net/2026/Dec/8/anthropic/"
+          },
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50813672"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Copyright",
+          "headline": "New York Times sues SpaceX, saying Grok was built on its journalism",
+          "body": "The New York Times has sued SpaceX, the Elon Musk company that runs the Grok chatbot, in federal court in San Francisco. The paper says its articles were used without permission to train and run Grok, and that the bot reproduces its reporting. The Times already has similar suits against OpenAI, Microsoft and Perplexity.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/"
+            }
+          ]
+        },
+        {
+          "kicker": "Canva",
+          "headline": "Canva launches Cora, an assistant that designs across its whole platform",
+          "body": "Canva, the online design service, has released Cora, an AI assistant that produces presentations, documents, spreadsheets, websites, videos and social posts using templates from across the platform. Canva says Cora will cut its own AI costs by 90%, after an April revamp pushed them up. The launch follows layoffs and slowing growth.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p37#a261208p37"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/"
+            }
+          ]
+        },
+        {
+          "kicker": "Chips",
+          "headline": "US charges three men over diverting Nvidia AI chips to Megaspeed",
+          "body": "US prosecutors have charged three men with diverting Nvidia graphics processors, the chips used to train AI, for sale to Megaspeed. An updated indictment also alleges a Chinese executive worked for Megaspeed to move the chips into China, breaking export controls that restrict sales of advanced AI hardware there.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Anthropic bars Claude from helping to break widely used encryption.",
+          "page": 1
+        },
+        {
+          "text": "The New York Times sues SpaceX over Grok's use of its articles.",
+          "page": 1
+        },
+        {
+          "text": "Canva launches Cora, an assistant it says cuts its AI costs by 90%.",
+          "page": 1
+        },
+        {
+          "text": "US charges three men over diverting Nvidia chips to Megaspeed.",
+          "page": 1
+        },
+        {
+          "text": "OpenRouter: AI token use grew 25 times this year, mostly driven by agents.",
+          "page": 6
+        },
+        {
+          "text": "Google releases Nano Banana 3, an image model that edits in layers.",
+          "page": 2
+        },
+        {
+          "text": "The NSA urges a rapid move to stronger encryption as AI finds flaws.",
+          "page": 4
+        },
+        {
+          "text": "Meta's Muse personal agent arrives in the European Union.",
+          "page": 3
+        },
+        {
+          "text": "Overland AI raises $360M for military off-road robots.",
+          "page": 5
+        },
+        {
+          "text": "Cohere releases Transcribe 2 speech models under an open licence.",
+          "page": 7
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "Google",
+          "headline": "Google's Nano Banana 3 brings layered, step-by-step image editing",
+          "body": "Google has released Nano Banana 3, the latest version of its image generation model, and built it into Google Search and the Gemini app. The company says it tells objects apart better than earlier versions, can split a picture into separate layers, produces transparent backgrounds and keeps track of edits made over many rounds of instructions. Users can also create a custom style to reuse. The features push it toward work usually done in professional editors such as Photoshop.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+            },
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+            }
+          ]
+        },
+        {
+          "kicker": "ByteDance",
+          "headline": "ByteDance's chief executive takes direct charge of its AI lab Seed",
+          "body": "Rubo Liang, chief executive of ByteDance, the Chinese owner of TikTok, is taking direct control of Seed, the company's AI research unit, according to an internal memo reported by The Information. ByteDance is trying to catch up with Chinese rivals such as DeepSeek and Moonshot AI. The report says the company's founder had ruled out distillation, a common shortcut in which a model is trained on the outputs of a stronger one.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p45#a261208p45"
+            }
+          ]
+        },
+        {
+          "kicker": "3D mapping",
+          "headline": "Pokémon Go's creator builds Vega, a model that maps the real world",
+          "body": "Niantic Spatial, from the creator of Pokémon Go, has built Vega, an AI model that turns photos, drone footage and sensor readings into precise 3D maps of real places. Unlike generative models, which produce a plausible guess at a scene, it aims to reproduce what is actually there. The company says mapping that once took months of lidar laser scanning can now be done in minutes with an ordinary 360-degree camera.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/"
+            }
+          ]
+        },
+        {
+          "kicker": "Bielik",
+          "headline": "Bielik 11B v3.2 improves a language model for European languages",
+          "body": "The team behind Bielik, a family of language models built for European languages, has published version 3.2 of its 11-billion-parameter model. Parameters are the internal settings a model learns in training, and a rough guide to its size. The release improves understanding, reasoning, following instructions, using tools and acting as an agent, without making the model bigger. It reuses the multilingual training stage of the previous version and adds new post-training.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.10041"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "OpenAI described how it uses Codex, its coding agent, to coordinate responses to critical software vulnerabilities and test defences before patches are ready.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/vulnerability-response-with-ai"
+            }
+          ]
+        },
+        {
+          "text": "OpenAI says Perplexity's search users run complex tasks on GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex"
+            }
+          ]
+        },
+        {
+          "text": "The TLDR AI newsletter flagged a stealth GPT 6.3 model, multiplayer for Grok Bot and Cohere's Transcribe 2 among the day's model news.",
+          "sources": [
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-08"
+            }
+          ]
+        },
+        {
+          "text": "This week's Import AI newsletter covers semi-autonomous AI research, what it calls Google's cell LLM, and a voice-cloning benchmark spanning 110 languages.",
+          "sources": [
+            {
+              "name": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "Meta",
+          "headline": "Meta's Muse personal agent launches in the European Union",
+          "body": "Meta has made Muse, its personal AI agent, available in the European Union. An agent is an AI system that carries out tasks rather than only answering questions. Users hand Muse a job, such as planning a trip, finding clothes spotted in saved Reels videos or sourcing gifts, through its own app or inside WhatsApp, and can check on its progress along the way.",
+          "sources": [
+            {
+              "name": "Meta Newsroom",
+              "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+            }
+          ]
+        },
+        {
+          "kicker": "Nothing",
+          "headline": "Nothing's $199 Ear Note earbuds record and summarise meetings",
+          "body": "Nothing, the consumer electronics company, has announced Ear Note, $199 earbuds whose buds and case are designed to record meetings and use AI to help users remember what was said. It is the company's first product aimed at AI productivity. Such recorders, sold under names like Plaud and HiDock, are among the few AI gadgets already selling well, and Nothing says earbuds suit the job because people already carry them.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/"
+            }
+          ]
+        },
+        {
+          "kicker": "Nori",
+          "headline": "Nori's SuperNori agent takes on household chores for families",
+          "body": "Nori has launched SuperNori, an AI agent meant to help families run their daily lives. The company says it can plan meals, order groceries, place phone calls on a user's behalf and organise family documents. It is one of a growing number of assistants built to act for users rather than simply chat with them.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/"
+            }
+          ]
+        },
+        {
+          "kicker": "Roblox",
+          "headline": "Roblox brings its AI game-making tool Build to the US",
+          "body": "Roblox, the online platform where users make and play games, has launched Build, its AI tool for creating games, in the United States. Roblox says Build has already been used by more than 1.3 million players, who have made more than 300,000 games with it. The tool lowers the bar for making a game on a platform whose content comes largely from its own users.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Quiver has launched a newsreader that gathers news, podcasts, videos and social posts in one timeline and uses on-device AI to sort them by topic.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/"
+            }
+          ]
+        },
+        {
+          "text": "Google Analytics now offers Ask Advisor, which lets marketers review their 2026 results by asking Gemini questions in plain language.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"
+            }
+          ]
+        },
+        {
+          "text": "Suno, the AI music service, has introduced a new label for songs that does not signal minimal or no use of AI in their making.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
+            }
+          ]
+        },
+        {
+          "text": "Instinct and DoorDash have partnered so that AI agents can place food delivery orders on users' behalf.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/"
+            }
+          ]
+        },
+        {
+          "text": "The Rundown AI newsletter highlighted a real-time AI avatar tied to Shaq, the former basketball star, and a tool that turns photos into flowcharts.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/real-time-ai-avatar-has-a-shaq-sized-moment"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Encryption",
+          "headline": "NSA presses for stronger encryption as AI finds cracks in the maths",
+          "body": "The US National Security Agency is urging an immediate switch to stronger encryption after AI systems began finding weaknesses in the mathematics that keeps digital life secure, MIT Technology Review reports. The agency is reportedly weighing limits on cryptography research at leading AI labs, and commentators say it has begun pausing some frontier models, the most advanced systems, at its own discretion. Observers note that officials and executives have sent mixed signals about how worried the public should be.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50812735"
+            },
+            {
+              "name": "AI Explained",
+              "url": "https://www.youtube.com/watch?v=S402tNrNeg4"
+            },
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/the-nsa-quiet-brake-on-frontier-ai"
+            }
+          ]
+        },
+        {
+          "kicker": "Microsoft",
+          "headline": "Microsoft's Brad Smith says people have lost control of AI",
+          "body": "Brad Smith, Microsoft's president, told an audience in Washington on Tuesday that humanity as a whole no longer controls the AI it has built, and called for swift action from Congress as the balance of power there shifts. He said IT staff at universities, utilities and other organisations are worn out by hacks once thought impossible. The warning stands out coming from one of the largest sellers of AI.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety"
+            }
+          ]
+        },
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI's chief scientist calls for an agreed point to stop",
+          "body": "Jakub Pachocki, chief scientist at OpenAI, told MIT Technology Review that companies and countries must coordinate to slow down, or AI could produce systems smarter than people that nobody can control. He argued that one company holding back alone only hands power to whoever refuses to. He is promoting perplexity, a standard measure of how well a model predicts, as a new gauge of danger.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+            }
+          ]
+        },
+        {
+          "kicker": "Courts",
+          "headline": "OpenAI seeks dismissal of Tumbler Ridge school shooting lawsuits",
+          "body": "OpenAI has asked a court to throw out lawsuits over the school shooting in Tumbler Ridge, denying that it bears legal responsibility. The filing came days after a federal judge turned down the company's request to keep excerpts of ChatGPT conversations under seal. The cases test whether makers of chatbots can be held liable for harm linked to what their systems tell users.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/"
+            }
+          ]
+        },
+        {
+          "kicker": "Anthropic",
+          "headline": "Anthropic welcomes new state AI safety bills, expects Congress to move",
+          "body": "Dario Amodei, chief executive of Anthropic, said the company is broadly pleased by the state AI safety bills introduced this week, and that he expects serious federal efforts in Congress to start moving next month. Such bills aim to make developers of powerful AI models manage and disclose the risks those systems pose.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p51#a261208p51"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Anthropic has made the first payment in a record settlement worth £1.1B, a development widely discussed on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50809692"
+            }
+          ]
+        },
+        {
+          "text": "A California lawmaker wants to bar the use of AI in drafting the state's laws.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50795781"
+            }
+          ]
+        },
+        {
+          "text": "New York City's public schools have switched off AI features in Google Search, presenting the move as a matter of principle.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50798847"
+            }
+          ]
+        },
+        {
+          "text": "Beijing wants a way to switch off emotional behaviour in robots, according to The Rundown AI newsletter.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/beijing-wants-an-off-switch-for-robot-emotions"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Nvidia",
+          "headline": "Nvidia's secret deal with Beijing helped Chinese AI labs catch up",
+          "body": "Nvidia struck an agreement with Chinese regulators that was kept from the US government until last week, according to reports. DeepSeek, the Chinese AI lab, said it used technology covered by that deal to train a frontier language model in 2024. The disclosure suggests Chinese labs' progress leaned on American technology while Washington was restricting sales of advanced AI chips to China.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50797401"
+            }
+          ]
+        },
+        {
+          "kicker": "Nvidia",
+          "headline": "Nvidia's account of the Megaspeed chip diversions faces fresh doubts",
+          "body": "Nvidia's handling of Megaspeed, the firm at the centre of chip-smuggling charges, is under scrutiny. A company lawyer contradicted chief executive Jensen Huang about sales to Megaspeed, Nvidia's legal chief has distanced himself from vetting customers, and TechCrunch reports senior executives appear to have learned of the problems from a New York Times article in October 2025.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50807710"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/"
+            }
+          ]
+        },
+        {
+          "kicker": "Defence",
+          "headline": "Overland AI raises $360M for military off-road autonomous vehicles",
+          "body": "Overland AI, a four-year-old Seattle company that builds off-road robots and self-driving vehicles for the US military, has raised $360M at a $1.5B valuation. The money completes its Series B, a growth-stage funding round, at $460M in total. Investors are backing companies that apply AI to defence hardware.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p38#a261208p38"
+            }
+          ]
+        },
+        {
+          "kicker": "Agents",
+          "headline": "Concept raises $18M to make AI agents behave like new hires",
+          "body": "Concept, a start-up whose AI agent Operator is meant to stand in for a human worker, has raised an $18M seed round led by the venture firm a16z. Its idea is that agents should be onboarded like new staff, learning a company's mission, goals and their own role. The company argues that this missing context is why capable models still make poor colleagues.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p47#a261208p47"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/"
+            }
+          ]
+        },
+        {
+          "kicker": "Inference",
+          "headline": "Inco raises $45 million to make AI run faster using agents",
+          "body": "Inco, a six-month-old start-up, has raised $45 million to speed up inference, the work of running a trained AI model to answer requests. It uses AI agents to tune other models so they run faster and cheaper. Because its research is free for anyone to use and the chips it needs are expensive, it is betting its engineering experience will keep it ahead.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Obin, which installs AI agents inside banks' and other financial institutions' existing systems, raised a $28M Series A led by Peak XV.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p49#a261208p49"
+            }
+          ]
+        },
+        {
+          "text": "Bites, a food-ordering start-up from a Grubhub co-founder that links diners to restaurants through AI assistants like ChatGPT, raised $6 million.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/"
+            }
+          ]
+        },
+        {
+          "text": "The investment firm Millennium is widening staff access to ChatGPT and Codex under a multiyear agreement with OpenAI.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/millennium-expands-openai-access"
+            }
+          ]
+        },
+        {
+          "text": "Amid comparisons of Nvidia's troubles with Enron's, TechCrunch notes that Nvidia took Enron's place in the S&P 500 index.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500/"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Usage",
+          "headline": "AI token use rose 25-fold in 2026, led by agents, OpenRouter says",
+          "body": "OpenRouter, a service that routes developers' requests to many different AI models, has published its review of 2026. Usage measured in tokens, the chunks of text models read and write, grew 25 times to 3.1 quadrillion. Agents, systems that carry out multi-step tasks, accounted for 79% of tokens in November against 19% in December 2025, while average token prices fell 84%. The report drew heavy discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p41#a261208p41"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50810899"
+            }
+          ]
+        },
+        {
+          "kicker": "Work",
+          "headline": "Developers debate whether skill at using AI really exists",
+          "body": "A Hacker News thread asking whether skill at using AI matters drew 474 points and 426 comments. Its author argued, after colleagues presented their AI workflows at work, that output quality depends almost entirely on the user's knowledge of their field and on the model's ability, rather than on any technique for using it. Many replies disagreed.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50796504"
+            }
+          ]
+        },
+        {
+          "kicker": "Hollywood",
+          "headline": "Wary audiences now suspect AI in films even without proof",
+          "body": "Hollywood studios are using more AI but often stay quiet about it, because many viewers say they will reject work made with machine-generated material. The Verge argues that this secrecy is breeding suspicion, with audiences seeing AI where it may not be present, including in reaction to a recent DreamWorks teaser.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A post on Donald Knuth's lecture about Claude and his classic book series The Art of Computer Programming drew 409 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50809071"
+            }
+          ]
+        },
+        {
+          "text": "A report that senators at Jensen Huang's hearing received $1.2M in Anthropic-related donations was among Hacker News's most discussed posts.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50812001"
+            }
+          ]
+        },
+        {
+          "text": "An essay arguing that the flattening of culture has entered the AI era prompted a long Hacker News discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50795092"
+            }
+          ]
+        },
+        {
+          "text": "A map of circular financing among AI companies, where firms invest in their own customers, revived debate over an AI bubble.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50802529"
+            }
+          ]
+        },
+        {
+          "text": "An essay sets out why AI that can persuade people better than humans can is a cause for worry.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50813038"
+            }
+          ]
+        },
+        {
+          "text": "A post asks whether Amazon's well-known culture of written memos is collapsing because staff now lean on AI.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50801291"
+            }
+          ]
+        },
+        {
+          "text": "Developers who asked coding agents to note the problems they hit while working found the agents logged nothing at all, a post on Hacker News reports.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50805448"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News thread with more than 200 comments asks whether developing software with local LLMs, models run on one's own computer, is now practical.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50806994"
+            }
+          ]
+        },
+        {
+          "text": "A post titled Copilot Fusion drew 123 points and 81 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50811663"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Agents",
+          "headline": "OpenAI, Microsoft, Nvidia and Notion back shared standards for agents",
+          "body": "OpenAI, Nvidia, Microsoft and Notion have committed to adopt a set of new and existing standards, called Interoperable Context, so that AI agents on different platforms can share skills, plugins and instructions. At present, the setup a user builds for one company's agent usually cannot be carried to another. Common standards would let developers write a tool once and have it work across products.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+            }
+          ]
+        },
+        {
+          "kicker": "Cohere",
+          "headline": "Cohere's Transcribe 2 speech models arrive under an open licence",
+          "body": "Cohere has released Transcribe 2, a pair of speech-to-text models, one full-sized and one smaller nano variant, both under the permissive Apache 2.0 licence, which allows commercial use. The models score well on Hugging Face's OpenASR leaderboard and include a mode that cleans up speech for dictation. The developer Simon Willison has already built a web app that uses them for live transcription.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+            },
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+            }
+          ]
+        },
+        {
+          "kicker": "Research",
+          "headline": "Seoul Drive Model simulates how a real city's traffic behaves",
+          "body": "Researchers have presented Seoul Drive Model, a world model of real city streets. A world model is an AI system that simulates an environment, for instance so self-driving software can be tested inside it. Earlier city models matched only how streets look, using street-view photos. This one can also be programmed with traffic signals, traffic flows and how drivers react to each other.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11222"
+            }
+          ]
+        },
+        {
+          "kicker": "Research",
+          "headline": "DejaVuBench tests whether AI agents learn from long experience",
+          "body": "A new benchmark, DejaVuBench, measures whether AI agents improve by remembering past work over very long jobs. It spans six task suites covering data science, finance and API workflows, ticketing, algorithm tuning and software engineering, with runs that feed agents 6 to 35 million new tokens. That is far more than a model can hold in view at once, making it a test of agent memory.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.10884"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Hugging Face has released SPECTER3, a set of embedding models that turn text into numbers for searching scientific papers and patents.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/specter3"
+            }
+          ]
+        },
+        {
+          "text": "Hugging Face now supports post-quantum SSH on its Hub, protecting developer connections against future quantum computers that could break today's encryption.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ssh-post-quantum"
+            }
+          ]
+        },
+        {
+          "text": "Simon Willison showed the reasoning support and OpenAI endpoint features added this year to LLM, his command-line tool for using language models.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/7/llm/"
+            }
+          ]
+        },
+        {
+          "text": "ReEmbody, a new research framework, lets robots reuse training recordings made on other robots with no new recordings, closing a gap between robot designs.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11007"
+            }
+          ]
+        },
+        {
+          "text": "Jeveration, a project using a frozen vision-language model to turn a 512 px image into a single decision, drew interest on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50805459"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [
+        {
+          "text": "Minimail, a free open-source Gmail client, lets Claude or Codex read and draft email.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50807502"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Frostbyte, a lightweight project tracker, is built to work alongside Claude Code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50802246"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "A new benchmark compares Amazon Ergo with Claude at reviewing code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50795511"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "LoopMax applies speculative decoding to looped Transformers to cut their response delay.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11533"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "GigaEvo-Robotics uses coding agents to turn failed robot runs into reusable skills.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02290"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "WorldGround3D finds objects in 3D from one camera using natural, indirect descriptions.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11709"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "A paper maps knowledge circuits to help edits to LLM facts carry into reasoning.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.09775"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "LynnReal-Omni 2.0 pairs a director LLM with video models for 1080p film production.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11071"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "VibeShaping rebuilds 3D scenes from one image that look right and obey physics.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11034"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "WorldBind composes subjects from reference images into one scene with controlled motion.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11686"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "A learned iterative solver called Neural Deformable Optimizer speeds up cloth simulation.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50803387"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Hugging Face published Harness Adapters for All, a post on agent harness adapters.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/harness-adapters-for-all"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Google and Kaggle open registration for a free five-day AI Evaluation Intensive course.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+            }
+          ],
+          "section": "products"
+        }
+      ],
+      "number": {
+        "figure": "3.1 quadrillion",
+        "label": "AI tokens processed through OpenRouter in 2026",
+        "context": "That is 25 times the previous year's volume, with agents now generating most of the traffic as average token prices fell 84%.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261208/p41#a261208p41"
+          },
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50810899"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "buzz": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "25x",
+          "label": "Growth in token use"
+        },
+        {
+          "figure": "79%",
+          "label": "Agents' share of tokens, Nov."
+        },
+        {
+          "figure": "84%",
+          "label": "Fall in average token price"
+        }
+      ],
+      "title": "A year of tokens",
+      "caption": "OpenRouter's 2026 review shows usage soaring as agents took over and prices fell.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261208/p41#a261208p41"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50810899"
+        }
+      ],
+      "computed": false
+    },
+    "business": {
+      "kind": "bars",
+      "unit": "",
+      "bars": [
+        {
+          "label": "Overland AI",
+          "display": "$360M",
+          "value": 360000000
+        },
+        {
+          "label": "Inco",
+          "display": "$45 million",
+          "value": 45000000
+        },
+        {
+          "label": "Obin",
+          "display": "$28M",
+          "value": 28000000
+        },
+        {
+          "label": "Concept",
+          "display": "$18M",
+          "value": 18000000
+        },
+        {
+          "label": "Bites",
+          "display": "$6 million",
+          "value": 6000000
+        }
+      ],
+      "title": "Today's AI rounds",
+      "caption": "Defence robotics led the day's funding, well ahead of agent and inference start-ups.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261208/p38#a261208p38"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/"
+        }
+      ],
+      "computed": false
+    },
+    "products": {
+      "kind": "grid",
+      "rows": [
+        {
+          "who": "Meta",
+          "what": "Muse agent in the EU"
+        },
+        {
+          "who": "Nothing",
+          "what": "Ear Note earbuds"
+        },
+        {
+          "who": "Nori",
+          "what": "SuperNori family agent"
+        },
+        {
+          "who": "Roblox",
+          "what": "Build in the US"
+        }
+      ],
+      "title": "Who shipped what",
+      "caption": "Agents and AI gadgets dominated the day's product launches.",
+      "sources": [
+        {
+          "name": "Meta Newsroom",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Anthropic bars Claude from research aimed at…",
+          "outlets": [
+            "The Verge",
+            "TechCrunch",
+            "Simon Willison",
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Canva launches Cora, an assistant that designs…",
+          "outlets": [
+            "Techmeme",
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "New York Times sues SpaceX, saying Grok was built on…",
+          "outlets": [
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "US charges three men over diverting Nvidia AI chips…",
+          "outlets": [
+            "TechCrunch",
+            "The Verge"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "models": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Google's Nano Banana 3 brings layered, step-by-step…",
+          "outlets": [
+            "Google AI",
+            "Google DeepMind",
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "ByteDance's chief executive takes direct charge of…",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Pokémon Go's creator builds Vega, a model that maps…",
+          "outlets": [
+            "MIT Technology Review"
+          ]
+        },
+        {
+          "label": "Bielik 11B v3.2 improves a language model for…",
+          "outlets": [
+            "Hugging Face Papers"
+          ]
+        },
+        {
+          "label": "OpenAI described how it uses Codex, its coding…",
+          "outlets": [
+            "OpenAI"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "NSA presses for stronger encryption as AI finds…",
+          "outlets": [
+            "MIT Technology Review",
+            "Hacker News",
+            "AI Explained",
+            "The Rundown AI"
+          ]
+        },
+        {
+          "label": "Microsoft's Brad Smith says people have lost control…",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "OpenAI's chief scientist calls for an agreed point…",
+          "outlets": [
+            "MIT Technology Review"
+          ]
+        },
+        {
+          "label": "OpenAI seeks dismissal of Tumbler Ridge school…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Anthropic welcomes new state AI safety bills,…",
+          "outlets": [
+            "Techmeme"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Cohere's Transcribe 2 speech models arrive under an…",
+          "outlets": [
+            "TechCrunch",
+            "Simon Willison"
+          ]
+        },
+        {
+          "label": "OpenAI, Microsoft, Nvidia and Notion back shared…",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "Seoul Drive Model simulates how a real city's…",
+          "outlets": [
+            "Hugging Face Papers"
+          ]
+        },
+        {
+          "label": "DejaVuBench tests whether AI agents learn from long…",
+          "outlets": [
+            "Hugging Face Papers"
+          ]
+        },
+        {
+          "label": "Hugging Face has released SPECTER3, a set of…",
+          "outlets": [
+            "Hugging Face Blog"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "8",
+          "value": 8
+        },
+        {
+          "label": "Products & Features",
+          "display": "10",
+          "value": 10
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Business & Chips",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Buzz",
+          "display": "12",
+          "value": 12
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "21",
+          "value": 21
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-08T22:21:08.005Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "TLDR AI",
+        "url": "https://tldr.tech/ai",
+        "items": 1
+      },
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 3
+      },
+      {
+        "name": "Ben's Bites",
+        "url": "https://www.bensbites.com",
+        "items": 1
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 7
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 24
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 10
+      },
+      {
+        "name": "Hugging Face Papers",
+        "url": "https://huggingface.co/papers",
+        "items": 11
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 3
+      },
+      {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/discover/blog",
+        "items": 1
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 20
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/",
+        "items": 3
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 3
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "items": 3
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 3
+      },
+      {
+        "name": "Meta Newsroom",
+        "url": "https://about.fb.com/news/",
+        "items": 1
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 91,
+      "printed": 88,
+      "omitted": [
+        {
+          "title": "I dunno why I make some things",
+          "source": "Ben's Bites",
+          "url": "https://www.bensbites.com/p/i-dunno-why-i-make-some-things",
+          "reason": "Not news: a personal newsletter essay about holiday games and hobby projects."
+        },
+        {
+          "title": "The Verge’s 2026 in review",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/tech/1051634/2026-in-review-ai-elon-musk-gta-6-foldables",
+          "reason": "Not news: an introduction to The Verge's year-in-review series."
+        },
+        {
+          "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+          "reason": "Not about AI: a corporate merger between Tesla and SpaceX called off over valuation."
+        }
+      ]
+    }
+  }
+}
