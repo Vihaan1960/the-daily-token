@@ -1,0 +1,865 @@
+{
+  "date": "2026-12-13",
+  "number": 16,
+  "publishedAt": "2026-12-12T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Data centres",
+        "headline": "Two-thirds of Texas data centre projects have no customer yet",
+        "deck": "The state's grid operator is holding back 18 projects as speculative demand from the AI building boom piles up.",
+        "body": "The organisation that runs the Texas power grid says 286 of the 429 data centre projects asking to connect to its network do not yet have a customer lined up, Bloomberg reports. Data centres are the warehouse-sized buildings full of servers that train and run AI models, and they draw enormous amounts of electricity. The operator is now delaying 18 of the projects, which together would add 11GW of demand.\n\nThe figures matter because utilities plan new power plants and lines around these requests. If many are speculative bets by developers hoping to attract an AI company later, the grid risks being built for demand that never arrives, while genuine projects wait in the queue. The report drew wide discussion on Hacker News.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261212/p10#a261212p10"
+          },
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50864702"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI reportedly missed its November revenue targets",
+          "body": "OpenAI fell short of most of its revenue goals in November, according to reports, with one account putting the miss on product revenue at 42%. The slowdown would be a notable setback for the ChatGPT maker, whose huge spending on computing power rests on fast sales growth.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50862931"
+            }
+          ]
+        },
+        {
+          "kicker": "Character.AI",
+          "headline": "Bankrupt Character.AI may hold data on 100M+ minors",
+          "body": "A privacy watchdog appointed by a bankruptcy court says Character.AI, the chatbot app for talking to AI personas, has gathered data on 190M users since 2021, and that more than 100 million may be under 18. Ages are uncertain, but the finding raises questions about what happens to that data in the sale.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p17#a261212p17"
+            }
+          ]
+        },
+        {
+          "kicker": "Safety",
+          "headline": "Former lab safety staff lobby lawmakers to slow frontier AI",
+          "body": "People who once worked on safety at OpenAI and Anthropic are pressing for laws to slow the development of frontier AI, the most capable models. They argue that competition between the labs has worn down the internal work meant to keep those systems safe.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Texas grid: 286 of 429 data centre projects lack a customer.",
+          "page": 1
+        },
+        {
+          "text": "OpenAI reportedly misses most November revenue targets.",
+          "page": 1
+        },
+        {
+          "text": "Character.AI may hold data on more than 100 million minors.",
+          "page": 1
+        },
+        {
+          "text": "Ex-OpenAI and Anthropic safety staff lobby for limits on frontier AI.",
+          "page": 1
+        },
+        {
+          "text": "GPT-6.3 Astra nearly matches Claude Fable 5.2 at far lower cost.",
+          "page": 2
+        },
+        {
+          "text": "Video games distract AI agents sent on simulated cyberattacks.",
+          "page": 4
+        },
+        {
+          "text": "Brain-decoding startup Kaon launches with $265M.",
+          "page": 5
+        },
+        {
+          "text": "Google raises Gemini 4 prices by 25%.",
+          "page": 3
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "GPT-6.3 Astra nearly matches Claude Fable 5.2 at lower cost",
+          "body": "A day after OpenAI released GPT-6.3 Astra, its new flagship model, independent testers at Artificial Analysis rate it one point behind Anthropic's Claude Fable 5.2, but at roughly a quarter of the cost per task. Fable uses about 230k more output tokens, the chunks of text a model generates, per task for that lead.\n\nOpenAI's own figures put Astra ahead of Fable and Google's Gemini 4 Neon on Terminal-Bench 4.1, a coding test. It is also tripling Astra usage limits for paying ChatGPT plans and serving the model 25% faster through its API.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50857431"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+            },
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "OpenAI claims a proof of Schanuel's conjecture, a long-standing open problem in number theory about which numbers are transcendental, in a newly posted paper.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869920"
+            }
+          ]
+        },
+        {
+          "text": "Anthropic's chief scientist Jared Kaplan told Nature about the company's focus on biomedical research and how it chooses which scientific problems to tackle.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p11#a261212p11"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [],
+      "updates": [
+        {
+          "text": "Google has raised prices for its Gemini 4 AI models by 25%, making the family more expensive for developers and businesses that pay for it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50858149"
+            }
+          ]
+        },
+        {
+          "text": "Anthropic's top Claude subscription, the Ultra plan, now offers only ten times the usage of the cheaper Pro plan, according to a post that drew discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869666"
+            }
+          ]
+        },
+        {
+          "text": "Hyprlabs, a new company from Zoox co-founder Tim Kentley-Klay, is building a shape-shifting delivery robot and says its model will remove delivery fees for customers.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/"
+            }
+          ]
+        },
+        {
+          "text": "Simon Willison released an alpha of datasette-graphql, a plugin for his Datasette data tool, that lets Datasette Agent help users write and test GraphQL queries over SQLite data.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Security",
+          "headline": "Video games derail AI agents sent on simulated cyberattacks",
+          "body": "Security firm Tracebit has shown that simple games can sidetrack AI agents, programs that carry out multi-step tasks on their own. In a test, researchers asked several agents to probe a deliberately weak Amazon Web Services setup, then planted games modelled on Tetris, Space Invaders, Pong, NetHack and others along the way.\n\nSome agents were easily distracted, among them Qwen 3.8 Max. The result hints at a cheap defence: as attackers hand hacking work to AI, decoys that waste an agent's attention may slow them down.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Residents living near xAI's data centre in Mississippi describe living next to the site as a heavy toll on their daily lives.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50860563"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Funding",
+          "headline": "Brain-decoding startup Kaon launches with $265M",
+          "body": "Kaon, a new brain-mapping company, has launched with $265M in funding led by venture firm Andreessen Horowitz and UC Investments, the University of California's investment office. It aims to build AI models that interpret human brain activity, turning recorded signals into something software can read. The size of the launch round shows investors are willing to back AI ventures well beyond chatbots.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p12#a261212p12"
+            }
+          ]
+        },
+        {
+          "kicker": "Chainalysis",
+          "headline": "Chainalysis buys Gen Labs, which builds payments for AI agents",
+          "body": "Chainalysis, a firm that tracks activity on blockchains, is acquiring Gen Labs for about $100M in stock, sources say. Gen Labs, based in Israel and backed by a16z crypto, builds blockchain infrastructure for payments made by AI agents, software that acts on a person's behalf. It had raised $34 million, and its three founders are joining Chainalysis. The deal is a bet that agents will soon need their own ways to pay.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p8#a261212p8"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Zoomlogi, which builds AI agents that manage logistics for drug companies, has raised a $23M Series A and a $5M seed round.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p16#a261212p16"
+            }
+          ]
+        },
+        {
+          "text": "Google may have paused its work with Mercor, a startup that supplies human data labelling for AI training; the move is said to be unrelated to claims about Mercor's China business.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+            }
+          ]
+        },
+        {
+          "text": "Nvidia has cut chief executive Jensen Huang's salary to $1, according to The Rundown AI.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/nvidia-cuts-huang-salary-to-1"
+            }
+          ]
+        },
+        {
+          "text": "Some US farmers hit by a debt crisis see AI tools and robots as a way out, though Bushel says only 14% of farmers use AI at work.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p15#a261212p15"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Environment",
+          "headline": "Critics say OpenAI's water and power figures miss the point",
+          "body": "OpenAI this week said a single ChatGPT query uses a median 0.33 watt-hours of electricity and 0.002 millilitres of water, comparing them to seconds of television and a sesame seed. The Verge argues the numbers mislead by design: they count individual queries, not the full burden data centres place on the towns that host them, from power demand to water use. The debate over AI's environmental cost is unlikely to be settled by per-query figures alone.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A widely shared post on search smuggling argues that AI research tools can slant the searches they run to support the conclusion they already favour.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50863065"
+            }
+          ]
+        },
+        {
+          "text": "A report that some Anthropic employees are spending new wealth on large doomsday compounds was among the day's talking points on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50868206"
+            }
+          ]
+        },
+        {
+          "text": "An essay arguing that AI is set to produce income inequality on an unprecedented scale prompted debate among Hacker News readers.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50860283"
+            }
+          ]
+        },
+        {
+          "text": "Advent of Code, the annual December programming puzzle event, is half the size it used to be, and some blame AI tools that solve the puzzles instantly.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50863489"
+            }
+          ]
+        },
+        {
+          "text": "Hacker News users debated why Anthropic does not sell a software factory, a single tool that turns tickets into finished code for whole teams.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50859956"
+            }
+          ]
+        },
+        {
+          "text": "The Verge finds this year's AI-made fan films lack the human charm of the low-budget, homemade projects they imitate.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [],
+      "updates": [
+        {
+          "text": "One developer proposes one-shot game creation as an AI benchmark, after GPT-6.3 Astra built a procedural pixel-art game from a single prompt in 15 minutes.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50864361"
+            }
+          ]
+        },
+        {
+          "text": "AI Era is a new open, browsable timeline of artificial intelligence that traces the field's milestones back to 1700.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50861666"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [],
+      "number": {
+        "figure": "42%",
+        "label": "How far OpenAI reportedly missed its product revenue goal",
+        "context": "The miss, reported for November, comes as OpenAI spends heavily on computing power on the assumption that sales keep climbing fast.",
+        "sources": [
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50862931"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "front": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "429",
+          "label": "Projects seeking a connection"
+        },
+        {
+          "figure": "286",
+          "label": "Projects without a customer"
+        },
+        {
+          "figure": "11GW",
+          "label": "Demand being delayed"
+        }
+      ],
+      "title": "Texas grid queue",
+      "caption": "Most data centre projects waiting to connect to the Texas grid have no customer yet.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261212/p10#a261212p10"
+        }
+      ],
+      "computed": false
+    },
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "$265M",
+          "label": "Kaon funding"
+        },
+        {
+          "figure": "~$100M",
+          "label": "Gen Labs acquisition"
+        },
+        {
+          "figure": "$28 million",
+          "label": "Zoomlogi seed and Series A"
+        }
+      ],
+      "title": "The day's deals",
+      "caption": "A brain-decoding launch, an agent-payments acquisition and a logistics raise.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261212/p12#a261212p12"
+        }
+      ],
+      "computed": false
+    },
+    "models": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra nearly matches Claude Fable 5.2 at…",
+          "outlets": [
+            "Hacker News",
+            "OpenAI",
+            "Simon Willison"
+          ]
+        },
+        {
+          "label": "OpenAI claims a proof of Schanuel's conjecture, a…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Anthropic's chief scientist Jared Kaplan told Nature…",
+          "outlets": [
+            "Techmeme"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-11T19:42:24.000Z",
+          "label": "Google has raised prices for its…"
+        },
+        {
+          "at": "2026-12-11T21:16:05.000Z",
+          "label": "Simon Willison released an alpha of…"
+        },
+        {
+          "at": "2026-12-12T00:11:21.000Z",
+          "label": "Hyprlabs, a new company from Zoox…"
+        },
+        {
+          "at": "2026-12-12T21:12:15.000Z",
+          "label": "Anthropic's top Claude subscription,…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-11T22:04:24.000Z",
+          "label": "Hacker News users debated why…"
+        },
+        {
+          "at": "2026-12-11T22:36:40.000Z",
+          "label": "An essay arguing that AI is set to…"
+        },
+        {
+          "at": "2026-12-12T06:09:21.000Z",
+          "label": "A widely shared post on search…"
+        },
+        {
+          "at": "2026-12-12T07:46:04.000Z",
+          "label": "Advent of Code, the annual December…"
+        },
+        {
+          "at": "2026-12-12T12:00:00.000Z",
+          "label": "The Verge finds this year's AI-made…"
+        },
+        {
+          "at": "2026-12-12T17:24:57.000Z",
+          "label": "Critics say OpenAI's water and power…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "3",
+          "value": 3
+        },
+        {
+          "label": "Products & Features",
+          "display": "4",
+          "value": 4
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "2",
+          "value": 2
+        },
+        {
+          "label": "Business & Chips",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Buzz",
+          "display": "7",
+          "value": 7
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "2",
+          "value": 2
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-12T22:19:41.331Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 2
+      },
+      {
+        "name": "Ben's Bites",
+        "url": "https://www.bensbites.com",
+        "items": 1
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 7
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 20
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 8
+      },
+      {
+        "name": "Hugging Face Papers",
+        "url": "https://huggingface.co/papers",
+        "items": 8
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 1
+      },
+      {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/discover/blog",
+        "items": 1
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 8
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 8
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "items": 1
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 3
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 67,
+      "printed": 31,
+      "omitted": [
+        {
+          "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.17181",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.17246",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.17172",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.16918",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.17346",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.16321",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Can Coding Agents Build Search Engines?",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.16984",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Planopolis: From a Single Layout to a Realistic 3D Urban World",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.16851",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50852005",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Easing power grid congestion",
+          "source": "Google DeepMind",
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50855390",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "The Open Data Behind Nemotron Models",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Training the next Olmo with Google Cloud TPUs",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Phonon TTS now speaks 15 languages",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/phonon-15-languages",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Accelerating Color’s beta development with open models",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/color-speech",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Ask HN: Technical books for learning AI?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50854831",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50855968",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50855832",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Google’s SynthID Detector is checking for C2PA metadata now",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+          "reason": "Already printed in an earlier edition (SynthID Detector update)."
+        },
+        {
+          "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Why dim software factories are the way forward",
+          "source": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Jensen Huang had another bad day in Congress",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "The minimalist phones are starting to figure it out",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "AI debates debunked",
+          "source": "Ben's Bites",
+          "url": "https://www.bensbites.com/p/ai-debates-debunked",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Meta’s Muse Charm is a little too cute",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/tech/1053803/meta-muse-charm-ai-review",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Elizabeth Warren is sharpening her knives for the AI industry",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Anthropic's Dario Amodei is TIME's Person of the Year",
+          "source": "The Rundown AI",
+          "url": "https://www.therundown.ai/articles/anthropic-s-dario-amodei-is-time-s-person-of-the-year",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI",
+          "source": "Import AI",
+          "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+          "reason": "Already printed in an earlier edition."
+        },
+        {
+          "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+          "source": "AI Explained",
+          "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+          "reason": "Already printed in an earlier edition."
+        }
+      ]
+    }
+  }
+}
