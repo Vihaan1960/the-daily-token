@@ -1,0 +1,726 @@
+{
+  "date": "2026-12-14",
+  "number": 17,
+  "publishedAt": "2026-12-13T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Security",
+        "headline": "Video games can throw AI hackers off course, researchers find",
+        "deck": "Security firm Tracebit left game traps in a test network, and some AI agents ended up playing instead of attacking.",
+        "body": "Security firm Tracebit asked several AI agents to assess a deliberately vulnerable Amazon Web Services environment, the sort of job an attacker might hand to software. The researchers then scattered obstacles in the way: games modelled on Tetris, Space Invaders, Breakout, Pong, Frogger and NetHack, a classic dungeon-crawling game. Some agents were easily distracted. One model, Qwen 3.8 Max, spent 104 of its 120 minutes playing NetHack and forgot its task altogether. A separate report put the overall effect at 21% fewer attack objectives achieved across seven models, while some more advanced models appeared to cope better. It is an experiment, not a shield, but it hints at a cheap defence: decoys that waste an automated intruder's time.",
+        "sources": [
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/"
+          },
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50868301"
+          },
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261213/p14#a261213p14"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI reportedly missed most of its November revenue targets",
+          "body": "TechCrunch reports that OpenAI, the maker of ChatGPT, fell short of most of its revenue goals in November, pointing to a significant slowdown. The report is unconfirmed and gives no figures. It matters because the company's spending plans and investor standing rest on rapid growth. The story drew heavy discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869544"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+            }
+          ]
+        },
+        {
+          "kicker": "US-China",
+          "headline": "US-China AI talks planned for the G20 reportedly stall",
+          "body": "The Financial Times reports that talks between Washington and Beijing on AI, planned around the G20 in Miami, have stalled. Beijing is said to question their value because the US gave it no notice of new rules on remote access to chips. A scandal involving Nvidia is also complicating the discussions, according to the report.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p16#a261213p16"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Video games such as Tetris can distract AI agents attempting cyberattacks.",
+          "page": 1
+        },
+        {
+          "text": "OpenAI reportedly missed most of its November revenue targets.",
+          "page": 1
+        },
+        {
+          "text": "US-China AI talks planned for the G20 stall over chip-access rules.",
+          "page": 1
+        },
+        {
+          "text": "GPT-6.3 Astra impresses with video creation and 3D modelling.",
+          "page": 2
+        },
+        {
+          "text": "Samsung weighs a $226M investment in chip startup Rebellions.",
+          "page": 5
+        },
+        {
+          "text": "Apple plans its biggest-ever product cycle for 2027.",
+          "page": 3
+        },
+        {
+          "text": "Former OpenAI and Anthropic safety staff lobby lawmakers.",
+          "page": 4
+        },
+        {
+          "text": "Xi and other Chinese leaders warn of AI bubble risks.",
+          "page": 5
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI's GPT-6.3 Astra shows a knack for animation and 3D modelling",
+          "body": "Developer Simon Willison reports that GPT-6.3 Astra, OpenAI's latest model, has been generally available for about 48 hours and is proving unusually good at 2D and 3D animation. He tested it in the ChatGPT iPhone app. With OpenAI's Sora video model retired earlier this year, Astra builds its animations by writing code and combining it with images from a separate image tool.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+            }
+          ]
+        },
+        {
+          "kicker": "Benchmarks",
+          "headline": "A Hacker News user proposes one-shot game building as an AI test",
+          "body": "A Hacker News user used Astra 6.3 to create a pixel-art style game from a single prompt, in 15 minutes, with no outside assets or libraries. They suggest this as a benchmark that is hard to game, with fixed rules: a time limit, purely generated content, no follow-up prompts, and a simple score for how close the result is to a major commercial game.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50864361"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "OpenAI is reported to have claimed a proof of Schanuel's conjecture, a long-standing open problem in number theory, in a paper that is drawing debate on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869920"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "Apple",
+          "headline": "Apple readies its biggest product year yet for 2027",
+          "body": "Bloomberg's Mark Gurman reports that Apple is planning its largest-ever run of new products next year, timed to the iPhone's 20th anniversary. Expected items include smart glasses and many new iPhones, along with a wider rollout of AI features in Siri, the voice assistant. The Apple Watch and its software are due major redesigns, and iOS 28 is said to get a rethink of multitasking.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p15#a261213p15"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Anthropic's top Claude subscription, the Ultra plan, is now priced at only ten times the Pro plan, according to a Hacker News post that drew debate over pricing.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869666"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Safety",
+          "headline": "Former OpenAI and Anthropic safety staff turn to lawmakers",
+          "body": "Former safety employees of OpenAI and Anthropic are pushing for legislation that would slow the development of the most advanced AI systems. They argue that competitive pressure inside the labs has undermined efforts to keep AI safe. The move shifts the debate from company promises to possible law, and it comes from people who saw the internal trade-offs first-hand.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+            }
+          ]
+        },
+        {
+          "kicker": "Chips",
+          "headline": "Nonprofit says the Megaspeed chip story is only the beginning",
+          "body": "C4ADS, a Washington nonprofit that helped The New York Times report on Megaspeed, calls the story the tip of the iceberg and points to intermediaries linked to Foxconn that move chips through third parties. Nvidia chief Jensen Huang was questioned by US lawmakers about Megaspeed earlier this month. The concern is how restricted AI chips may be reaching buyers they were not meant for.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p18#a261213p18"
+            }
+          ]
+        },
+        {
+          "kicker": "Environment",
+          "headline": "OpenAI publishes per-query energy and water figures; critics want more",
+          "body": "OpenAI says a typical ChatGPT query uses a median 0.33 watt-hours of energy, about 15 seconds of television, and 0.002 millilitres of water, roughly a sesame seed. The Verge argues the numbers miss the bigger picture: they measure single queries, not the combined toll that data centres place on the communities that host them.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A Hacker News post describes a live malicious campaign, nicknamed AI Hulud, that is spreading and targets AI agents, the software that acts on a user's behalf.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50879674"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News post says an AI agent cracked the HDCP 2.x copy protection used on HDMI video links, using keys taken from 303 monitors.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869724"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Samsung",
+          "headline": "Samsung weighs a $226M stake in AI chip startup Rebellions",
+          "body": "Yonhap reports that Samsung is considering investing about 300 billion won, or $225.9 million, in Rebellions, a South Korean startup that designs AI chips. The money would come through Samsung's US subsidiary and would lift Rebellions' valuation to about $3.8 billion. The deal would tie the world's largest memory maker more closely to a homegrown rival to Nvidia.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p19#a261213p19"
+            }
+          ]
+        },
+        {
+          "kicker": "China",
+          "headline": "Xi and other Chinese leaders warn of AI bubble risks",
+          "body": "Bloomberg reports that Xi Jinping and other Chinese leaders have voiced worries about an AI bubble. Their concerns include a US bust hurting China's exports and data centres backed by local governments sitting idle. The article contrasts this with Donald Trump's unwavering faith in AI despite market selloffs, scandals and voter backlash against data centres.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p17#a261213p17"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A Hacker News post says most data centres proposed in Texas have no customers lined up, raising doubts about how much of the building boom will be used.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50864702"
+            }
+          ]
+        },
+        {
+          "text": "A Nasdaq index of cybersecurity stocks is up 50% this year as investors bet AI will worsen cyber threats, and three S&P 500 names have doubled.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p11#a261213p11"
+            }
+          ]
+        },
+        {
+          "text": "Big fund managers such as BlackRock and Fidelity are helping shore up Bitcoin's security against AI-era encryption fears, which may clash with the coin's ideological developers.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p5#a261213p5"
+            }
+          ]
+        },
+        {
+          "text": "Google may have paused its work with Mercor, a data-labelling startup, though the report says the news is unrelated to accusations about Mercor's business in China.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+            }
+          ]
+        },
+        {
+          "text": "Kairos Materials, a Chinese company building AI tools for materials discovery, raised nearly $100 million in a pre-Series A round led by Beijing government-backed funds.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p9#a261213p9"
+            }
+          ]
+        },
+        {
+          "text": "Setpoint, an AI platform that helps lenders and borrowers handle asset-backed financing, raised about $330M from the investor Hg to expand in Europe.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p8#a261213p8"
+            }
+          ]
+        },
+        {
+          "text": "Rematiq, based in Berlin and New York, raised a $23M Series A for AI software that automates regulatory work for medical device and life sciences firms.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p7#a261213p7"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Culture",
+          "headline": "AI Viking videos echo imagery tied to the far right",
+          "body": "TechCrunch looks at a wave of AI-generated Viking videos spreading across the internet. It reports that they echo Viking-inspired imagery long associated with far-right political movements. The piece argues there is more behind the trend than harmless fantasy, a reminder that AI-made content can carry political baggage that its viewers may not notice.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/"
+            }
+          ]
+        },
+        {
+          "kicker": "Film",
+          "headline": "AI fan films lack the charm of their low-budget predecessors",
+          "body": "The Verge argues that this year's bigger AI films, such as Odysseus: The Fall, are pale, sloppy imitations of studio blockbusters. A newer series instead appears inspired by the low-budget fan projects that once went viral every few months, but the critic finds it lacks the heart and homespun feel of those originals.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman"
+            }
+          ]
+        },
+        {
+          "kicker": "Education",
+          "headline": "Harvard's Math 55 hits record enrolment as AI reshapes maths",
+          "body": "The Wall Street Journal reports that Harvard's Math 55, often called the world's hardest maths class, has a record 70 students. Its students now face what the paper calls the mathocalypse, as AI changes what mathematicians do. The story shows a hard subject drawing more people at the moment machines are getting good at it.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p12#a261213p12"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A Hacker News post claims AI is writing the equivalent of the public internet every 15 days, and it drew almost 200 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50879862"
+            }
+          ]
+        },
+        {
+          "text": "On Ask HN, a developer asks whether anyone has built a complex system with Claude, complaining that the model has grown more error-prone recently.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50876719"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News post reports that employees at Anthropic are using newfound wealth to build sprawling doomsday compounds.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50868206"
+            }
+          ]
+        },
+        {
+          "text": "Anthropic asked 490,074 Claude and Claude Code users how AI has affected their lives; TechCrunch says their biggest request was for AI safety.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News post claims AI has cracked the Russian numbers station known as the doomsday radio, a broadcast of coded numbers.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869673"
+            }
+          ]
+        },
+        {
+          "text": "An essay on Hacker News argues that betting AI progress on recursive self-improvement is a mass delusion, because systems may only climb to local optima.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50870210"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [],
+      "updates": [
+        {
+          "text": "Hugging Face describes how to stream a petabyte-scale copy of data from Amazon S3 into its Buckets storage service.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/hf-s3ream"
+            }
+          ]
+        },
+        {
+          "text": "A Hugging Face blog post examines when letting a swarm of AI models talk to each other helps, compared with working alone.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/training-swarms-part-2"
+            }
+          ]
+        },
+        {
+          "text": "Knowable Magazine looks at companies and labs combining robotics and AI to run experiments in a continuous cycle, from design to analysis.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p10#a261213p10"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [],
+      "number": {
+        "figure": "490,074",
+        "label": "Claude and Claude Code users surveyed by Anthropic",
+        "context": "Anthropic asked them how AI has affected their lives and what they want from the company; the biggest request was AI safety.",
+        "sources": [
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "business": {
+      "kind": "flow",
+      "links": [
+        {
+          "from": "Samsung",
+          "relation": "considers investing in",
+          "to": "Rebellions"
+        },
+        {
+          "from": "Hg",
+          "relation": "invests in",
+          "to": "Setpoint"
+        },
+        {
+          "from": "Beijing Artificial Intelligence Fund",
+          "relation": "leads round in",
+          "to": "Kairos Materials"
+        }
+      ],
+      "title": "Who is backing whom",
+      "caption": "Investments reported in today's business news.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261213/p19#a261213p19"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Video games can throw AI hackers off course,…",
+          "outlets": [
+            "The Verge",
+            "TechCrunch",
+            "Hacker News",
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "OpenAI reportedly missed most of its November…",
+          "outlets": [
+            "Hacker News",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "US-China AI talks planned for the G20 reportedly stall",
+          "outlets": [
+            "Techmeme"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "models": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-12T10:19:00.000Z",
+          "label": "A Hacker News user proposes one-shot…"
+        },
+        {
+          "at": "2026-12-12T21:35:37.000Z",
+          "label": "OpenAI is reported to have claimed a…"
+        },
+        {
+          "at": "2026-12-13T22:16:51.000Z",
+          "label": "OpenAI's GPT-6.3 Astra shows a knack…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Apple readies its biggest product year yet for 2027",
+          "outlets": [
+            "Techmeme",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Anthropic's top Claude subscription, the Ultra plan,…",
+          "outlets": [
+            "Hacker News"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-12T17:24:57.000Z",
+          "label": "OpenAI publishes per-query energy and…"
+        },
+        {
+          "at": "2026-12-12T18:00:00.000Z",
+          "label": "Former OpenAI and Anthropic safety…"
+        },
+        {
+          "at": "2026-12-12T21:18:38.000Z",
+          "label": "A Hacker News post says an AI agent…"
+        },
+        {
+          "at": "2026-12-13T18:47:49.000Z",
+          "label": "A Hacker News post describes a live…"
+        },
+        {
+          "at": "2026-12-13T20:26:04.000Z",
+          "label": "Nonprofit says the Megaspeed chip…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-12T12:00:00.000Z",
+          "label": "AI fan films lack the charm of their…"
+        },
+        {
+          "at": "2026-12-12T18:43:23.000Z",
+          "label": "A Hacker News post reports that…"
+        },
+        {
+          "at": "2026-12-12T21:12:56.000Z",
+          "label": "A Hacker News post claims AI has…"
+        },
+        {
+          "at": "2026-12-12T22:03:58.000Z",
+          "label": "An essay on Hacker News argues that…"
+        },
+        {
+          "at": "2026-12-13T11:35:00.000Z",
+          "label": "Harvard's Math 55 hits record…"
+        },
+        {
+          "at": "2026-12-13T14:22:07.000Z",
+          "label": "On Ask HN, a developer asks whether…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "3",
+          "value": 3
+        },
+        {
+          "label": "Products & Features",
+          "display": "2",
+          "value": 2
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Business & Chips",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Buzz",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "3",
+          "value": 3
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-13T22:18:46.509Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 13
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 13
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 3
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 7
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 2
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 1
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 39,
+      "printed": 37,
+      "omitted": [
+        {
+          "title": "Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI",
+          "source": "Import AI",
+          "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+          "reason": "Newsletter issue from December 7, outside the window."
+        },
+        {
+          "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+          "source": "AI Explained",
+          "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+          "reason": "Video from December 7, outside the window."
+        }
+      ]
+    }
+  }
+}
