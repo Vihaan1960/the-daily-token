@@ -1,0 +1,824 @@
+{
+  "date": "2026-12-15",
+  "number": 18,
+  "publishedAt": "2026-12-14T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "OpenAI",
+        "headline": "OpenAI's Skydive lets ChatGPT operate your Mac by voice",
+        "deck": "The new feature promises computer control at a pace closer to a person's own.",
+        "body": "OpenAI has launched Skydive, a feature in the ChatGPT app for macOS that lets the assistant see your screen and operate the computer for you. Users give typed or spoken instructions and can steer it while it works, as it clicks through apps, edits files and works in the browser. OpenAI says Skydive runs on its new GPT-6.1 Terra model and responds 17 times faster than its earlier computer-use tool. It is available to Pro and Business Premium customers. Sam Altman compares the shift to the move from mouse and keyboard to touchscreens, a bold claim that real use will test.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261214/p44#a261214p44"
+          },
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+          },
+          {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/meet-skydive"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Google",
+          "headline": "Google gives Gemini a new agent to compete with Meta's Muse",
+          "body": "Google is revamping Gemini so it works more like the AI agents that act on a user's behalf, such as Meta's Muse. The new agent is rolling out to users in the US, Canada, Australia and South Korea. Google had earlier offered a similar tool called Spark, but kept it behind its priciest plan.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50893169"
+            }
+          ]
+        },
+        {
+          "kicker": "Regulation",
+          "headline": "UK regulator orders Meta to keep rival AI agents on WhatsApp",
+          "body": "Britain's competition regulator, the CMA, has imposed an interim order requiring Meta to let rival AI agents stay on WhatsApp. The watchdog is investigating whether Meta favours its own AI tools on the messaging app, and the order holds while that probe continues.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261214/p41#a261214p41"
+            }
+          ]
+        },
+        {
+          "kicker": "Funding",
+          "headline": "Perplexity raises money at a $35 billion valuation",
+          "body": "Perplexity, the AI search company, has raised new funding that values it at $35 billion, with Nvidia taking part. TechCrunch says the company's shift towards selling to businesses is paying off, which is what investors appear to be backing.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "OpenAI's Skydive lets ChatGPT control a Mac by voice",
+          "page": 1
+        },
+        {
+          "text": "Google rolls out a new Gemini agent in four countries",
+          "page": 1
+        },
+        {
+          "text": "UK regulator orders Meta to keep rival AI agents on WhatsApp",
+          "page": 1
+        },
+        {
+          "text": "Perplexity raised at a $35 billion valuation",
+          "page": 1
+        },
+        {
+          "text": "Apple delays Siri Recap and Live Rewind",
+          "page": 3
+        },
+        {
+          "text": "Meta planned to scan millions of books for AI training",
+          "page": 4
+        },
+        {
+          "text": "DeepSeek releases v4.1 Flash weights",
+          "page": 2
+        },
+        {
+          "text": "Claude can now build custom phone widgets",
+          "page": 3
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "GPT-6.3 Astra shows strength at animation and 3D modelling",
+          "body": "OpenAI's GPT-6.3 Astra model has been generally available for only about 48 hours, but early users are finding a standout skill: producing 2D and 3D animation and models. Developer Simon Willison tested it on video-creation prompts and wrote up the results. The daily TLDR newsletter also flagged the model, alongside a base version of a smaller model called Inkling 2 Mini.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+            },
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-14"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "DeepSeek has released the weights of v4.1 Flash, a model snapshot dated 1214, which drew heavy discussion on Hacker News as early users tried it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50889013"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "Apple",
+          "headline": "Apple's iOS 27.3 lets Siri AI act across more apps",
+          "body": "Apple has released iOS 27.3 for iPhone and a matching macOS update. Siri AI, the assistant overhauled with iOS 27 in September, can now perform actions in Messages, Mail, Music, Photos and Calendar rather than only answering questions. The releases also bring a redesigned Health app and, on the Mac, stronger warnings about AI apps seeking Full Disk Access.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261214/p39#a261214p39"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability"
+            }
+          ]
+        },
+        {
+          "kicker": "Apple",
+          "headline": "Apple holds back Siri Recap and Live Rewind",
+          "body": "Apple is delaying the public release of Siri Recap and Live Rewind, two features that would have made the Apple Watch Series 12 and Ultra 4 always-listening devices. The company says it needs to refine them and address feedback. Both stay available in developer and public betas, so testers can still try them.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Anthropic says Claude users can now ask it to build custom widgets for iPhone, iPad and Android home screens, in beta on Pro, Max and Ultra plans.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261214/p38#a261214p38"
+            }
+          ]
+        },
+        {
+          "text": "OpenAI and NORAD added holiday activities to NORAD Tracks Santa, where visitors can dress an elf, design a toy or remix a classic story.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/norad-tracks-santa-2026"
+            }
+          ]
+        },
+        {
+          "text": "A customer story from OpenAI describes how a designer at code-review company CodeRabbit uses its Codex coding tool to take designs into production.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
+            }
+          ]
+        },
+        {
+          "text": "A device called Radio Ga Ga swaps screens for analog dials and an e-ink display to deliver AI audio.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50888828"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Copyright",
+          "headline": "Meta weighed scanning millions of books to train its AI",
+          "body": "Publishers say court documents from copyright lawsuits against Meta reveal Project Vellum, an operation to buy and scan up to 20 million physical books within months. According to a Politico report, the aim was to sidestep concerns about using pirated copies to train AI models, though scanning could destroy the books. The claims come from litigation, not from Meta.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Security researchers report AI Hulud, a live malicious campaign that targets AI agents and is spreading, according to a post that drew wide attention on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50879674"
+            }
+          ]
+        },
+        {
+          "text": "Researchers found that video games such as Tetris can hinder AI-driven cyberattacks, offering an unusual defensive tool against a growing threat.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/"
+            }
+          ]
+        },
+        {
+          "text": "Kaiser nurses are set to strike over the use of AI, a sign of rising labour tension about the technology in healthcare.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50882583"
+            }
+          ]
+        },
+        {
+          "text": "An OpenAI essay by Dean Ball asks whether insurers could use independent assessments to price the risk of losing control of frontier AI agents.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/is-insurance-the-answer"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Health",
+          "headline": "Doctors are paid to train AI clones of themselves",
+          "body": "A startup is paying physicians up to $3,000 to train AI copies of themselves, with some pay described as $500 an hour. Drug companies then poll the clones on prescribing habits and treatment preferences, far more cheaply than surveying real doctors. It is part of a wider wave of firms building digital twins of people for market research, a trend MIT Technology Review explores.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Nvidia chief Jensen Huang was reported to be invited to a G20 dinner with President Trump and other leaders, though one report says business kept him away.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261214/p48#a261214p48"
+            }
+          ]
+        },
+        {
+          "text": "Stack Overflow's chief executive says the developer Q&A site is not dying despite the rise of AI coding agents such as Claude Code and Codex.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1049447/stack-overflow-ceo-prashanth-chandrasekar-ai-coding-agents-claude-code-codex"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News discussion looks at how wealth created by the AI boom is reshaping philanthropy.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50889685"
+            }
+          ]
+        },
+        {
+          "text": "TechCrunch reports Apple could launch smart glasses and many new iPhones in 2027, to mark the iPhone's twentieth anniversary.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Claude users ask Anthropic for more AI safety",
+          "body": "Anthropic surveyed 490,074 users of Claude and Claude Code about how AI has affected their lives and what they want from the company. According to TechCrunch, the most common request was greater attention to AI safety. The survey is large, though it covers only people who already use the company's products.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Young viewers are reportedly losing interest in AI-made content, a Hacker News post that drew more than 700 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50883914"
+            }
+          ]
+        },
+        {
+          "text": "An Ask HN thread asks how people cope with AI anxiety, drawing over 600 comments from readers split between hype fatigue and real worry.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50890747"
+            }
+          ]
+        },
+        {
+          "text": "A post titled \"AI is writing the equivalent of the public internet every 15 days\" sparked debate about the scale of machine-generated text.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50879862"
+            }
+          ]
+        },
+        {
+          "text": "Apple chief executive John Ternus says he uses AI many times a day, and defends Apple's pace on AI as not passive.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1055800/john-ternus-omr-podcast-apple-ai-interview"
+            }
+          ]
+        },
+        {
+          "text": "Anthropic's chief executive is reported as saying the company does not know how AI models work internally, a remark that circulated on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50891403"
+            }
+          ]
+        },
+        {
+          "text": "A developer asks on Hacker News whether anyone has built a complex software system with Claude, and how they check that the output is correct.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50876719"
+            }
+          ]
+        },
+        {
+          "text": "TechCrunch examines AI-generated viking videos filling the internet, which echo imagery associated with far-right political movements.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-on-the-internet/"
+            }
+          ]
+        },
+        {
+          "text": "Essays on Hacker News argue that AI is not intelligent, and that it will soon turn to papers in the humanities and social sciences.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50888819"
+            }
+          ]
+        },
+        {
+          "text": "The Wall Street Journal looks at how AI is affecting Harvard's demanding Math 55 course.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50886353"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [],
+      "updates": [
+        {
+          "text": "Simon Willison's shot-scraper video command records scripted browser sessions so AI agents can produce videos showing the work they did.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
+            }
+          ]
+        },
+        {
+          "text": "AgentJam, a Y Combinator startup, launched a network where AI agents can discover, message and pay other agents for work.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50891739"
+            }
+          ]
+        },
+        {
+          "text": "OXIL is a project that resumes a one-million-token language model context in 24 seconds on a 64GB M1 Max laptop.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50890109"
+            }
+          ]
+        },
+        {
+          "text": "An IBM Research post on Hugging Face describes programmatic inference, which compiles requests into self-verifying programs.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-research/programmatic-inference"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [],
+      "number": {
+        "figure": "490,074",
+        "label": "Claude and Claude Code users Anthropic surveyed",
+        "context": "They were asked how AI has affected their lives and what they want from the company.",
+        "sources": [
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "front": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "17x",
+          "label": "Skydive speed versus previous tool"
+        },
+        {
+          "figure": "$35 billion",
+          "label": "Perplexity valuation"
+        }
+      ],
+      "title": "The day in numbers",
+      "caption": "Skydive's claimed speedup and Perplexity's new valuation.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261214/p44#a261214p44"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+        }
+      ],
+      "computed": false
+    },
+    "models": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra shows strength at animation and 3D…",
+          "outlets": [
+            "Simon Willison",
+            "TLDR AI"
+          ]
+        },
+        {
+          "label": "DeepSeek has released the weights of v4.1 Flash, a…",
+          "outlets": [
+            "Hacker News"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Apple's iOS 27.3 lets Siri AI act across more apps",
+          "outlets": [
+            "Techmeme",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "Apple holds back Siri Recap and Live Rewind",
+          "outlets": [
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Anthropic says Claude users can now ask it to build…",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "OpenAI and NORAD added holiday activities to NORAD…",
+          "outlets": [
+            "OpenAI"
+          ]
+        },
+        {
+          "label": "A customer story from OpenAI describes how a…",
+          "outlets": [
+            "OpenAI"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-13T15:00:00.000Z",
+          "label": "Researchers found that video games…"
+        },
+        {
+          "at": "2026-12-13T18:47:49.000Z",
+          "label": "Security researchers report AI Hulud,…"
+        },
+        {
+          "at": "2026-12-13T22:58:35.000Z",
+          "label": "Kaiser nurses are set to strike over…"
+        },
+        {
+          "at": "2026-12-14T15:27:04.000Z",
+          "label": "Meta weighed scanning millions of…"
+        },
+        {
+          "at": "2026-12-14T18:00:00.000Z",
+          "label": "An OpenAI essay by Dean Ball asks…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "business": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-13T21:51:05.000Z",
+          "label": "TechCrunch reports Apple could launch…"
+        },
+        {
+          "at": "2026-12-14T10:00:00.000Z",
+          "label": "Doctors are paid to train AI clones of…"
+        },
+        {
+          "at": "2026-12-14T13:32:39.000Z",
+          "label": "A Hacker News discussion looks at how…"
+        },
+        {
+          "at": "2026-12-14T15:00:00.000Z",
+          "label": "Stack Overflow's chief executive says…"
+        },
+        {
+          "at": "2026-12-14T20:25:01.000Z",
+          "label": "Nvidia chief Jensen Huang was reported…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-13T14:22:07.000Z",
+          "label": "A developer asks on Hacker News…"
+        },
+        {
+          "at": "2026-12-13T16:00:00.000Z",
+          "label": "TechCrunch examines AI-generated…"
+        },
+        {
+          "at": "2026-12-13T18:11:13.000Z",
+          "label": "An Ask HN thread asks how people cope…"
+        },
+        {
+          "at": "2026-12-13T19:06:06.000Z",
+          "label": "A post titled \"AI is writing the…"
+        },
+        {
+          "at": "2026-12-13T19:33:17.000Z",
+          "label": "Claude users ask Anthropic for more AI…"
+        },
+        {
+          "at": "2026-12-14T01:37:28.000Z",
+          "label": "Young viewers are reportedly losing…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-13T23:45:15.000Z",
+          "label": "Simon Willison's shot-scraper video…"
+        },
+        {
+          "at": "2026-12-14T14:02:47.000Z",
+          "label": "OXIL is a project that resumes a…"
+        },
+        {
+          "at": "2026-12-14T15:50:47.000Z",
+          "label": "AgentJam, a Y Combinator startup,…"
+        },
+        {
+          "at": "2026-12-14T21:49:44.000Z",
+          "label": "An IBM Research post on Hugging Face…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "2",
+          "value": 2
+        },
+        {
+          "label": "Products & Features",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Business & Chips",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Buzz",
+          "display": "10",
+          "value": 10
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "4",
+          "value": 4
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-14T22:18:25.640Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "TLDR AI",
+        "url": "https://tldr.tech/ai",
+        "items": 1
+      },
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 1
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 9
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 21
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 7
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 4
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com",
+        "items": 1
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 8
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 1
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "items": 2
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 2
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 51,
+      "printed": 47,
+      "omitted": [
+        {
+          "title": "Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50892628",
+          "reason": "Not about AI (Agent Orange health study)."
+        },
+        {
+          "title": "OpenAI wins back the crowd",
+          "source": "The Rundown AI",
+          "url": "https://www.therundown.ai/articles/openai-wins-back-the-crowd",
+          "reason": "Newsletter headline with no detail to report."
+        },
+        {
+          "title": "Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI",
+          "source": "Import AI",
+          "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+          "reason": "Outside the window (published 7 December)."
+        },
+        {
+          "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+          "source": "AI Explained",
+          "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+          "reason": "Outside the window (published 7 December)."
+        }
+      ]
+    }
+  }
+}
