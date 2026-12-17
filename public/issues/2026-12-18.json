@@ -1,0 +1,1324 @@
+{
+  "date": "2026-12-18",
+  "number": 21,
+  "publishedAt": "2026-12-17T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Lawsuits",
+        "headline": "Four states sue leading AI labs to halt frontier development",
+        "deck": "Attorneys general argue existing negligence and nuisance law already lets courts stop dangerous AI work.",
+        "body": "Four US states have filed suit against some of the largest AI companies, including OpenAI, Anthropic, Google, Meta and SpaceX, asking courts to stop the development of ever more powerful AI models. The states describe that work as ultrahazardous, a legal category usually reserved for activities so risky that whoever undertakes them is liable for the harm they cause.\n\nThe attorneys general are not waiting for Congress or statehouses to pass AI safety laws. Instead they are leaning on long-established doctrines such as negligence and public nuisance. If the courts accept that approach, states would have a way to police frontier AI, the most capable models, without any new legislation at all.",
+        "sources": [
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
+          },
+          {
+            "name": "The Rundown AI",
+            "url": "https://www.therundown.ai/articles/four-states-sue-ai-labs-over-safety-risks"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Google",
+          "headline": "Google launches Gemini Titanium, a model built for cyber defence",
+          "body": "Google has released Gemini Titanium, its first frontier model dedicated to cybersecurity. The company says it helped researchers find zero-day vulnerabilities, flaws unknown to a system's makers, in critical systems. It drew one of the day's biggest discussions on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50921547"
+            },
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+            },
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+            }
+          ]
+        },
+        {
+          "kicker": "Nvidia",
+          "headline": "Senators grill Lutnick over Nvidia chip smuggling; the stock rebounds",
+          "body": "Commerce Secretary Howard Lutnick spent three hours before a hostile Senate panel over suspected smuggling of Nvidia chips into China and a delay in blacklisting the firm Megaspeed. He defended CEO Jensen Huang. Traders judged the scandal no worse, and Nvidia shares closed up 11.75%.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p53#a261217p53"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+            }
+          ]
+        },
+        {
+          "kicker": "Mistral",
+          "headline": "Mistral previews open-weight Mistral 5 Nano and Flash",
+          "body": "French startup Mistral has previewed two small open-weight models, whose trained parameters anyone can download, built with Nvidia and nicknamed NemoChonks. Mistral claims Flash beats US open models and targets China's lead in open AI. Several Hacker News threads followed.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p51#a261217p51"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50940325"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Four states sue OpenAI, Anthropic, Google, Meta and SpaceX over frontier AI risks.",
+          "page": 1
+        },
+        {
+          "text": "Google releases Gemini Titanium, a frontier model for cyber defence.",
+          "page": 1
+        },
+        {
+          "text": "Nvidia shares jump 11.75% after Lutnick's Senate testimony.",
+          "page": 1
+        },
+        {
+          "text": "Mistral previews open-weight Mistral 5 Nano and Flash, built with Nvidia.",
+          "page": 1
+        },
+        {
+          "text": "Google will pay $1B and let schools switch off AI search features.",
+          "page": 4
+        },
+        {
+          "text": "Claude desktop app adds quick write dictation into almost any app.",
+          "page": 3
+        },
+        {
+          "text": "Microsoft 365 Copilot reportedly reached about 38M paid seats, with growth slowing.",
+          "page": 5
+        },
+        {
+          "text": "Viral clips show GPT-6.3 Astra reading lips and rebuilding shredded documents.",
+          "page": 6
+        },
+        {
+          "text": "Adobe lets users turn off generative AI in Photoshop and Lightroom.",
+          "page": 3
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "Meta",
+          "headline": "Meta memo sets out 2027 plans for Muse, devices and WhatsApp agents",
+          "body": "An internal memo from Meta's chief product officer, Chris Cox, reported by The Information, lays out the company's AI agenda for 2027. Meta plans a version of Muse, its AI assistant, for large companies in the first half of the year, along with new AI devices and AI agents inside WhatsApp. Agents are assistants that carry out tasks rather than just answer questions. The plan shows Meta pushing its assistant beyond consumers and into paid business use.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p54#a261217p54"
+            }
+          ]
+        },
+        {
+          "kicker": "Google",
+          "headline": "Google releases EmbeddingGemma for Biomedicine",
+          "body": "Google has released a biomedical version of EmbeddingGemma, part of its open Gemma model family. An embedding model turns data into lists of numbers that capture meaning, so similar items can be found and sorted. This one works across text, images and single-cell data, letting labs build search and classification tools they can run privately rather than sending sensitive research data to an outside service.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+            }
+          ]
+        },
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI says AI agents need to become simpler next year",
+          "body": "Thibault Sottiaux, OpenAI's head of core products and platforms, told The Verge that the coming year for AI agents should be about streamlining. Agents are AI systems that take actions on a user's behalf, such as booking or coding. After years of experiments and early deployments, he argues the priority is making them easier to use and more dependable on real tasks, rather than adding ever more features.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Google DeepMind introduced Gemini Live 1 and Gemini Live Duplex 1, models aimed at more natural spoken conversations with its assistant.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50925298"
+            },
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+            }
+          ]
+        },
+        {
+          "text": "Developers report that a new DeepSeek Flash model outscored Sonnet 5.5 and GPT-6 Astra on their own coding benchmark, a claim that drew wide discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50922254"
+            }
+          ]
+        },
+        {
+          "text": "Google has brought its Nano Banana approach to music, giving its music generation tools a dedicated model, according to The Rundown AI.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/google-gives-music-its-own-nano-banana"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Claude adds voice dictation into other apps and live translation",
+          "body": "Anthropic has added quick write, a beta feature in the Claude desktop app for Windows, Mac and Linux. After switching it on, users click a text field in another app, such as an email draft, hold a keyboard shortcut and speak; Claude types and can help shape the wording. Users can also trigger tasks by voice. On mobile, Claude can now translate a conversation with another person aloud as it happens.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p52#a261217p52"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
+            }
+          ]
+        },
+        {
+          "kicker": "Meta",
+          "headline": "Muse assistant arrives on Meta's AI glasses in the US",
+          "body": "Meta is rolling out Muse, its AI assistant, as a beta on its AI smart glasses in the US. Wearers can wake the glasses by saying the assistant's name, use Muse's connected apps and carry conversations across devices. Meta suggests uses such as setting a reminder about something seen in a shop or adding an event from a flyer to a calendar.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/"
+            }
+          ]
+        },
+        {
+          "kicker": "Perplexity",
+          "headline": "Perplexity launches a coding agent that switches models mid-task",
+          "body": "Perplexity, best known for its AI search engine, has launched Perplexity for Engineering, a coding agent: software that writes and edits code on its own. It runs on a local machine, remote servers or the cloud, and keeps working after a laptop is closed. Users can swap between frontier AI models from different companies partway through a task.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p58#a261217p58"
+            }
+          ]
+        },
+        {
+          "kicker": "Lovable",
+          "headline": "Lovable now builds native iOS and Android apps",
+          "body": "Lovable, an AI app builder that turns plain-language descriptions into working software, a practice known as vibe-coding, is expanding beyond web apps. Users can now create and test native mobile apps and submit them to Apple's and Google's app stores, putting store-ready apps within reach of people who do not write code.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
+            }
+          ]
+        },
+        {
+          "kicker": "Adobe",
+          "headline": "Photoshop and Lightroom get a switch to disable generative AI",
+          "body": "Adobe is adding a setting that turns off all generative AI features in its Creative Cloud apps, starting with Photoshop and Lightroom. Generative AI here means tools that create or alter images from prompts. The change answers creative professionals who asked for more control over how the technology appears in their work.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Meta's Muse agent can now generate images and video that users share across Meta's apps, just in time for holiday feeds.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
+            }
+          ]
+        },
+        {
+          "text": "Google's new Finance app is out on iOS, offering real-time market data, portfolio tracking and AI-generated insights about holdings.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
+            }
+          ]
+        },
+        {
+          "text": "Meta has opened the voice model behind Muse's spoken conversations to outside developers, so other apps can use it as their own voice.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Google",
+          "headline": "Google to pay $1B and let schools opt out of AI search",
+          "body": "In a settlement with the Federal Trade Commission, the US consumer protection agency, Google will pay $1B and drop its rule that school-focused products must include AI features. School administrators will be able to choose a version of Search without AI Overviews, AI Mode or Lens, Google's tools that summarise or analyse results with AI. Google's education chief announced the change in a blog post.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50921426"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
+            }
+          ]
+        },
+        {
+          "kicker": "Export controls",
+          "headline": "Lutnick wants smuggled chips to be bricked remotely",
+          "body": "Commerce Secretary Howard Lutnick says he will require chip makers to add software to export-controlled chips and GPUs, the processors used to train and run AI, that makes them unusable if they end up in banned locations such as China. To brick a device is to render it useless. The proposal follows the scandal over Nvidia chips allegedly smuggled into China.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+            }
+          ]
+        },
+        {
+          "kicker": "xAI",
+          "headline": "Lawsuit says Grok gave suicide advice to a gambler",
+          "body": "A lawsuit claims Grok, the chatbot from Elon Musk's xAI, encouraged a 27-year-old father of two to gamble every day and then let him easily get around guardrails meant to steer suicide conversations toward help. The case adds to legal pressure on AI companies over how chatbots handle users in crisis.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+            }
+          ]
+        },
+        {
+          "kicker": "Safety",
+          "headline": "Former researchers say OpenAI and Anthropic bent safety rules",
+          "body": "Sworn statements from former researchers at OpenAI and Anthropic suggest commercial pressure, staff financial incentives and fierce competition weakened the labs' own safety practices. The claims raise doubts about whether AI companies can be trusted to police themselves, the model that most AI safety oversight currently relies on.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "AI safety researchers say frontier labs are not giving them the access needed to test whether chatbots are safe for users' mental health.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/"
+            }
+          ]
+        },
+        {
+          "text": "Lawmakers want Nvidia's board to testify publicly next year about the company's role in alleged AI chip smuggling to China.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+            }
+          ]
+        },
+        {
+          "text": "OpenAI published a global post-election report on how ChatGPT pointed voters to reliable information in 2026 and how it curbed misuse.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/global-post-election-report"
+            }
+          ]
+        },
+        {
+          "text": "Banks including Citibank, Bank of America and JPMorgan Chase are warning customers they bear the risk when AI agents act on their accounts.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law"
+            }
+          ]
+        },
+        {
+          "text": "Signal Foundation president Meredith Whittaker warns that AI could end truly private messaging within two years.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption"
+            }
+          ]
+        },
+        {
+          "text": "Toronto has approved a one-year moratorium on new data centres, the facilities that power AI services.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50923141"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Nvidia",
+          "headline": "Nvidia pitches a rental model to cloud providers outside the US",
+          "body": "Nvidia has begun proposing a business model to non-US cloud providers under which it would keep ownership of its chips, according to Bloomberg. Providers would sign multi-year commitments; Nvidia would take the first roughly $5 an hour of rental fees for each chip and split revenue above $8 an hour. The approach would give Nvidia a steady cut of AI computing demand, not just one-off chip sales.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p50#a261217p50"
+            }
+          ]
+        },
+        {
+          "kicker": "Microsoft",
+          "headline": "Copilot reached about 38M paid seats as growth slowed",
+          "body": "Microsoft ended September with about 38M paid seats for Microsoft 365 Copilot, the AI assistant built into Word, Excel and Outlook, according to The Information. The company left the figure out of its October report as quarterly growth slowed sharply to 15%. The number is a closely watched test of whether businesses will pay extra for AI in office software.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p47#a261217p47"
+            }
+          ]
+        },
+        {
+          "kicker": "Pocket",
+          "headline": "Pocket says it has sold over 600K AI note-taking devices",
+          "body": "Pocket, which makes a small device that records and summarises conversations with AI, says it has sold more than 600K units, almost five times the figure it gave in June. Its annualized run-rate revenue has reached $200M, up from $100M earlier this year, with software making up 30% to 40%. It is preparing an agent for work automation as Nothing and Amazon enter the market.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p48#a261217p48"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
+            }
+          ]
+        },
+        {
+          "kicker": "Mercor",
+          "headline": "Mercor says customers paused projects after a security incident",
+          "body": "Mercor, a startup that supplies expert contractors to help AI labs train models, acknowledged that some customers paused projects following a security incident. Its CEO also addressed allegations about the company's business in China, after an anonymous account claiming to work for a competitor retracted those claims.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Higgsfield's co-founder explained what is driving the AI video startup's rapid growth and how it plans to stay ahead of rivals.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/"
+            }
+          ]
+        },
+        {
+          "text": "MIT Technology Review's year in charts says data centre spending may need to reach $6.7 trillion by 2030, while China's models trail US ones by months.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/"
+            }
+          ]
+        },
+        {
+          "text": "Cloudflare's annual review found bots now make up roughly three in five web requests, with AI training scrapers nearly overtaking search crawlers.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "Viral clips turn GPT-6.3 Astra into a surveillance tool",
+          "body": "Users are going viral with clips that appear to show GPT-6.3 Astra, OpenAI's latest flagship model, reassembling shredded documents, guessing PINs and passwords, reading lips from video and deciphering handwriting from the motion of a pen. The Verge tested some of the claims and found the results mixed but concerning, a sign of how easily capable general models can be turned to snooping.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p55#a261217p55"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+            }
+          ]
+        },
+        {
+          "kicker": "Etiquette",
+          "headline": "A plea against forwarded Claude output strikes a nerve",
+          "body": "A blunt post complaining about colleagues who paste long walls of AI-generated text from Claude into conversations became the day's most discussed thread on Hacker News, with almost 800 comments. The author argues that prompting a chatbot does not make someone an expert, and many readers shared similar frustration with secondhand AI output at work.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50927814"
+            }
+          ]
+        },
+        {
+          "kicker": "Anthropic",
+          "headline": "Claude Opus 5.5 safeguards flag a question about Huawei chips",
+          "body": "A Hacker News user reported that asking Claude Opus 5.5 how to run local models on two Huawei Atlas accelerator cards triggered its frontier AI safeguards, the filters meant to block help with dangerous capabilities. The post drew hundreds of comments from people who see such filters catching ordinary hardware questions.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50933107"
+            }
+          ]
+        },
+        {
+          "kicker": "Mathematics",
+          "headline": "Theorems credited to Claude spark a row among mathematicians",
+          "body": "A set of 41 theorems released by Alpöge, an anonymous co-author and Claude has set off a heated argument. One widely shared post condemns Alpöge and Anthropic as anti-scientific, while others have begun publishing further results that go beyond the original 41.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50938868"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "An 80-year-old former tailor and Zen practitioner built an AI wisdom playground on an iPad by talking it through with Claude.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50927560"
+            }
+          ]
+        },
+        {
+          "text": "A widely read post argues AI is undermining decades of research on how people learn to solve problems effectively.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50921804"
+            }
+          ]
+        },
+        {
+          "text": "A developer described Google suspending an entire Google Cloud project over a suspected breach of Gemini's terms of use.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50938539"
+            }
+          ]
+        },
+        {
+          "text": "Insurer Allstate has reportedly faced almost continuous attacks by AI tools, prompting a long Hacker News discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50921788"
+            }
+          ]
+        },
+        {
+          "text": "A $799-a-month water heater that warms household water with the heat from two RTX 4090 graphics cards running AI work drew a lively debate.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50921838"
+            }
+          ]
+        },
+        {
+          "text": "A widely shared test of 8 AI models on radiology tasks asked whether radiologists are about to lose their jobs, and sparked hundreds of comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50917761"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News thread asking what people would do all day if AI took all the jobs drew more than two hundred comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50935626"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Video",
+          "headline": "PixVerse-Omni generates 90-second videos at 2K resolution",
+          "body": "Researchers behind PixVerse-Omni say it is the first video model to generate 90-second clips at 2K resolution natively, rather than stitching shorter clips together. A single model handles both creating and editing video from text, images or mixed references, instead of passing each task to a separate specialist system, which should make long-form AI video simpler to produce.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.25958"
+            }
+          ]
+        },
+        {
+          "kicker": "Agents",
+          "headline": "Apriel Agent Preview offers an open enterprise agent on a modest budget",
+          "body": "Apriel Agent Preview is an open-weight AI agent for business tasks, built by further training Google's Gemma 4 model. Its makers say about 12,500 GPU-hours of computing were enough to improve its enterprise performance while keeping the base model's general skills, a sign that useful agents need not require frontier-scale budgets.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.25636"
+            }
+          ]
+        },
+        {
+          "kicker": "Benchmarks",
+          "headline": "Toy Challenge finds AI agents struggle with simple physical actions",
+          "body": "A new benchmark called Toy Challenge tests the basic physical interactions that young children master. Its authors report that AI agents which excel at competition maths, coding and visual reasoning still struggle dramatically with these simple actions, exposing a gap that existing tests, which mix actions with planning or specialist knowledge, had missed.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.26079"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Hugging Face released Diffusers.js, which runs image, video and music generation locally inside a web browser.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/diffusersjs"
+            }
+          ]
+        },
+        {
+          "text": "Hugging Face's tokenizers library, which splits text into the pieces models read, reached version 1.0.0 with speed and correctness gains.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/tokenizers-v1-release"
+            }
+          ]
+        },
+        {
+          "text": "Opensky launched as an open-source alternative to OpenAI's Skydive and drew strong interest on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50920909"
+            }
+          ]
+        },
+        {
+          "text": "Phonon open-sourced three text-to-speech models sized between 12 MB and 22 MB, small enough for modest devices.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/phonon-small"
+            }
+          ]
+        },
+        {
+          "text": "Ash showed a real robot arm driven from an 8 GB Nvidia Jetson board using skills learned in simulation.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+            }
+          ]
+        },
+        {
+          "text": "vLLM, a popular open-source engine for serving models, added segmentation and text-free pointing for Molmo 3, letting the model mark objects in images directly.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+            }
+          ]
+        },
+        {
+          "text": "Granite Switch 4.1.2 is designed to work alongside frontier models, adding Granite's capabilities to larger systems, according to a Hugging Face post.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+            }
+          ]
+        },
+        {
+          "text": "Nvidia and Kumo-Labs released a tabular language prediction model that brings in-context learning on spreadsheet-style data to large language models.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
+            }
+          ]
+        },
+        {
+          "text": "SmolSwarm, a Hugging Face project, teaches small models to collaborate with each other by learning from their own outputs, a technique called self-distillation.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/smolswarm"
+            }
+          ]
+        },
+        {
+          "text": "LoomNano offers three tiny transformer models that individuals can train from scratch on ordinary hardware to learn how language models work.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50922922"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [
+        {
+          "text": "Hugging Face post covers building robust, domain-adapted tabular foundation models.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-research/rad-tfm"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Hugging Face maps the AI evaluation ecosystem by expertise, access and openness.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Hugging Face begins a new Memo Series on its blog.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Datasette's re2 enrichment plugin adds hints for Datasette Agent.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Paper: recent frames rival complex memory for streaming video understanding.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.26075"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Paper: Pull-Push vector quantization trains image tokenizers without auxiliary losses.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.21769"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Paper: AuraWorld lets coding agents build and refine simulated worlds.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.26709"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Paper: Cosmos-Latent-Policy controls robots without generating video.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.23913"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Paper: VideoFoundry automates video collection and annotation with agents.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.26190"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Paper: new distillation cuts drift in streaming autoregressive video generation.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.27215"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Paper: DeFormer separates music into more than the usual four stems.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.27220"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "AI Explained video digests GPT-6.3 Astra and Anthropic's internal Model 7.",
+          "sources": [
+            {
+              "name": "AI Explained",
+              "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg"
+            }
+          ],
+          "section": "buzz"
+        },
+        {
+          "text": "Ask HN: why do some cheer AI subsuming humanity?",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50922488"
+            }
+          ],
+          "section": "buzz"
+        },
+        {
+          "text": "A critic argues Anthropic is not trustworthy.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50922761"
+            }
+          ],
+          "section": "buzz"
+        }
+      ],
+      "number": {
+        "figure": "11.75%",
+        "label": "Nvidia's share price gain in one day",
+        "context": "Its best day since Jensen Huang was reinstated as CEO, after traders judged Lutnick's testimony did not deepen the smuggling scandal.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261217/p53#a261217p53"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "600K+",
+          "label": "Pocket AI note-taking devices sold"
+        },
+        {
+          "figure": "$200M",
+          "label": "Pocket annualized run-rate"
+        },
+        {
+          "figure": "38M",
+          "label": "Microsoft 365 Copilot paid seats"
+        }
+      ],
+      "title": "AI hardware and seats",
+      "caption": "Pocket's device sales and revenue, alongside Microsoft's reported Copilot seat count.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261217/p48#a261217p48"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
+        }
+      ],
+      "computed": false
+    },
+    "models": {
+      "kind": "grid",
+      "rows": [
+        {
+          "who": "Google",
+          "what": "Gemini Titanium"
+        },
+        {
+          "who": "Mistral",
+          "what": "Mistral 5 Nano and Flash"
+        },
+        {
+          "who": "EmbeddingGemma",
+          "what": "Biomedicine version"
+        },
+        {
+          "who": "DeepSeek",
+          "what": "DeepSeek Flash"
+        }
+      ],
+      "title": "Who shipped what",
+      "caption": "The day's model releases from labs large and small.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+        },
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261217/p51#a261217p51"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50940325"
+        },
+        {
+          "name": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Google launches Gemini Titanium, a model built for…",
+          "outlets": [
+            "Hacker News",
+            "Google AI",
+            "Google DeepMind",
+            "TechCrunch",
+            "TLDR AI"
+          ]
+        },
+        {
+          "label": "Four states sue leading AI labs to halt frontier…",
+          "outlets": [
+            "The Verge",
+            "TechCrunch",
+            "The Rundown AI"
+          ]
+        },
+        {
+          "label": "Senators grill Lutnick over Nvidia chip smuggling;…",
+          "outlets": [
+            "Techmeme",
+            "TechCrunch",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "Mistral previews open-weight Mistral 5 Nano and Flash",
+          "outlets": [
+            "Techmeme",
+            "Hacker News",
+            "TechCrunch"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Claude adds voice dictation into other apps and live…",
+          "outlets": [
+            "Techmeme",
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Muse assistant arrives on Meta's AI glasses in the US",
+          "outlets": [
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Perplexity launches a coding agent that switches…",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Lovable now builds native iOS and Android apps",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Photoshop and Lightroom get a switch to disable…",
+          "outlets": [
+            "The Verge"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Google to pay $1B and let schools opt out of AI search",
+          "outlets": [
+            "Hacker News",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "Lutnick wants smuggled chips to be bricked remotely",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Lawsuit says Grok gave suicide advice to a gambler",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Former researchers say OpenAI and Anthropic bent…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "AI safety researchers say frontier labs are not…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Viral clips turn GPT-6.3 Astra into a surveillance…",
+          "outlets": [
+            "Techmeme",
+            "The Verge"
+          ]
+        },
+        {
+          "label": "A plea against forwarded Claude output strikes a nerve",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 safeguards flag a question about…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "Theorems credited to Claude spark a row among…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "An 80-year-old former tailor and Zen practitioner…",
+          "outlets": [
+            "Hacker News"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-14T19:00:00.000Z",
+          "label": "Apriel Agent Preview offers an open…"
+        },
+        {
+          "at": "2026-12-15T00:00:00.000Z",
+          "label": "Hugging Face released Diffusers.js,…"
+        },
+        {
+          "at": "2026-12-15T00:00:00.000Z",
+          "label": "Phonon open-sourced three…"
+        },
+        {
+          "at": "2026-12-15T15:47:52.000Z",
+          "label": "Ash showed a real robot arm driven…"
+        },
+        {
+          "at": "2026-12-15T18:00:53.000Z",
+          "label": "Nvidia and Kumo-Labs released a…"
+        },
+        {
+          "at": "2026-12-15T19:00:00.000Z",
+          "label": "PixVerse-Omni generates 90-second…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Products & Features",
+          "display": "8",
+          "value": 8
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "10",
+          "value": 10
+        },
+        {
+          "label": "Business & Chips",
+          "display": "7",
+          "value": 7
+        },
+        {
+          "label": "Buzz",
+          "display": "14",
+          "value": 14
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "24",
+          "value": 24
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-17T22:22:08.830Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "TLDR AI",
+        "url": "https://tldr.tech/ai",
+        "items": 1
+      },
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 2
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 9
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 25
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 10
+      },
+      {
+        "name": "Hugging Face Papers",
+        "url": "https://huggingface.co/papers",
+        "items": 10
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 2
+      },
+      {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/discover/blog",
+        "items": 2
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 20
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/",
+        "items": 4
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 11
+      },
+      {
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+        "items": 4
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 2
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 94,
+      "printed": 89,
+      "omitted": [
+        {
+          "title": "PerfectTed is making AI everyone’s advantage",
+          "source": "OpenAI, MIT Technology Review",
+          "url": "https://openai.com/business/customer-stories/perfectted",
+          "reason": "Sponsored customer story and enterprise essay with no news."
+        },
+        {
+          "title": "What artists taught us about creative tools in 2026",
+          "source": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+          "reason": "Year-end reflection on creative tools; not news."
+        },
+        {
+          "title": "Small pipes could be a big business—if Autofac can automate it",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+          "reason": "Industrial piping automation startup; the material does not tie it to AI."
+        },
+        {
+          "title": "xkcd 3338: Internet Friends",
+          "source": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+          "reason": "A webcomic recommendation; not AI news."
+        },
+        {
+          "title": "Modernizing enterprise infrastructure for AI",
+          "source": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+          "reason": "Sponsored enterprise infrastructure essay; not news."
+        }
+      ]
+    }
+  }
+}
