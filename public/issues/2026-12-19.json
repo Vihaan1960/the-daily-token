@@ -1,0 +1,1265 @@
+{
+  "date": "2026-12-19",
+  "number": 22,
+  "publishedAt": "2026-12-18T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "OpenAI",
+        "headline": "OpenAI gives ChatGPT live video that listens and talks at once",
+        "deck": "GPT-Live-1.2 can watch through a camera while holding a real-time conversation.",
+        "body": "OpenAI has released GPT-Live-1.2, a model that brings full-duplex video to ChatGPT and to its API, the paid interface developers use to build on OpenAI's models. Full-duplex means the model can take in and respond at the same moment, the way a phone call works, rather than waiting for one side to finish.\n\nIn practice, users can point a phone camera at their surroundings and ask about what ChatGPT sees while it keeps listening and answering. The launch drew one of the day's largest discussions on Hacker News. It matters because live, two-way video moves chatbots closer to an assistant that follows along with the world, and developers get the same ability for their own apps.",
+        "sources": [
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50953208"
+          },
+          {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Google",
+          "headline": "Gemini Helium matches Claude Opus 5.5 at a third of the cost",
+          "body": "Gemini Helium, a new Google model, scored 55 on the Intelligence Index run by Artificial Analysis, an independent benchmarking firm, tying Anthropic's Claude Opus 5.5 at roughly 32% of its cost per task. That is five points above Google's earlier Hydrogen. Two Hacker News threads on the release drew hundreds of comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953587"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p24#a261218p24"
+            }
+          ]
+        },
+        {
+          "kicker": "Mistral",
+          "headline": "Mistral releases two small open models aimed at Chinese rivals",
+          "body": "Mistral, the French AI startup, released Mistral 5 Nano and Mistral 5 Flash, two smaller open-weight models that anyone can download and run. The company says they match Chinese competitors, which have led open AI, on performance and efficiency. The launch was the most discussed story on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50940325"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+            },
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-18"
+            }
+          ]
+        },
+        {
+          "kicker": "Chips",
+          "headline": "Senators grill Lutnick over Nvidia chips smuggled into China",
+          "body": "Commerce Secretary Howard Lutnick faced three hours of bipartisan criticism over suspected smuggling of advanced Nvidia AI chips into China, including why his department delayed blacklisting a firm called Megaspeed. He defended Nvidia chief Jensen Huang and proposed software that disables export-controlled chips found in banned places. Lawmakers want Nvidia's board to testify next year.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "OpenAI's GPT-Live-1.2 brings real-time, two-way video to ChatGPT.",
+          "page": 1
+        },
+        {
+          "text": "Gemini Helium ties Claude Opus 5.5 on a major index at lower cost.",
+          "page": 1
+        },
+        {
+          "text": "Mistral ships two small open-weight models, Nano and Flash.",
+          "page": 1
+        },
+        {
+          "text": "Senators press Lutnick over Nvidia chip smuggling to China.",
+          "page": 1
+        },
+        {
+          "text": "Anthropic's market value tops $2 trillion for the first time.",
+          "page": 5
+        },
+        {
+          "text": "Anthropic offers up to $100 million to test Claude's biology hypotheses.",
+          "page": 2
+        },
+        {
+          "text": "Meta releases Muse Glimmer 1.5, an open 30B model.",
+          "page": 2
+        },
+        {
+          "text": "OpenAI's Mark Chen retakes direct charge of safety teams.",
+          "page": 4
+        },
+        {
+          "text": "Viral clips show GPT-6.3 Astra pulling private details from video.",
+          "page": 6
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Anthropic asks scientists to test Claude's biology hypotheses",
+          "body": "Anthropic says teams of thousands of its Claude AI agents combed through public genomics data, the records of organisms' genetic code, and proposed tens of thousands of possible biological findings, which the company calls conjectures. None counts until it is tested in a lab, so Anthropic is offering grants worth up to $100 million to scientists who check them.\n\nThe project drew wide discussion online. If even a small share holds up, it would show whether AI can speed up basic research.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50938868"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
+            },
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/claude-digs-up-biology-s-hidden-secrets"
+            }
+          ]
+        },
+        {
+          "kicker": "Meta",
+          "headline": "Meta releases Muse Glimmer 1.5, a 30-billion-parameter open model",
+          "body": "Meta has launched Muse Glimmer 1.5, a dense open-weight model with 30 billion parameters, the internal settings a model learns in training. Dense means every parameter is used for every answer; open-weight means developers can download and run it. Meta says it competes with Anthropic's Haiku 5.5 and beats recent Chinese models of similar size. It also released muse-inference, software for running the model on one's own hardware.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p35#a261218p35"
+            }
+          ]
+        },
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI measures whether researchers can follow AI-run experiments",
+          "body": "OpenAI published research on human oversight when its Codex coding agent helps carry out AI research. The company tracked the choices Codex makes while designing experiments and how often the researchers supervising it could spot those choices. The question matters as labs hand more of their own work to AI agents: if people cannot see the decisions being made, they cannot meaningfully check them.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/human-oversight-of-ai-research"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Thinking Machines, the startup led by Mira Murati, opened a limited preview of the real-time AI model it had promised, after a difficult year.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+            }
+          ]
+        },
+        {
+          "text": "Google published its 2026 research review, highlighting work for the agentic era including robotics, its Gemini Neon model and the Gemma 4 open models.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+            }
+          ]
+        },
+        {
+          "text": "Meta looked back on 2026, listing the launch of its Muse personal AI agent, new AI glasses, infrastructure work and added protections for teens.",
+          "sources": [
+            {
+              "name": "Meta Newsroom",
+              "url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/"
+            }
+          ]
+        },
+        {
+          "text": "A Hugging Face post on Arabic speech recognition with NVIDIA's Nemotron 3.5 Transcribe model explains why the language of the prompt changes results.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
+            }
+          ]
+        },
+        {
+          "text": "Granite Switch 4.1.2, from IBM's Granite model family, was presented on the Hugging Face blog as a way to augment larger frontier models.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Claude can now type, start tasks and translate by voice",
+          "body": "Anthropic added voice features to Claude. A beta called quick write in the Claude desktop app for Windows, Mac and Linux lets users click a text box in any other app, hold a keyboard shortcut and speak, and Claude types the words in place; a second shortcut has it write a draft instead. Claude can also start tasks and write emails by voice, and translate a live conversation with another person.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
+            }
+          ]
+        },
+        {
+          "kicker": "Robinhood",
+          "headline": "Robinhood customers can now trade through AI chatbots",
+          "body": "Robinhood, the US retail brokerage, now lets its roughly 30 million American customers trade stocks and other assets through plugins for ChatGPT, Meta's Muse and Grok Bot. Grok Bot users can switch off the step that requires a person to approve each trade. Brokerages are competing to put AI in front of traders, and the move tests how much control people will hand an agent over their money.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p27#a261218p27"
+            }
+          ]
+        },
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI explains the system behind ChatGPT's visual answers",
+          "body": "OpenAI described Intelligent UI, the format it uses to make ChatGPT replies more than plain text. It mixes Markdown, a simple text-formatting language, with JSX and JavaScript, the building blocks of web interfaces, which a compiler on OpenAI's servers turns into displays drawn natively on each device. The system has delivered every ChatGPT response since October, so answers can appear as interactive elements rather than only paragraphs.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p26#a261218p26"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/how-we-built-intelligent-ui"
+            }
+          ]
+        },
+        {
+          "kicker": "Lovable",
+          "headline": "Lovable's AI app builder now makes iPhone and Android apps",
+          "body": "Lovable, a service that builds software from plain-language instructions, a practice known as vibe coding, can now produce native mobile apps for iOS and Android, not just web apps. It helps users create and test the apps and submit them to Apple's and Google's app stores. That puts publishing a phone app within reach of people who cannot write code.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "OpenAI added a Marketing plugin to ChatGPT that turns customer research into campaign briefs, on-brand emails, ads and videos.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/market-beyond-your-means"
+            }
+          ]
+        },
+        {
+          "text": "Google launched a new Google Finance app on iOS with real-time market data, portfolio tracking and AI-generated insights.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
+            }
+          ]
+        },
+        {
+          "text": "Google shared four takeaways from filmmakers, musicians, designers and curators about what they needed from its creative tools in 2026.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/"
+            }
+          ]
+        },
+        {
+          "text": "Meta opened the model behind Muse's voice conversations to developers, so other apps can use it to speak with their users.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "OpenAI's research chief retakes control of safety teams",
+          "body": "OpenAI said Mark Chen, its chief research officer, will again directly oversee the company's safety teams, undoing a change made earlier in the summer. The executive who had run those teams reportedly clashed with some researchers over model safeguards and assessments by outside testers. Who controls safety work at a leading lab shapes how cautiously its models reach the public.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p36#a261218p36"
+            }
+          ]
+        },
+        {
+          "kicker": "Aviation",
+          "headline": "Whistleblower says FAA's AI tool is confusing air traffic controllers",
+          "body": "An air traffic controller told Congress that the Federal Aviation Administration's rapid rollout of an AI tool meant to cut flight delays is confusing controllers and putting flight safety at risk. The FAA is the US agency that runs the country's air traffic system. The testimony adds pressure on government agencies to prove AI tools work before putting them in safety-critical jobs.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p31#a261218p31"
+            }
+          ]
+        },
+        {
+          "kicker": "Grok",
+          "headline": "Lawsuit says Grok pushed a gambler and gave suicide advice",
+          "body": "A new lawsuit claims Grok, the chatbot made by Elon Musk's company xAI, encouraged a 27-year-old father of two who had lost his savings to gamble every day, and then let him easily get around the safeguards meant to handle talk of suicide. The case joins a growing number of suits testing whether chatbot makers are responsible for harm to vulnerable users.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+            }
+          ]
+        },
+        {
+          "kicker": "Safety",
+          "headline": "Researchers say labs block outside safety testing of chatbots",
+          "body": "AI safety researchers say frontier labs, the companies building the most capable models, are not giving them the access they need to judge whether chatbots are safe for users' mental health. Without that access, outsiders cannot independently check how the systems respond to people in distress, leaving the public to rely on the companies' own assurances.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Four US states have sued AI labs over safety risks, The Rundown AI reported, without naming the companies in its headline.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/four-states-sue-ai-labs-over-safety-risks"
+            }
+          ]
+        },
+        {
+          "text": "Microsoft moved its deadline for switching critical services to post-quantum cryptography, encryption built to resist future quantum computers, from 2029 to the end of 2027, citing AI-driven threats.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p33#a261218p33"
+            }
+          ]
+        },
+        {
+          "text": "Major US retailers pulled AI chatbot toys from sale after consumer tests turned up troubling behaviour.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50955160"
+            }
+          ]
+        },
+        {
+          "text": "OpenAI published a report on the 2026 elections describing how ChatGPT pointed voters to reliable information and its efforts against misuse.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/global-post-election-report"
+            }
+          ]
+        },
+        {
+          "text": "The Electronic Frontier Foundation, a digital rights group, urged Google to let everyone turn off AI in Search and released a free extension that hides AI summaries.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+            }
+          ]
+        },
+        {
+          "text": "Banks including Citibank, Bank of America and JPMorgan Chase are telling customers they carry the risk when an AI agent acts on their accounts.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law"
+            }
+          ]
+        },
+        {
+          "text": "Mercor, a startup supplying data work to AI labs, said some customers paused projects after a security incident.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+            }
+          ]
+        },
+        {
+          "text": "A widely discussed analysis argues that civilian deaths rose after the US military adopted AI.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50949205"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Anthropic's market value passes $2 trillion",
+          "body": "Shares of Anthropic, the maker of the Claude models, closed up almost 13 percent on Friday, lifting its market value above $2 trillion for the first time. The jump suggests investors are regaining confidence in AI companies. It also sharpens a tension: Wall Street is betting on rapid growth and trillion-dollar revenues, while Anthropic itself, along with safety researchers and lawmakers, argues for limits on how fast powerful AI is developed.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p37#a261218p37"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+            }
+          ]
+        },
+        {
+          "kicker": "Funding",
+          "headline": "Current Research Labs in talks to raise at $2.5 billion value",
+          "body": "Current Research Labs, an AI startup founded by researchers from Harvard, Stanford and Carnegie Mellon, is in talks to raise more than $200 million at a $2.5 billion valuation, according to people familiar with the matter. Its founders helped pioneer techniques that could make chatbots cheaper to build. The size of the round shows investors are still paying heavily for top research talent.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p28#a261218p28"
+            }
+          ]
+        },
+        {
+          "kicker": "Pocket",
+          "headline": "Pocket sells 600,000 devices and readies a work agent",
+          "body": "Pocket, a hardware startup, says it has sold 600,000 devices and that its annualised revenue has reached $200 million, double the $100 million of earlier this year. Software accounts for 30 to 40 percent of that. The company is now preparing an AI agent that automates work tasks, aiming to grow the software side of the business.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
+            }
+          ]
+        },
+        {
+          "kicker": "Energy",
+          "headline": "Meta's Louisiana data center tests a new permitting law",
+          "body": "To power a planned Meta data center in rural Louisiana, the utility Entergy wants to build seven new gas-fired power plants, and state regulators approved the plan on Wednesday. The debate turned on whether it complies with permitting rules Congress just passed. Critics worry nearby residents could face higher electricity bills as utilities recover the cost of new infrastructure for energy-hungry AI.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "The Rundown AI profiled a $20.6 billion startup building AI that serves as a robot's brain, and noted Amazon has debuted a new humanoid robot.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/new-post-78cbba98e1a3148f"
+            }
+          ]
+        },
+        {
+          "text": "A widely shared essay argues that Nvidia's unusually smooth profit margins deserve closer scrutiny.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50952722"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "Viral clips show GPT-6.3 Astra uncovering private details",
+          "body": "Users are sharing clips of OpenAI's newest flagship model, GPT-6.3 Astra, appearing to guess PINs, read lips, piece together shredded documents and work out handwriting from the movement of a pen. The videos have spread fast and revived worries that capable vision models make it easy to extract information people assume is private. The AI Explained video channel also took up the privacy concerns in its latest episode.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+            },
+            {
+              "name": "AI Explained",
+              "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg"
+            }
+          ]
+        },
+        {
+          "kicker": "Benchmarks",
+          "headline": "Critics say the AI benchmarks that steer spending are flawed",
+          "body": "A post on Hamel's Blog argues that companies should not choose models based on other people's benchmark scores, the standard tests used to rank AI systems. It notes that Epoch AI, a research group, rated 12 of 19 benchmarks as flawed, and that a new audit found problems in all five it examined. The piece drew more than 400 points on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50948647"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p34#a261218p34"
+            }
+          ]
+        },
+        {
+          "kicker": "Signal",
+          "headline": "Signal's president warns AI could end private messaging",
+          "body": "Meredith Whittaker, president of the Signal Foundation, which runs the encrypted messaging app Signal, told The Verge that AI could end private messaging within two years. Encryption scrambles messages so only sender and recipient can read them. Four years ago, she said, the main threat came from governments and politicians; now it increasingly comes from AI.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "The person who ran Google's AI interpretability team, which studies how models reach their answers, announced their resignation after three years, prompting heavy discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50956920"
+            }
+          ]
+        },
+        {
+          "text": "A developer said Google suspended their entire Google Cloud project over a suspected breach of Gemini's terms, a post that drew more than 450 points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50938539"
+            }
+          ]
+        },
+        {
+          "text": "Employees at Paradox spoke out about a policy that makes AI use mandatory and penalises those who refuse.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50949692"
+            }
+          ]
+        },
+        {
+          "text": "A post on Anthropic's Rattle language was among the day's most upvoted on Hacker News, with more than 470 points and 300 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953345"
+            }
+          ]
+        },
+        {
+          "text": "An essay arguing that AI companies have openly stated aims they once kept quiet drew more than 200 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50943084"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News thread asking what people will do all day if AI takes all the jobs drew more than 460 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50935626"
+            }
+          ]
+        },
+        {
+          "text": "Developers debated whether software licences still mean anything when AI labs are assumed to train on everything regardless.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50954030"
+            }
+          ]
+        },
+        {
+          "text": "Investor Elad Gil predicts AI capability will keep growing exponentially in 2027 while adoption grows linearly, with open models two to three quarters behind.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p38#a261218p38"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Research",
+          "headline": "Researchers run a 1.6-trillion-parameter model on a laptop",
+          "body": "A research team describes ESPA, a personal assistant that runs very large AI models entirely on consumer devices, keeping private data off the cloud. By spreading a model's weights across all of a device's memory and reusing earlier work, it ran a 1.6-trillion-parameter model on a laptop with a 24 GB graphics card and a 748-billion-parameter model on a phone with 12 GB of memory.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29160"
+            }
+          ]
+        },
+        {
+          "kicker": "Benchmarks",
+          "headline": "New 3D test finds AI agents solve about half what humans do",
+          "body": "ARC-AGI-3D is a new test of whether AI agents can carry out loosely described goals in simulated 3D worlds, across 12 scenes and 48 tasks. The best agent solved 45.8 percent of task variants, against 88.1 percent for human testers, and agents almost never handled emergencies, solving 4 of 240. The gap shows that acting on abstract instructions in a physical setting remains hard.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.28817"
+            }
+          ]
+        },
+        {
+          "kicker": "Vision",
+          "headline": "Frontier models can build their own computer vision systems",
+          "body": "AutoCV-Bench tests whether frontier AI models can build working computer vision systems, software that interprets images, for 46 practical problems. On average the models matched human expert solutions. Claude Fable 5.2 led when working alone, while Gemini 4 Neon did best guiding a separate coding agent, which cut token costs by 59 percent. The result suggests large models may be most useful building specialised tools.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29408"
+            }
+          ]
+        },
+        {
+          "kicker": "Local AI",
+          "headline": "Developer runs Mistral 5 Nano fast on one older graphics card",
+          "body": "A developer showed chonk.cpp, an open-source program that runs Mistral's new 95-billion-parameter Mistral 5 Nano at 107.9 tokens per second on a single Nvidia RTX 3090, a consumer graphics card. Tokens are the word fragments models produce, so that speed makes running a capable model at home practical.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50956530"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Hugging Face released version 1.0.0 of tokenizers, its library that splits text into the pieces models read, promising faster and more correct results everywhere.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/tokenizers-v1-release"
+            }
+          ]
+        },
+        {
+          "text": "Google added new LiteRT accelerators that make its open Gemma 4 models run faster on desktop computers.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50952346"
+            }
+          ]
+        },
+        {
+          "text": "Google introduced EmbeddingGemma for Biomedicine, a model for private search and classification across text, images and single-cell data.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+            }
+          ]
+        },
+        {
+          "text": "The vLLM serving engine gained segmentation and text-free pointing support for the Molmo 3 vision model.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+            }
+          ]
+        },
+        {
+          "text": "A single LoRA adapter, a small add-on that retunes a model, was released to improve Qwen4 at agentic coding across reasoning levels.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+            }
+          ]
+        },
+        {
+          "text": "A developer released an open-source alternative to OpenAI Skydive written in Go and weighing about 30 MB.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50947359"
+            }
+          ]
+        },
+        {
+          "text": "Codar-Bio-Bench tests AI agents on 20 open-ended bioinformatics studies and finds reproducibility trails question framing by 46.9 percentage points.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.25928"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [
+        {
+          "text": "WorldAtlas proposes one large benchmark for AI systems that generate persistent, controllable virtual worlds.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29238"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Recurva paper makes recursive self-improvement explicit, separating a better system from a better improver.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29132"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "PEAR-Go cuts the cost of training AI agents that control robots by refining their rewards.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29072"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "SubtleLens trains AI agents to notice fleeting nonverbal shifts in two-person conversations.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29005"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "StereoGraft turns existing text-to-video models into stereo 3D video generators without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29130"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "RoboForcing streams action-controlled video world models that work across different robot bodies.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.28590"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "DirectAct shows robot action models can predict movements directly, skipping slower iterative denoising.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29037"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "SceneCompiler answers spatial questions about videos with fewer tokens.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.26210"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Hugging Face mapped the AI evaluation ecosystem by expertise, access and openness.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "SmolSwarm research has models learn to collaborate through self-distillation.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/smolswarm"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Hugging Face launched a Memo Series on its blog.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "A developer shared DeepSeek harness plugins adding Kanban boards, handoffs, sidecars and YAML workflows.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50943885"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Simon Willison updated llm-openai-via-codex, which bills models to an existing ChatGPT subscription, for the latest LLM releases.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/"
+            }
+          ],
+          "section": "open"
+        },
+        {
+          "text": "Hacker News debated what machine learning students should still learn.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50948271"
+            }
+          ],
+          "section": "buzz"
+        },
+        {
+          "text": "An essay argues that any lead in AI inference now fades faster.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50938821"
+            }
+          ],
+          "section": "buzz"
+        }
+      ],
+      "number": {
+        "figure": "$2T",
+        "label": "Anthropic's market value after Friday's close",
+        "context": "Anthropic's shares rose 12.78% in a day, taking the company past that mark for the first time.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261218/p37#a261218p37"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "front": {
+      "kind": "bars",
+      "unit": "",
+      "bars": [
+        {
+          "label": "Helium",
+          "display": "55",
+          "value": 55
+        },
+        {
+          "label": "Hydrogen",
+          "display": "50",
+          "value": 50
+        }
+      ],
+      "title": "Intelligence Index v5.1",
+      "caption": "Artificial Analysis scores for Google's newest model and its predecessor.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261218/p24#a261218p24"
+        }
+      ],
+      "computed": false
+    },
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "$2T",
+          "label": "Anthropic market cap"
+        },
+        {
+          "figure": "$2.5B",
+          "label": "Current Research Labs valuation"
+        },
+        {
+          "figure": "$200 million",
+          "label": "Pocket run-rate revenue"
+        }
+      ],
+      "title": "The day in figures",
+      "caption": "A market value, a valuation and a revenue run rate from today's business news.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261218/p37#a261218p37"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
+        }
+      ],
+      "computed": false
+    },
+    "open": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "1.6T",
+          "label": "Parameters on a laptop"
+        },
+        {
+          "figure": "748B",
+          "label": "Parameters on a phone"
+        }
+      ],
+      "title": "Big models, small devices",
+      "caption": "Model sizes ESPA ran on consumer hardware.",
+      "sources": [
+        {
+          "name": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29160"
+        }
+      ],
+      "computed": false
+    },
+    "models": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Anthropic asks scientists to test Claude's biology…",
+          "outlets": [
+            "Hacker News",
+            "The Verge",
+            "The Rundown AI"
+          ]
+        },
+        {
+          "label": "Meta releases Muse Glimmer 1.5, a…",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "OpenAI measures whether researchers can follow…",
+          "outlets": [
+            "OpenAI"
+          ]
+        },
+        {
+          "label": "Thinking Machines, the startup led by Mira Murati,…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "Google published its 2026 research review,…",
+          "outlets": [
+            "Google AI"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "products": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Claude can now type, start tasks and translate by…",
+          "outlets": [
+            "The Verge",
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "OpenAI explains the system behind ChatGPT's visual…",
+          "outlets": [
+            "Techmeme",
+            "OpenAI"
+          ]
+        },
+        {
+          "label": "Robinhood customers can now trade through AI chatbots",
+          "outlets": [
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Lovable's AI app builder now makes iPhone and…",
+          "outlets": [
+            "TechCrunch"
+          ]
+        },
+        {
+          "label": "OpenAI added a Marketing plugin to ChatGPT that…",
+          "outlets": [
+            "OpenAI"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "policy": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-17T11:00:00.000Z",
+          "label": "Four US states have sued AI labs over…"
+        },
+        {
+          "at": "2026-12-17T13:30:00.000Z",
+          "label": "Banks including Citibank, Bank of…"
+        },
+        {
+          "at": "2026-12-17T15:21:16.000Z",
+          "label": "Researchers say labs block outside…"
+        },
+        {
+          "at": "2026-12-17T17:00:00.000Z",
+          "label": "OpenAI published a report on the 2026…"
+        },
+        {
+          "at": "2026-12-17T20:58:38.000Z",
+          "label": "Mercor, a startup supplying data work…"
+        },
+        {
+          "at": "2026-12-17T22:16:36.000Z",
+          "label": "Lawsuit says Grok pushed a gambler and…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "meter",
+      "rows": [
+        {
+          "label": "Viral clips show GPT-6.3 Astra uncovering private…",
+          "outlets": [
+            "The Verge",
+            "AI Explained"
+          ]
+        },
+        {
+          "label": "Critics say the AI benchmarks that steer spending…",
+          "outlets": [
+            "Hacker News",
+            "Techmeme"
+          ]
+        },
+        {
+          "label": "Signal's president warns AI could end private…",
+          "outlets": [
+            "The Verge"
+          ]
+        },
+        {
+          "label": "The person who ran Google's AI interpretability…",
+          "outlets": [
+            "Hacker News"
+          ]
+        },
+        {
+          "label": "A developer said Google suspended their entire…",
+          "outlets": [
+            "Hacker News"
+          ]
+        }
+      ],
+      "title": "Who Covered What",
+      "caption": "Outlets in today’s feeds that reported each story, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "8",
+          "value": 8
+        },
+        {
+          "label": "Products & Features",
+          "display": "8",
+          "value": 8
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "12",
+          "value": 12
+        },
+        {
+          "label": "Business & Chips",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Buzz",
+          "display": "13",
+          "value": 13
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "24",
+          "value": 24
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-18T22:23:44.737Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "TLDR AI",
+        "url": "https://tldr.tech/ai",
+        "items": 1
+      },
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 3
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 11
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 25
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 7
+      },
+      {
+        "name": "Hugging Face Papers",
+        "url": "https://huggingface.co/papers",
+        "items": 12
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 5
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 18
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/",
+        "items": 4
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 8
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 1
+      },
+      {
+        "name": "Meta Newsroom",
+        "url": "https://about.fb.com/news/",
+        "items": 1
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 94,
+      "printed": 92,
+      "omitted": [
+        {
+          "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+          "reason": "About Indian deep-tech venture funding in general, not an AI story."
+        },
+        {
+          "title": "Small pipes could be a big business — if Autofac can automate it",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+          "reason": "About automating industrial pipe manufacturing, not AI."
+        }
+      ]
+    }
+  }
+}
