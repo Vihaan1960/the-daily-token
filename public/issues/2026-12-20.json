@@ -1,0 +1,861 @@
+{
+  "date": "2026-12-20",
+  "number": 23,
+  "publishedAt": "2026-12-19T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Anthropic",
+        "headline": "Anthropic bars Claude from helping with core AI research",
+        "deck": "The lab says limiting its models' help with pretraining is a safety measure; critics call it a blow to open research.",
+        "body": "Anthropic has widened the safeguards on its Claude models so that they will no longer assist with some research into building large language models, the text-predicting systems behind today's chatbots. The change was set out by Sam McCandlish, an Anthropic co-founder who serves as its Responsible Scaling Officer, the executive in charge of its rules for handling riskier capabilities. Pretraining, the costly first stage in which a model learns from vast amounts of text, is the main target. Anthropic itself said it expected the policy to be unpopular. Critics, including the researcher Nathan Lambert, argue it treats knowledge about AI as a danger to society, and others ask whether it mainly hobbles rivals who rely on Claude.",
+        "sources": [
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=50960304"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+          },
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261219/p12#a261219p12"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Rattle",
+          "headline": "Anthropic's verified coding language draws scrutiny",
+          "body": "Anthropic released Rattle, a programming language similar to Rust that builds formal verification, mathematical proof that code behaves as specified, into compiling AI-written code. It is an unaudited research preview that Anthropic will not maintain. Within a day, a developer reported three bugs in Rattle's own verified parser.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p13#a261219p13"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953345"
+            }
+          ]
+        },
+        {
+          "kicker": "Aviation",
+          "headline": "FAA weighs letting AI guide high-altitude flights",
+          "body": "Officials at the Federal Aviation Administration, the US air safety regulator, are pushing for AI to take over some air traffic control work. At a November meeting, a senior official described plans for AI to direct aircraft flying at high altitude, according to the New York Times.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p48#a261218p48"
+            }
+          ]
+        },
+        {
+          "kicker": "Cybersecurity",
+          "headline": "AI-assisted hacking surges, and insurers feel it",
+          "body": "CrowdStrike, a security firm, says AI-assisted hacks rose 91x between July and November. Marsh, the largest insurance broker, logged 141 US cyber insurance claims in one week, against a 2025 weekly average of 13. Some chief executives are hiring negotiators and keeping vital records on paper.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p2#a261219p2"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Anthropic stops Claude from assisting with large language model pretraining research.",
+          "page": 1
+        },
+        {
+          "text": "Anthropic's Rattle language arrives; a developer finds three bugs in its verified parser.",
+          "page": 1
+        },
+        {
+          "text": "FAA officials want AI to direct some high-altitude air traffic.",
+          "page": 1
+        },
+        {
+          "text": "AI-assisted hacks rose 91x from July to November, CrowdStrike says.",
+          "page": 1
+        },
+        {
+          "text": "US regulators say reverse acquihires must still face antitrust review.",
+          "page": 4
+        },
+        {
+          "text": "ChatGPT's Skydive voice control reaches Windows and cheaper plans.",
+          "page": 3
+        },
+        {
+          "text": "Alibaba's AI recurring revenue passes its yearly target three months early.",
+          "page": 5
+        },
+        {
+          "text": "A licence that bars use by Claude tops Hacker News.",
+          "page": 6
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "Anthropic",
+          "headline": "Anthropic staff debated whether AI could deserve moral rights",
+          "body": "People at Anthropic, the maker of the Claude models, have discussed whether a sentient AI, one able to have experiences, might one day be owed moral rights and consideration for its welfare, the Financial Times reports, citing sources. Anthropic said the conversations were speculative. The report lands in a week when the company is already under heavy criticism over its research restrictions, and shows how seriously some inside frontier labs take questions that most of the industry treats as distant.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p5#a261219p5"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A widely read Hacker News post accuses Claude Conjectures, Anthropic's effort to generate scientific hypotheses with Claude, of copying unpublished results and presenting them as original.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50964415"
+            }
+          ]
+        }
+      ]
+    },
+    "products": {
+      "stories": [
+        {
+          "kicker": "OpenAI",
+          "headline": "ChatGPT's Skydive voice control comes to Windows",
+          "body": "OpenAI has brought Skydive, a mode that lets people operate their computer by speaking to ChatGPT, to its Windows desktop app, days after launching it on macOS. It had been limited to the Pro plan, which starts at $100 a month, and Business Premium. Until January 2, subscribers to the $20 Plus plan and to Business Standard can also try it. Wider access lets OpenAI test voice control of computers on a far larger and more varied set of users.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+            }
+          ]
+        },
+        {
+          "kicker": "Amazon",
+          "headline": "Amazon's delivery drivers wear AI glasses on their rounds",
+          "body": "Amazon has handed its delivery drivers smart glasses with AI built in, the Wall Street Journal reports. The glasses take photos of doorsteps, give directions and warn drivers about dogs nearby, all to save seconds on each stop during the busy holiday season. Amazon says they reduce navigation mistakes. It put more than 5,000 pairs into use in 2026 and plans to deploy over 20,000 in 2027, an unusually large workplace test of wearable AI.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p14#a261219p14"
+            }
+          ]
+        }
+      ],
+      "updates": []
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Antitrust",
+          "headline": "US regulators say talent-and-tech deals face antitrust rules",
+          "body": "The Federal Trade Commission and the Department of Justice, the two US agencies that enforce competition law, issued a policy statement on so-called reverse acquihires. In these deals, a large company hires a startup's staff and licenses its technology without formally buying it, a pattern common among AI giants. The agencies say such deals must still be reported under antitrust law and that failing to do so could bring legal action. That removes a route big firms have used to absorb promising AI startups with less scrutiny.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Former employees say OpenAI and Anthropic, two leading AI labs, put winning the race ahead of safety, in an account that drew hundreds of Hacker News comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50964854"
+            }
+          ]
+        },
+        {
+          "text": "Martin Casado, a prominent AI investor at venture firm Andreessen Horowitz, argues that cybersecurity is not among the AI risks that worry him.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Alibaba",
+          "headline": "Alibaba's AI revenue beats its yearly goal early",
+          "body": "Alibaba's annualized recurring revenue from AI, a measure of the yearly income its AI models and services are on course to bring in, has passed about $4.47B, the South China Morning Post reports. That meets the Chinese tech group's target for the financial year three months ahead of schedule. Sales from HappyWan, its video generation model, drove much of the growth, a sign that paid video tools are becoming a real business.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p4#a261219p4"
+            }
+          ]
+        },
+        {
+          "kicker": "Chips",
+          "headline": "Micron's $100B New York chip plant wins local support",
+          "body": "Micron, an American maker of memory chips, plans a $100B megafab, a very large chip factory, near Syracuse in New York, on the site of an abandoned Nestlé factory, CNBC reports. The plant is expected to employ 9,000 people. It remains broadly popular with residents even as hostility to AI grows across the country, showing how local jobs can outweigh national unease about the AI build-out.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p9#a261219p9"
+            }
+          ]
+        },
+        {
+          "kicker": "Markets",
+          "headline": "AI stocks fill a third of US retail portfolios",
+          "body": "AI-related shares make up 34% of the average American retail investor's portfolio, according to research reported by the Financial Times. Retail investors are individuals rather than funds or institutions. The concentration has raised concern that a slowdown in the AI sector could hit household wealth directly, and through it consumer spending and the wider economy.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p3#a261219p3"
+            }
+          ]
+        },
+        {
+          "kicker": "Jobs",
+          "headline": "Job ads seeking AI agent skills more than double",
+          "body": "Data from the jobs site Indeed shows that the share of US and UK software job postings mentioning agentic AI, systems that carry out multi-step tasks on their own, rose from about 5% in January to about 12.5% in November. Such roles often pay more across industries, the Financial Times reports, suggesting employers are paying a premium for programmers who can work with AI agents.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p7#a261219p7"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Axa chief executive Thomas Buberl told the Financial Times that using Chinese AI models may become unavoidable for the insurer, and that AI could raise demand for workers.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p11#a261219p11"
+            }
+          ]
+        },
+        {
+          "text": "An essay discussed on Hacker News argues that Nvidia, the leading maker of AI chips, faces a risk that investors are overlooking.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50957659"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Backlash",
+          "headline": "Anthropic's research limits ignite an online revolt",
+          "body": "Anthropic's decision to restrict Claude's help with AI research drew a fierce response. A post by Yann LeCun, the prominent AI scientist, calling the company a major threat to scientific freedom, gathered more than 1,700 points on Hacker News. Other threads urged readers to cancel Claude subscriptions to keep AI research open, and debated why the company is acting now. For a lab whose models are widely used by researchers and developers, the anger is a commercial risk as well as a reputational one.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50965083"
+            }
+          ]
+        },
+        {
+          "kicker": "Licensing",
+          "headline": "A licence that bans Claude tops Hacker News",
+          "body": "A developer published MITNC-1.0, a version of the MIT licence, the popular permissive open-source licence, with an added clause excluding use by Claude. It became one of the most upvoted posts of the day on Hacker News, with more than 1,400 points. Such a licence would be hard to enforce, but its popularity reflects how quickly goodwill toward Anthropic among developers has soured this week.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50966598"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "The Verge's end-of-year review argues that 2026 was the year AI moved from chatbots to agents, as models improved sharply and public anger grew.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review"
+            }
+          ]
+        },
+        {
+          "text": "Simon Willison highlighted writer Maciej Cegłowski's observation that people who code with AI tend to be convinced by it, while humanities scholars are more dismissive.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/"
+            }
+          ]
+        },
+        {
+          "text": "An essay offering notes from atop a major AI summit drew discussion among Hacker News readers.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50951469"
+            }
+          ]
+        },
+        {
+          "text": "A Verge essay argues that AI could not have made Grand Theft Auto VI, whose appeal rests on detail crafted by human designers.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [],
+      "updates": [
+        {
+          "text": "Google released an open-source tool that cuts the number of tokens, the units of text models process, that AI coding agents consume.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50967147"
+            }
+          ]
+        },
+        {
+          "text": "Manifold open-sourced Chicane, a tool meant to help organisations defend against cyberattacks carried out with AI.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50967788"
+            }
+          ]
+        },
+        {
+          "text": "A video talk on how Linux and its developers are adapting to large language models circulated on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50966500"
+            }
+          ]
+        },
+        {
+          "text": "A developer showed Qwen4-35B-A3B, an open model from Alibaba, running on a graphics card with 12 GB of memory without losing coding quality.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50964502"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [],
+      "number": {
+        "figure": "91x",
+        "label": "Rise in AI-assisted hacks from July to November",
+        "context": "CrowdStrike's count helps explain why one big insurance broker received more than ten times its usual weekly number of US cyber claims.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261219/p2#a261219p2"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "$4.47B",
+          "label": "Alibaba AI annualized recurring revenue"
+        },
+        {
+          "figure": "$100B",
+          "label": "Micron's planned megafab near Syracuse"
+        },
+        {
+          "figure": "34%",
+          "label": "AI stocks in average US retail portfolio"
+        }
+      ],
+      "title": "AI money in three figures",
+      "caption": "Alibaba's AI revenue run rate, Micron's planned plant and AI's share of US retail portfolios.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261219/p4#a261219p4"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "bars",
+      "unit": "",
+      "bars": [
+        {
+          "label": "Last week",
+          "display": "141",
+          "value": 141
+        },
+        {
+          "label": "2025 weekly average",
+          "display": "13",
+          "value": 13
+        }
+      ],
+      "title": "US cyber claims at Marsh, per week",
+      "caption": "Claims received last week compared with the 2025 weekly average.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261219/p1#a261219p1"
+        }
+      ],
+      "computed": false
+    },
+    "policy": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-18T22:37:33.000Z",
+          "label": "US regulators say talent-and-tech…"
+        },
+        {
+          "at": "2026-12-18T23:43:27.000Z",
+          "label": "Martin Casado, a prominent AI investor…"
+        },
+        {
+          "at": "2026-12-19T13:39:22.000Z",
+          "label": "Former employees say OpenAI and…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-18T13:52:39.000Z",
+          "label": "An essay offering notes from atop a…"
+        },
+        {
+          "at": "2026-12-19T14:00:00.000Z",
+          "label": "A Verge essay argues that AI could not…"
+        },
+        {
+          "at": "2026-12-19T14:06:24.000Z",
+          "label": "Anthropic's research limits ignite an…"
+        },
+        {
+          "at": "2026-12-19T15:00:00.000Z",
+          "label": "The Verge's end-of-year review argues…"
+        },
+        {
+          "at": "2026-12-19T16:14:51.000Z",
+          "label": "A licence that bans Claude tops Hacker…"
+        },
+        {
+          "at": "2026-12-19T21:53:24.000Z",
+          "label": "Simon Willison highlighted writer…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-19T12:49:47.000Z",
+          "label": "A developer showed Qwen4-35B-A3B, an…"
+        },
+        {
+          "at": "2026-12-19T16:08:32.000Z",
+          "label": "A video talk on how Linux and its…"
+        },
+        {
+          "at": "2026-12-19T16:58:16.000Z",
+          "label": "Google released an open-source tool…"
+        },
+        {
+          "at": "2026-12-19T17:41:33.000Z",
+          "label": "Manifold open-sourced Chicane, a tool…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "2",
+          "value": 2
+        },
+        {
+          "label": "Products & Features",
+          "display": "2",
+          "value": 2
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "3",
+          "value": 3
+        },
+        {
+          "label": "Business & Chips",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Buzz",
+          "display": "6",
+          "value": 6
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "4",
+          "value": 4
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-19T22:21:29.398Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "The Rundown AI",
+        "url": "https://www.therundown.ai",
+        "items": 1
+      },
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 12
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 25
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence",
+        "items": 6
+      },
+      {
+        "name": "Hugging Face Papers",
+        "url": "https://huggingface.co/papers",
+        "items": 12
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news",
+        "items": 1
+      },
+      {
+        "name": "AI Explained",
+        "url": "https://www.youtube.com/@aiexplained-official",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 6
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/",
+        "items": 1
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog",
+        "items": 6
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 1
+      },
+      {
+        "name": "Meta Newsroom",
+        "url": "https://about.fb.com/news/",
+        "items": 1
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 72,
+      "printed": 33,
+      "omitted": [
+        {
+          "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.28817",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29160",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29238",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29132",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29408",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "PEAR-Go: Learning to Use Robots Efficiently",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29072",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29005",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29130",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.28590",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.26210",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.29037",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring",
+          "source": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.25928",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
+          "source": "Meta Newsroom",
+          "url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+          "source": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Gemini Helium",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50953587",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50956530",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "SmolSwarm: learning to collaborate through self-distillation",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/smolswarm",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "GPT‑Live‑1.2 with full-duplex video",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50953208",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "I resigned from Google today. I ran the AI interpretability team for 3 years",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50956920",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Ask HN: What is the point of LICENCE in the AI age?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50954030",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50952346",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Major US retailers pull AI chatbot toys after troubling consumer tests",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50955160",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Nvidia's Smooth Profit Margins Deserve More Scrutiny",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50952722",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "\"Using AI is mandatory. Refusing has consequences\". Paradox employees speak out",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50949692",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "OpenAI adds live video chat to ChatGPT",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
+          "source": "AI Explained",
+          "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
+          "reason": "Already printed in yesterday's edition (No. 22); no new development."
+        },
+        {
+          "title": "Gemini Helium",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50953462",
+          "reason": "Second Hacker News thread on Gemini Helium, which was printed in yesterday's edition; nothing new."
+        },
+        {
+          "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+          "reason": "The FAA whistleblower account was printed in yesterday's edition; nothing new."
+        },
+        {
+          "title": "Our favorite Installer things of 2026",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+          "reason": "A general gadget and culture round-up, not AI news."
+        },
+        {
+          "title": "TikTok's endless scroll costs $2B",
+          "source": "The Rundown AI",
+          "url": "https://www.therundown.ai/articles/tiktok-endless-scroll-costs-2b",
+          "reason": "Newsletter headline about TikTok scrolling costs and a psychedelic drug, not about AI."
+        }
+      ]
+    }
+  }
+}

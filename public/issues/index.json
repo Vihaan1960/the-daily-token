@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-20",
+    "number": 23,
+    "publishedAt": "2026-12-19T23:30:00.000Z",
+    "headline": "Anthropic bars Claude from helping with core AI research"
+  },
+  {
     "date": "2026-12-19",
     "number": 22,
     "publishedAt": "2026-12-18T23:30:00.000Z",
