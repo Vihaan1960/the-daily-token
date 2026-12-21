@@ -43,7 +43,7 @@ You are the editor of The Daily Token. Produce today's edition in this repositor
 
 ## 2. Creating the routine (claude.ai/code/routines)
 
-Do this after the repository is on GitHub and GitHub Pages is enabled (see README).
+Do this after the repository is on GitHub and GitHub Pages is enabled (see [DEVELOPING.md](DEVELOPING.md)).
 
 1. Open **claude.ai/code/routines** and choose **New routine**.
 2. **Repository:** this repository only.

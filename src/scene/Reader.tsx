@@ -292,21 +292,6 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   };
   useImperativeHandle(ref, () => ({ turn, cancel }));
 
-  // Test hook (scripts/drive): pose the current leaf at P without animating, or put it back.
-  useEffect(() => {
-    const node = el.current as (HTMLDivElement & { __pose?: (P: number, back?: boolean, forceGl?: boolean) => boolean; __p?: () => { leaf: number; p: number; index: number; gl: boolean } }) | null;
-    if (!node) return;
-    node.__p = () => ({ leaf: s.current.leaf, p: s.current.p, index: s.current.index, gl: glLeaf.current >= 0 });
-    node.__pose = (P, back = false, forceGl = false) => {
-      const k = back ? s.current.index - 1 : s.current.index;
-      if (k < 0) return false;
-      // forceGl: draw the bitmap even at rest (P = 0 is perfectly flat), to compare it with the live page
-      if (forceGl && usesGl(k)) drawGl(k, P);
-      else setP(k, P);
-      return usesGl(k);
-    };
-  });
-
   // Rest positions whenever the page changes: earlier leaves are turned (p = 1), the rest lie flat.
   useLayoutEffect(() => {
     for (const k of els.current.keys()) if (k !== s.current.leaf) setP(k, k < index ? 1 : 0);

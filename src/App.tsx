@@ -9,7 +9,6 @@ import { Desk } from './scene/Desk';
 import { Intro } from './scene/Intro';
 import { Proof } from './scene/Proof';
 import { Phone } from './scene/Phone';
-import { TurnProof } from './scene/TurnProof';
 
 interface Boot {
   status: 'loading' | 'ready' | 'error';
@@ -20,7 +19,7 @@ interface Boot {
 
 /** Phones, upright or on their side, and narrow windows: the paper without the desk. */
 const NARROW = '(max-width: 899px), (max-height: 520px) and (pointer: coarse)';
-const proofMatch = () => /#\/proof\/(\d|turn)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
+const proofMatch = () => /#\/proof\/(\d)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
 
 /** Older editions that were never filed go straight to the drawer, marked unread. */
 function autoArchive(entries: IndexEntry[]) {
@@ -82,7 +81,7 @@ export function App() {
     return (
       <>
         <InkDefs />
-        {assets && proofIssue && (proof[1] === 'turn' ? <TurnProof issue={proofIssue} /> : <Proof issue={proofIssue} index={Number(proof[1])} zoom={proof[2] ? Number(proof[2]) : 1} />)}
+        {assets && proofIssue && <Proof issue={proofIssue} index={Number(proof[1])} zoom={proof[2] ? Number(proof[2]) : 1} />}
       </>
     );
   }

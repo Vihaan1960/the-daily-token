@@ -20,9 +20,7 @@ let cssPromise: Promise<string> | null = null;
  * a script reading file:// stylesheets can reach the app's own @font-face files.
  */
 function collectCss(): Promise<string> {
-  // __rasterNoFonts: test hook (scripts/drive/raster-check.cjs, DT_BREAK) that reproduces the old missing-fonts bug
-  const noFonts = (window as unknown as { __rasterNoFonts?: boolean }).__rasterNoFonts;
-  cssPromise ??= import('./rasterFonts').then(({ fontCss }) => [noFonts ? '' : fontCss, baseCss, paperCss].join(String.fromCharCode(10)));
+  cssPromise ??= import('./rasterFonts').then(({ fontCss }) => [fontCss, baseCss, paperCss].join(String.fromCharCode(10)));
   return cssPromise;
 }
 

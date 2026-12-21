@@ -1,5 +1,5 @@
 # Publishes the site. A Claude scheduled task writes each edition and pushes it to main
-# (see TASK.md); this workflow only checks the editions and deploys. It never writes news,
+# (see docs/TASK.md); this workflow only checks the editions and deploys. It never writes news,
 # needs no API key, and if validation fails nothing is deployed: yesterday's site stays up.
 name: Publish edition
 

@@ -1,5 +1,5 @@
 /**
- * The Daily Token: specimen editions and source checks. (Real editions: see TASK.md —
+ * The Daily Token: specimen editions and source checks. (Real editions: see docs/TASK.md —
  * `npm run gather`, the editor writes editor/draft.json, then `npm run publish-draft`.)
  *
  *   npm run generate -- --mock                 a specimen edition for today (IST), no network
@@ -34,7 +34,7 @@ async function main() {
     return;
   }
 
-  fail('Real editions are written by the scheduled task (see TASK.md): npm run gather, write editor/draft.json, npm run publish-draft.\nFor a specimen, use: npm run generate -- --mock');
+  fail('Real editions are written by the scheduled task (see docs/TASK.md): npm run gather, write editor/draft.json, npm run publish-draft.\nFor a specimen, use: npm run generate -- --mock');
 }
 
 main().catch((err) => fail(`Generation failed.\n${err instanceof Error ? err.message : err}`));
