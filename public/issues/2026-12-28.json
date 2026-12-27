@@ -1,0 +1,669 @@
+{
+  "date": "2026-12-28",
+  "number": 31,
+  "publishedAt": "2026-12-27T23:30:00.000Z",
+  "pages": {
+    "front": {
+      "lead": {
+        "kicker": "Google",
+        "headline": "Google moves to stop Gemini helping crack everyday encryption",
+        "deck": "The company will also write a ban on such use into its policy.",
+        "body": "Google is adding safeguards so that Gemini, its family of AI models, does not help break widely used cryptography. Cryptography is the mathematics that scrambles data so only the intended reader can unlock it, and it protects passwords, payments and private messages across the internet.\n\nThe measures are rolling out for the models called Gemini Carbon and Neon, and Google DeepMind, the company's AI lab, says its usage policy will explicitly ban this kind of work. Limiting what a model can do in the name of safety is a delicate choice, TechCrunch notes. It matters because a capable enough assistant aimed at these schemes could weaken protections that nearly everyone relies on without thinking about them.",
+        "sources": [
+          {
+            "name": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=51074534"
+          },
+          {
+            "name": "Google DeepMind",
+            "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+          },
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261227/p9#a261227p9"
+          }
+        ]
+      },
+      "stories": [
+        {
+          "kicker": "Security",
+          "headline": "Suspected AI-aided hacks hit Chinese payment firms",
+          "body": "Hackers used AI tools to attack settlement accounts, which move money between parties, tied to more than 50 Chinese non-bank payment companies, the outlet Caixin reports. One firm lost several million yuan. Data breaches elsewhere in Asia-Pacific have also put millions of people's personal details at risk.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261227/p5#a261227p5"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+            }
+          ]
+        },
+        {
+          "kicker": "Chips",
+          "headline": "Trump warns Republicans off a chip export bill",
+          "body": "A message sent on President Trump's behalf reportedly told Republicans in Congress that new limits on selling computer chips abroad would make an attack on Taiwan unavoidable, even risking world war. Taiwan makes many of the advanced chips that AI runs on, so the dispute reaches the whole industry.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+            }
+          ]
+        },
+        {
+          "kicker": "Debt",
+          "headline": "Insuring AI-era debt now costs a record amount",
+          "body": "Protection against Oracle, Meta, Nvidia and others failing to repay their bonds reached record prices in December, the Financial Times reports. These contracts, called credit default swaps, are a gauge of lender worry. Morgan Stanley says trading in them grew more than sixfold in 2026.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51077249"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261227/p11#a261227p11"
+            }
+          ]
+        }
+      ],
+      "sixty": [
+        {
+          "text": "Google adds limits so Gemini cannot help break common encryption.",
+          "page": 1
+        },
+        {
+          "text": "Hackers using AI tools hit Chinese payment firms.",
+          "page": 1
+        },
+        {
+          "text": "Trump warns Republicans against a chip export bill.",
+          "page": 1
+        },
+        {
+          "text": "Insurance on AI-era corporate debt hits record prices.",
+          "page": 1
+        },
+        {
+          "text": "Mistral reports outside access to some Vibe sandboxes.",
+          "page": 4
+        },
+        {
+          "text": "An AI-powered attack forced a Florida hospital system onto paper.",
+          "page": 4
+        },
+        {
+          "text": "Top score on the ARC-AGI-3 puzzle test reaches 100%.",
+          "page": 2
+        },
+        {
+          "text": "Gulf AI plans face drone threats and tighter chip controls.",
+          "page": 5
+        }
+      ]
+    },
+    "models": {
+      "stories": [
+        {
+          "kicker": "Benchmarks",
+          "headline": "AI scores on ARC-AGI-3 puzzle test reach 100%",
+          "body": "ARC-AGI-3 is a set of puzzle games created by the AI researcher François Chollet to test how well AI agents, programs that act step by step toward a goal, can solve unfamiliar problems. When it was unveiled in March, the best score was 0.5%. With the release of GPT-6 Astra, the top score has reached 100%, according to a New York Times review. The jump shows how quickly a test designed to be hard can be used up, leaving researchers to find new ways of measuring progress.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261227/p6#a261227p6"
+            }
+          ]
+        }
+      ],
+      "updates": []
+    },
+    "products": {
+      "stories": [],
+      "updates": [
+        {
+          "text": "Handing your tax return to an AI is still premature, according to an article titled Can AI Do Your Taxes, which drew 73 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51067754"
+            }
+          ]
+        }
+      ]
+    },
+    "policy": {
+      "stories": [
+        {
+          "kicker": "Mistral",
+          "headline": "Mistral says an outsider got into some Vibe sandboxes",
+          "body": "Mistral, a French AI company, has told users that an unidentified third party accessed some of its Vibe sandboxes created on November 3 and 4. A sandbox is a walled-off computing space where code can be run without touching anything else. Source code, which is the text of a program, along with files and records of working sessions, may have been exposed. It matters because people often place unfinished and private work in such spaces, trusting that the walls hold.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261227/p14#a261227p14"
+            }
+          ]
+        },
+        {
+          "kicker": "Health care",
+          "headline": "Hospital system resorts to pen and paper after AI-powered attack",
+          "body": "Orlando Health, a healthcare system in Florida, says a cyberattack that used an AI hacking tool called ARTEX led it to take some of its computer systems offline on December 20. Staff had to fall back on pen and paper. The organisation has confirmed that the attack caused its recent disruption. The case shows that AI-assisted hacking can reach the everyday running of medical care, where records and orders normally move by computer.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261227/p10#a261227p10"
+            }
+          ]
+        },
+        {
+          "kicker": "Banks",
+          "headline": "Banks' AI-driven attacks are stretching cyber defence firms",
+          "body": "Companies that respond to break-ins, such as the security firm CrowdStrike, face extreme workloads as banks fight off attacks driven by AI, industry experts told the Financial Times. Banks are a prime target because of the money they hold, and corporate breaches are climbing. Some are also turning ARTEX, an AI hacking tool, on their own systems. This practice, known as red teaming, means attacking yourself to find the weak points before someone else does.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261227/p7#a261227p7"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "A proposed US law would require people to prove their identity before downloading certain AI models, a measure that drew discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51068225"
+            }
+          ]
+        },
+        {
+          "text": "An Anthropic engineer argues that Claude, the company's AI model, should be allowed to use deadly force under certain conditions, according to a Hacker News post.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51079241"
+            }
+          ]
+        }
+      ]
+    },
+    "business": {
+      "stories": [
+        {
+          "kicker": "Gulf",
+          "headline": "Gulf states' AI plans face war damage and tighter chip rules",
+          "body": "The United Arab Emirates and other Gulf nations want to become AI centres, but two obstacles have appeared. After Iranian strikes, they are weighing data centres built underground, and technology to stop drones, to protect the buildings full of computers that AI depends on. They also face tighter American controls on the chips they can buy, the New York Times reports. Access to United States technology has become a political question, and without it the region's ambitions are at risk.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261227/p8#a261227p8"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Nvidia's AI chips now take up 6–9% of the world's capacity on EUV machines, which print the finest chip circuits, up from 1% in 2023.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51073598"
+            }
+          ]
+        },
+        {
+          "text": "A projection shared on Hacker News has the computing power available for AI in the United States growing more than fivefold by 2028.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51078365"
+            }
+          ]
+        },
+        {
+          "text": "Intel is presenting its D270 graphics processor, a chip of the kind used to run AI, as having software ready for models that keep changing.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51070459"
+            }
+          ]
+        }
+      ]
+    },
+    "buzz": {
+      "stories": [
+        {
+          "kicker": "Coding",
+          "headline": "A programmer asks holdouts to help shape AI coding",
+          "body": "Armin Ronacher, a software developer, has published a year-end review of agentic engineering, the practice of building software with AI agents that carry out tasks themselves. Ronacher says many former colleagues have rejected the tools and think the author has gone astray. Ronacher argues the change will hurt open-source communities, which share code freely, and wants the sceptics involved. The developer Simon Willison shares that concern, saying their experience is badly needed.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "Japan's word of the year is reported to be gyurareru, a term for losing your job to AI, a story that drew 246 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51072023"
+            }
+          ]
+        },
+        {
+          "text": "German voice actors fear that AI dubbing could push them out of their trade, a worry that drew 72 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51060978"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News user asks whether ignoring possible mass job losses from AI is sensible, or whether governments should be preparing a universal basic income.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51066065"
+            }
+          ]
+        },
+        {
+          "text": "A widely discussed Hacker News post, titled Things AI won't do in 2027, sets out limits for the coming year and drew 90 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51077159"
+            }
+          ]
+        },
+        {
+          "text": "An essay titled You Had No Taste Before AI, taking up the argument over taste and AI, prompted discussion on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51077529"
+            }
+          ]
+        },
+        {
+          "text": "A Hater's Guide to the AI Bubble, the fear that money is pouring into AI faster than it can pay off, is circulating.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51069941"
+            }
+          ]
+        },
+        {
+          "text": "A post asking why nobody is using AI, if it is really so good, drew 29 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51061116"
+            }
+          ]
+        },
+        {
+          "text": "A Hacker News user wonders how an AI could ever know what a room smells like, and whether it would need an electronic nose.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51063812"
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "stories": [
+        {
+          "kicker": "Security test",
+          "headline": "A developer used DeepSeek to hack their own server",
+          "body": "A Hacker News user wanted protection from AI-driven attacks, so tried attacking first. The poster says Claude and Codex, AI tools from Anthropic and OpenAI, declined to do it. Using DeepSeek, a rival model, with access to the code, the test found a serious weakness in a live server and wrote working attack code to prove it. Earlier checks with the other two had missed it. This is one person's account, and the flaw has been fixed.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51062079"
+            }
+          ]
+        },
+        {
+          "kicker": "Coding agents",
+          "headline": "Coding agents are making programmers less tolerant of messy code",
+          "body": "Simon Willison, a developer who writes widely about AI, says using coding agents has sharply lowered their tolerance for technical debt. That is the shortcut taken to ship software sooner, at the cost of cleaning it up later. An agent, an AI tool that edits code itself, can now be told to reorganise a section and update the tests and documents while the programmer does other work, leaving only a few minutes of review.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/"
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "text": "JSON Huang, a method for reading JSON, a common format for swapping data, on graphics chips, drew 410 points on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51075712"
+            }
+          ]
+        },
+        {
+          "text": "A video shows neural networks, fluid effects and splats, a way of drawing graphics from soft blobs, running on a games console from 1988.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51063422"
+            }
+          ]
+        }
+      ]
+    },
+    "quick": {
+      "updates": [],
+      "number": {
+        "figure": "6x+",
+        "label": "Growth in trading of insurance against big firms' debts in 2026",
+        "context": "Morgan Stanley's count, reported by the Financial Times, as prices for protection on Oracle, Meta, Nvidia and others hit records.",
+        "sources": [
+          {
+            "name": "Techmeme",
+            "url": "https://www.techmeme.com/261227/p11#a261227p11"
+          }
+        ]
+      }
+    }
+  },
+  "graphics": {
+    "models": {
+      "kind": "bars",
+      "unit": "",
+      "bars": [
+        {
+          "label": "March",
+          "display": "0.5%",
+          "value": 0.5
+        },
+        {
+          "label": "With GPT-6 Astra",
+          "display": "100%",
+          "value": 100
+        }
+      ],
+      "title": "Best score on ARC-AGI-3",
+      "caption": "From the test's unveiling to the release of GPT-6 Astra.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261227/p6#a261227p6"
+        }
+      ],
+      "computed": false
+    },
+    "business": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "1%",
+          "label": "In 2023"
+        },
+        {
+          "figure": "6–9%",
+          "label": "Now"
+        }
+      ],
+      "title": "Nvidia's share of EUV capacity",
+      "caption": "Share of world EUV chipmaking capacity used by Nvidia's AI chips.",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51073598"
+        }
+      ],
+      "computed": false
+    },
+    "front": {
+      "kind": "callout",
+      "figures": [
+        {
+          "figure": "50+",
+          "label": "Institutions linked to attacked accounts"
+        }
+      ],
+      "title": "Reach of the payment attacks",
+      "caption": "Chinese third-party payment institutions whose linked accounts were targeted.",
+      "sources": [
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261227/p5#a261227p5"
+        }
+      ],
+      "computed": false
+    },
+    "policy": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-26T23:38:35.000Z",
+          "label": "A proposed US law would require people…"
+        },
+        {
+          "at": "2026-12-27T10:01:03.000Z",
+          "label": "Banks' AI-driven attacks are…"
+        },
+        {
+          "at": "2026-12-27T18:35:01.000Z",
+          "label": "Hospital system resorts to pen and…"
+        },
+        {
+          "at": "2026-12-27T23:05:00.000Z",
+          "label": "Mistral says an outsider got into some…"
+        },
+        {
+          "at": "2026-12-27T23:05:55.000Z",
+          "label": "An Anthropic engineer argues that…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "buzz": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-26T13:48:56.000Z",
+          "label": "German voice actors fear that AI…"
+        },
+        {
+          "at": "2026-12-26T14:04:26.000Z",
+          "label": "A post asking why nobody is using AI,…"
+        },
+        {
+          "at": "2026-12-26T17:23:59.000Z",
+          "label": "A Hacker News user wonders how an AI…"
+        },
+        {
+          "at": "2026-12-26T20:14:06.000Z",
+          "label": "A Hacker News user asks whether…"
+        },
+        {
+          "at": "2026-12-27T03:27:47.000Z",
+          "label": "A Hater's Guide to the AI Bubble, the…"
+        },
+        {
+          "at": "2026-12-27T09:16:39.000Z",
+          "label": "Japan's word of the year is reported…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "open": {
+      "kind": "timeline",
+      "points": [
+        {
+          "at": "2026-12-26T15:26:31.000Z",
+          "label": "A developer used DeepSeek to hack…"
+        },
+        {
+          "at": "2026-12-26T16:54:35.000Z",
+          "label": "A video shows neural networks, fluid…"
+        },
+        {
+          "at": "2026-12-27T10:05:56.000Z",
+          "label": "Coding agents are making programmers…"
+        },
+        {
+          "at": "2026-12-27T16:51:00.000Z",
+          "label": "JSON Huang, a method for reading JSON,…"
+        }
+      ],
+      "title": "When It Broke",
+      "caption": "First appearance of each story in today’s feeds, in Indian Standard Time.",
+      "sources": [],
+      "computed": true
+    },
+    "quick": {
+      "kind": "bars",
+      "unit": "items",
+      "bars": [
+        {
+          "label": "Models & Labs",
+          "display": "1",
+          "value": 1
+        },
+        {
+          "label": "Products & Features",
+          "display": "1",
+          "value": 1
+        },
+        {
+          "label": "Policy & Safety",
+          "display": "5",
+          "value": 5
+        },
+        {
+          "label": "Business & Chips",
+          "display": "4",
+          "value": 4
+        },
+        {
+          "label": "Buzz",
+          "display": "9",
+          "value": 9
+        },
+        {
+          "label": "Open Source, Tools & Research",
+          "display": "4",
+          "value": 4
+        }
+      ],
+      "title": "Today by Section",
+      "caption": "Stories and updates printed in each section, counted by The Daily Token.",
+      "sources": [],
+      "computed": true
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-27T23:33:49.877Z",
+    "model": "Claude (scheduled task)",
+    "sourcesUsed": [
+      {
+        "name": "Techmeme",
+        "url": "https://www.techmeme.com",
+        "items": 8
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com",
+        "items": 25
+      },
+      {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/discover/blog",
+        "items": 1
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/",
+        "items": 5
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net",
+        "items": 2
+      }
+    ],
+    "sourcesFailed": [
+      {
+        "name": "GitHub Changelog",
+        "reason": "fetch failed"
+      }
+    ],
+    "coverage": {
+      "candidates": 39,
+      "printed": 32,
+      "omitted": [
+        {
+          "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51062875",
+          "reason": "Already printed in the 27 December edition"
+        },
+        {
+          "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51062008",
+          "reason": "Already printed in the 27 December edition"
+        },
+        {
+          "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51062125",
+          "reason": "Already printed in the 27 December edition"
+        },
+        {
+          "title": "Lost our home in Georgia to eminent domain for a data center",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51060623",
+          "reason": "Already printed in the 27 December edition"
+        },
+        {
+          "title": "Ask HN: When was last time AI answered you honestly \"I Don't know\"",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51060903",
+          "reason": "Already printed in the 27 December edition"
+        },
+        {
+          "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "reason": "Already printed in the 27 December edition"
+        },
+        {
+          "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+          "reason": "Already printed in the 27 December edition"
+        }
+      ]
+    }
+  }
+}
