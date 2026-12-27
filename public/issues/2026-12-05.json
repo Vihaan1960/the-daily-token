@@ -171,6 +171,116 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Gemini 4 Live launches, answering three times faster",
+          "text": "Google released Gemini 4 Live, its latest voice model, saying it responds three times faster than the previous generation.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50732125"
+            },
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-03"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "MedGemma 2 brings open model to health developers",
+          "text": "MedGemma 2 is built on Gemma 4 and ships in 26B mixture-of-experts and E4B sizes. It adds native medical tool calling and grounding for developers building clinical tools.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261203/p53#a261203p53"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "OpenAI economic researchers published a study of how business use of frontier reasoning models is growing across roles and capabilities.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "text": "CellGemma is a new model for predicting cell responses, meant to help accelerate cancer research.",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "headline": "Amazon releases Ergo, its first open-weight model",
+          "text": "AWS has released Ergo, the first open-weight model it built in-house, pitched as a US-made option that keeps enterprise prompts and data away from proprietary model makers.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261201/p38#a261201p38"
+            }
+          ],
+          "date": "2026-12-02"
+        },
+        {
+          "headline": "GPT-6 Astra models solve hardened cyber range unaided",
+          "text": "The UK's AI Security Institute reports that GPT-6 Astra and GPT-6.2 Astra autonomously solved its Zero Energy cyber range, a hardened network simulation with no deliberately planted attack paths.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261201/p37#a261201p37"
+            }
+          ],
+          "date": "2026-12-02"
+        },
+        {
+          "text": "Olmicro, a family of small, efficient hybrid models, was released in the open on Hugging Face.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/olmicro"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "DeepMind credits self-improvement research for its recent leap",
+          "text": "Google DeepMind senior vice president Koray Kavukcuoglu told the Financial Times that advances in recursive self-improvement drove the lab's recent jump in capability.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p2#a261129p2"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Sakana AI casts homegrown models as industrial strategy",
+          "text": "Sakana AI's chief executive says the company's domestic models are about more than Japan's national security. The aim, he says, is to strengthen Japan's industrial competitiveness.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
+            }
+          ],
+          "date": "2026-11-29"
+        }
       ]
     },
     "products": {
@@ -247,6 +357,75 @@
               "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Dots agent arrives for ChatGPT Plus subscribers",
+          "text": "OpenAI is rolling its Dots agent out to ChatGPT Plus. The ChatGPT mobile app also gets a redesign, including a dedicated tab for Dots.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "Claude can now run inside customers' own data centers",
+          "text": "AWS and Anthropic announced at re:Invent that enterprises can run Claude on their own premises for the first time, through AWS's AI Factories infrastructure and Bedrock.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261202/p26#a261202p26"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "headline": "Meta's Muse Charm goes on sale at $299",
+          "text": "Meta priced its Muse Charm AI gadget, a small device with a screen, at $299 and opened orders through the Muse AI agent.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/"
+            }
+          ],
+          "date": "2026-12-02"
+        },
+        {
+          "headline": "Amazon launches AI office apps to rival Microsoft and Google",
+          "text": "Amazon introduced Quick Docs, Quick Sheets and Quick Slides, AI-native tools for documents, spreadsheets and slideshows.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "OpenAI study shows how many people ask ChatGPT for life advice",
+          "text": "An internal OpenAI document reported by the New York Times found that about 15% of ChatGPT chats seek life advice, and roughly half of those concern interpersonal challenges.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p12#a261129p12"
+            }
+          ],
+          "date": "2026-11-30"
         }
       ]
     },
@@ -430,6 +609,85 @@
               "url": "https://news.ycombinator.com/item?id=50749819"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Nvidia and SpaceX to put datacenters in orbit",
+          "text": "Nvidia is partnering with SpaceX to launch datacenters into space.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50730556"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "OpenAI keeps Cursor after new SpaceX deal",
+          "text": "OpenAI reversed its plan to cut off Cursor following a new deal with SpaceX, despite the rocky history between the companies' leaders.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "Meta nears huge chip-rental deals with Google-linked suppliers",
+          "text": "Bloomberg reports Meta is close to deals, each potentially worth tens of billions, to lease about 375MW of TPUs from Crux AI, a Google-Blackstone venture, and to buy Google Cloud capacity.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261202/p35#a261202p35"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "headline": "OpenAI on track to burn $45B in cash this year",
+          "text": "The Information reports OpenAI expects to burn $45 billion this year, about 80% above projections, and $40 billion in 2027. It expects $35 billion of 2026 revenue, 16% above projections.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261201/p40#a261201p40"
+            }
+          ],
+          "date": "2026-12-02"
+        },
+        {
+          "headline": "CPU startup Nuvacore reaches $2.2B valuation",
+          "text": "The eight-month-old startup raised a $200 million Series A led by Coatue, a round that values the company at $2.2B. It builds next-generation CPUs.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Nvidia asks neoclouds to name their customers before it ships chips",
+          "text": "Nvidia is asking neocloud providers for lists of their customers and each one's capacity needs before allocating chips, The Information reports, and can pull chips if a data center runs late.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p11#a261129p11"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Robotics startup Embo emerges from stealth with $110M seed",
+          "text": "Embo, which is building world models for robotics trained on large volumes of internet video, raised a $110M seed round led by a16z.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p1#a261128p1"
+            }
+          ],
+          "date": "2026-11-29"
         }
       ]
     },
@@ -837,7 +1095,149 @@
             "url": "https://www.techmeme.com/261204/p36#a261204p36"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "VAKRA findings inform how the CUGA agent harness is configured.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "EmbodiVerse benchmarks physical intelligence across a wider range of robot bodies.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.04362"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "DiffusionPOND applies online reinforcement learning to few-step diffusion models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.03900"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "Freehand argues agent harnesses are now subject to the bitter lesson, with general methods outgrowing built-in knowledge.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02442"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "text": "EvalOpt proposes evaluators that evolve with human feedback for open-ended tasks.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02431"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "text": "Sage-Med-Harness scales medical agents with a co-evolving set of components.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02356"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "text": "Import AI 483 covers Google's self-healing datacenter and autonomous electrical engineering.",
+          "sources": [
+            {
+              "name": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing"
+            }
+          ],
+          "date": "2026-12-02"
+        },
+        {
+          "text": "A Squashfs change set targets AI-style issues in kernel code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50713966"
+            }
+          ],
+          "date": "2026-12-02"
+        },
+        {
+          "text": "Caelus Space uses AI and satellite imagery to detect tiny structural shifts in buildings and bridges.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "text": "Granite Docling V2 offers compact vision-language models for converting documents end to end.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "text": "Pippin, a free end-to-end encrypted service, lets users message their AI agents from any device via a QR code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50680411"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "Simon Willison argues code-driven illustrations from recent LLMs are more useful than output from dedicated image models.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "A Hacker News post claims GPT 6.2 Astra solved a historical mystery; it drew 167 points but almost no discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50667744"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Samsung is testing Recompose, which may let users change the angle of photos already taken, per code in the One UI 9.5 beta.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera"
+            }
+          ],
+          "date": "2026-11-29"
+        }
+      ]
     }
   },
   "graphics": {

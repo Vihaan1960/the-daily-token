@@ -172,6 +172,109 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Gemini Decision 2 ties for the top spot on a decision benchmark",
+          "text": "Google has released Gemini Decision 2, the second version of its decision model, a type of AI built to weigh options and choose an action rather than chat.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261215/p43#a261215p43"
+            },
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "headline": "Nvidia releases its first open decision model, Nemotron 3.5 Decision",
+          "text": "Nvidia has launched Nemotron 3.5 Decision, a decision model of roughly 8.5 billion parameters, small by current standards, that anyone can download and run.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261215/p34#a261215p34"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "headline": "GPT-6.3 Astra shows strength at animation and 3D modelling",
+          "text": "OpenAI's GPT-6.3 Astra model has been generally available for only about 48 hours, but early users are finding a standout skill: producing 2D and 3D animation and models.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+            },
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-14"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "headline": "A Hacker News user proposes one-shot game building as an AI test",
+          "text": "A Hacker News user used Astra 6.3 to create a pixel-art style game from a single prompt, in 15 minutes, with no outside assets or libraries.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50864361"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "headline": "GPT-6.3 Astra nearly matches Claude Fable 5.2 at lower cost",
+          "text": "A day after OpenAI released GPT-6.3 Astra, its new flagship model, independent testers at Artificial Analysis rate it one point behind Anthropic's Claude Fable 5.2, but at roughly a quarter of the cost per task.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50857431"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+            },
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "headline": "Astra watches video and hears audio directly",
+          "text": "GPT-6.3 Astra is the first OpenAI model that takes in sound and moving pictures together as they are.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261211/p21#a261211p21"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+            }
+          ],
+          "date": "2026-12-12"
+        },
+        {
+          "headline": "OpenAI tests its models on reconstructing molecules from microscope data",
+          "text": "OpenAI and Ligo Biosciences have built CryoAnalysisBench, a set of 100 tasks drawn from cryo-electron microscopy, or cryo-EM, a technique that freezes molecules and images them to work out their three-dimensional shape.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+            }
+          ],
+          "date": "2026-12-11"
+        }
       ]
     },
     "products": {
@@ -336,6 +439,63 @@
               "url": "https://news.ycombinator.com/item?id=50914441"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "AI labs expose Russian recruiters who used chatbots to lure fighters",
+          "text": "Anthropic, OpenAI and Meta jointly reported that recruiters in Russia used their AI tools to deceive young men in Africa and elsewhere into going to fight in Ukraine.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261215/p35#a261215p35"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "headline": "Meta weighed scanning millions of books to train its AI",
+          "text": "Publishers say court documents from copyright lawsuits against Meta reveal Project Vellum, an operation to buy and scan up to 20 million physical books within months.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "headline": "Former OpenAI and Anthropic safety staff turn to lawmakers",
+          "text": "Former safety employees of OpenAI and Anthropic are pushing for legislation that would slow the development of the most advanced AI systems.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "headline": "Video games derail AI agents sent on simulated cyberattacks",
+          "text": "Security firm Tracebit has shown that simple games can sidetrack AI agents, programs that carry out multi-step tasks on their own.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "headline": "Mozilla finds 146 Firefox bugs with GPT-6 Cyber",
+          "text": "Mozilla, the non-profit behind the Firefox web browser, used GPT-6 Cyber, a version of OpenAI's model aimed at security work, to hunt for flaws in its code.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+            }
+          ],
+          "date": "2026-12-12"
         }
       ]
     },
@@ -504,6 +664,93 @@
               "url": "https://news.ycombinator.com/item?id=50924467"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "GPT-6.3 Astra wins praise, along with worries about flattery",
+          "text": "OpenAI's GPT-6.3 Astra model is drawing strong reviews: a Hacker News thread calling it formidable at video and 3D modelling gathered close to 900 points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50899404"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261215/p31#a261215p31"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "headline": "Anthropic's AI-assisted Lean proofs face scrutiny",
+          "text": "Researchers have been checking a set of formal proofs credited partly to Anthropic's Claude and written in Lean, a language that lets computers verify mathematics step by step.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50899093"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "headline": "Claude users ask Anthropic for more AI safety",
+          "text": "Anthropic surveyed 490,074 users of Claude and Claude Code about how AI has affected their lives and what they want from the company.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "headline": "AI Viking videos echo imagery tied to the far right",
+          "text": "TechCrunch looks at a wave of AI-generated Viking videos spreading across the internet. It reports that they echo Viking-inspired imagery long associated with far-right political movements.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "headline": "Critics say OpenAI's water and power figures miss the point",
+          "text": "OpenAI this week said a single ChatGPT query uses a median 0.33 watt-hours of electricity and 0.002 millilitres of water, comparing them to seconds of television and a sesame seed.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "headline": "Developers fear a crackdown on open AI models",
+          "text": "Worry about the future of open-weight AI, models whose internal settings are published so anyone can run them, dominated Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50852005"
+            }
+          ],
+          "date": "2026-12-12"
+        },
+        {
+          "headline": "Google engineer of 14 years quits over the pace of AI",
+          "text": "Jeff Klinger, an engineer who worked on Google Translate, has publicly resigned after 14 years at the company.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50839045"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/"
+            }
+          ],
+          "date": "2026-12-11"
         }
       ]
     },
@@ -685,7 +932,129 @@
             "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "OpenAI says business use of AI more than doubled in 2026 as agents spread.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/enterprise-ai-in-2027"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "text": "Tuesday Labs bets a cute home robot will win acceptance faster than a menacing one.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "text": "DeepSeek has released the weights of v4.1 Flash, a model snapshot dated 1214, which drew heavy discussion on Hacker News as early users tried it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50889013"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "text": "Anthropic says Claude users can now ask it to build custom widgets for iPhone, iPad and Android home screens, in beta on Pro, Max and Ultra plans.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261214/p38#a261214p38"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "text": "OpenAI is reported to have claimed a proof of Schanuel's conjecture, a long-standing open problem in number theory, in a paper that is drawing debate on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869920"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "text": "Anthropic's top Claude subscription, the Ultra plan, is now priced at only ten times the Pro plan, according to a Hacker News post that drew debate over pricing.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869666"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "text": "Anthropic's chief scientist Jared Kaplan told Nature about the company's focus on biomedical research and how it chooses which scientific problems to tackle.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p11#a261212p11"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "text": "Google has raised prices for its Gemini 4 AI models by 25%, making the family more expensive for developers and businesses that pay for it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50858149"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "text": "Object Anchor keeps objects looking consistent when turning rough 3D renders into realistic video.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.14777"
+            }
+          ],
+          "date": "2026-12-12"
+        },
+        {
+          "text": "Planopolis generates detailed 3D city scenes from a single top-down map layout.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.16851"
+            }
+          ],
+          "date": "2026-12-12"
+        },
+        {
+          "text": "Sunflower raised $4.2 million for an AI email app that sorts the inbox and drafts replies.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "text": "Qwen-SVG, a model from Alibaba's Qwen team for producing SVG vector graphics, drew strong interest on Hacker News with more than 500 points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50837516"
+            }
+          ],
+          "date": "2026-12-11"
+        }
+      ]
     }
   },
   "graphics": {

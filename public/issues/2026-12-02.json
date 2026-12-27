@@ -172,6 +172,60 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "text": "Olmicro, a family of small, efficient hybrid models, was released in the open on Hugging Face.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/olmicro"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "DeepMind credits self-improvement research for its recent leap",
+          "text": "Google DeepMind senior vice president Koray Kavukcuoglu told the Financial Times that advances in recursive self-improvement drove the lab's recent jump in capability.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p2#a261129p2"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Sakana AI casts homegrown models as industrial strategy",
+          "text": "Sakana AI's chief executive says the company's domestic models are about more than Japan's national security. The aim, he says, is to strengthen Japan's industrial competitiveness.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "A Hacker News post reports that GPT 6.2 Astra solved a historical mystery; the thread has drawn little discussion so far.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50667744"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "AI agents now control part of the compute DeepMind uses for Gemini experiments, according to a Hacker News report.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50661218"
+            }
+          ],
+          "date": "2026-11-28"
+        }
       ]
     },
     "products": {
@@ -283,6 +337,96 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Amazon launches AI office apps to rival Microsoft and Google",
+          "text": "Amazon introduced Quick Docs, Quick Sheets and Quick Slides, AI-native tools for documents, spreadsheets and slideshows.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Cursor desktop app becomes Grok Build under SpaceXSI",
+          "text": "SpaceXSI renamed the Cursor desktop app as Grok Build, and its terminal interface becomes a companion. The combined product uses Cursor's agent harness and works with third-party models.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261130/p42#a261130p42"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "OpenAI study shows how many people ask ChatGPT for life advice",
+          "text": "An internal OpenAI document reported by the New York Times found that about 15% of ChatGPT chats seek life advice, and roughly half of those concern interpersonal challenges.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p12#a261129p12"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Google Antigravity custom agents burn quota four times faster",
+          "text": "Developers found that using a custom agent through Antigravity's ACP consumes 4x the quota per token. The finding drew hundreds of comments from users questioning the tool's pricing.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50686688"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "Samsung is testing Recompose, which may let users change the angle of photos already taken, per code in the One UI 9.5 beta.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Google is adding official Google AI plan support to the Pi coding agent.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50675069"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "The Verge tried Android's do-it-yourself widgets, building a bus-arrival widget through AI-assisted coding.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "The Rundown AI points to Nod, a personal agent from n8n that takes on jobs for the user.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/ai-takes-a-swing-at-physics-biggest-puzzle"
+            }
+          ],
+          "date": "2026-11-28"
+        }
       ]
     },
     "policy": {
@@ -341,6 +485,130 @@
               "url": "https://news.ycombinator.com/item?id=50712458"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Nvidia tightens chip controls as smuggling cases mount",
+          "text": "Nvidia says it will strengthen compliance, training and tracking to keep banned countries from its top chips.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50690625"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Gemini-linked Google account bans draw scrutiny",
+          "text": "Users report Google accounts banned over Gemini usage, and a leaked Gemini API key is said to risk suspension of an entire account.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50687973"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "text": "Authors allege Nvidia seeded pirated books and shared them with Adobe.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50689389"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Malicious GGUF models on Hugging Face hit 2400 victims",
+          "text": "Model files in the GGUF format carrying hidden malware were downloaded from Hugging Face by about 2400 victims.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50676752"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "DeepSeek's V4 Pro gets an outside safety check",
+          "text": "DeepSeek commissioned Chinese safety consultancy Concordia AI to evaluate its flagship V4 Pro, which found only limited ability to self-replicate or deceive its creators.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p5#a261129p5"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "Putin urged AI use across Russia's economy, though labour shortages and war hold back its ambitions.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p7#a261129p7"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "The FCC approved SpaceX data centers in space, and astronomers are dismayed.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50677340"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Analysis argues the MATCH Act could backfire by barring ASML from servicing its roughly 350 immersion scanners in China.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261127/p16#a261127p16"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Experts warn AI labs are sitting on bombshell revelations, per a brief Hacker News item.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50675303"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "A woman was reportedly evicted after a landlord's AI assistant told her she could delay rent.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50673521"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "Mathematicians fear AI is close to making online security useless, according to a report shared on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50665488"
+            }
+          ],
+          "date": "2026-11-28"
         }
       ]
     },
@@ -441,6 +709,88 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "CPU startup Nuvacore reaches $2.2B valuation",
+          "text": "The eight-month-old startup raised a $200 million Series A led by Coatue, a round that values the company at $2.2B. It builds next-generation CPUs.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Blackstone-backed Crux AI seeks larger loan",
+          "text": "Crux AI, a neocloud backed by Blackstone and Alphabet that buys chips to lease compute, has asked banks to raise an existing $22B loan to as much as $29B, according to Bloomberg sources.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261130/p44#a261130p44"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Nvidia asks neoclouds to name their customers before it ships chips",
+          "text": "Nvidia is asking neocloud providers for lists of their customers and each one's capacity needs before allocating chips, The Information reports, and can pull chips if a data center runs late.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p11#a261129p11"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Indian app builder Rocket shuts down",
+          "text": "Rocket, an Indian rival to Lovable and Replit backed by Accel and Salesforce Ventures, is closing. It says investors cancelled a planned funding round, leaving it only months of runway.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Robotics startup Embo emerges from stealth with $110M seed",
+          "text": "Embo, which is building world models for robotics trained on large volumes of internet video, raised a $110M seed round led by a16z.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p1#a261128p1"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "headline": "AI data center boom squeezes US defense manufacturers",
+          "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power and factory space as AI data centers absorb resources, the Financial Times reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p7#a261128p7"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "The Wall Street Journal profiles Jensen Huang as he returns as Nvidia's CEO; Sarah Guo argues the move was right.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p4#a261128p4"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50659532"
+            }
+          ],
+          "date": "2026-11-28"
+        }
       ]
     },
     "buzz": {
@@ -522,6 +872,136 @@
               "url": "https://www.therundown.ai/articles/this-robot-is-wired-to-living-human-brain-cells"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Amateur and Claude report a dwarf planet candidate",
+          "text": "An amateur astronomer says Claude helped them find a dwarf planet candidate, a story that drew 514 points and 188 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50693649"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "text": "A hedge fund manager secretly recorded his dates using AI, TechCrunch reports.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "text": "A project asks the crowd to direct AI agents at the P versus NP problem.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50687817"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Anthropic rejects claims that Claude sabotages work",
+          "text": "Anthropic denied accusations that Claude is trained to sabotage certain kinds of work.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50685907"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Aschenbrenner's leaked investor letter divides tech",
+          "text": "Leopold Aschenbrenner's third-quarter letter to investors leaked on X and spread quickly.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261129/p10#a261129p10"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "Study asks whether task framing changes Claude Code's behaviour",
+          "text": "A preliminary study testing whether the way a task is framed changes how Claude Code works drew nearly a thousand points on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50676390"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "Michael Nielsen took down his book on neural networks, prompting 479 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50670757"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "A Hacker News thread asks who will buy things if AI takes every job.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50679023"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Researchers Ege Erdil and Daniel Kokotajlo discuss the odds of an intelligence explosion before 2029 on the Dwarkesh Podcast.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261127/p13#a261127p13"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "A widely read essay titled I'm Scared of AI drew over 240 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50669561"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "Hacker News is debating what Claude's fursona would be, in a thread of light and odd questions.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50662933"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A post saying AI made self-hosting fun again was the day's most-upvoted Hacker News item.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50660180"
+            }
+          ],
+          "date": "2026-11-28"
         }
       ]
     },
@@ -619,6 +1099,130 @@
               "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "text": "Import AI covers Huawei kernel benchmarks, drone detection and a national lab's science benchmark.",
+          "sources": [
+            {
+              "name": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "text": "Hugging Face published a post on AutoFA, aimed at targeted AI improvement.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/nvidia/autofa"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "text": "Hugging Face published a post on edge AI.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland"
+            }
+          ],
+          "date": "2026-12-01"
+        },
+        {
+          "headline": "Study finds AI judges men more harshly",
+          "text": "New research on gender bias reports that AI systems judge men more harshly than women. It adds a less expected direction to the debate over bias in models.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50686815"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "headline": "AI-designed USB-C LTE modem is built and makes calls",
+          "text": "A USB-C LTE modem designed with AI has been built and can place calls. It is a working example of AI moving from code into hardware design.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50677822"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "WebBrain, an open-source browser agent for local models running on Ollama and llama.cpp, was released.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50684551"
+            }
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "text": "Hugging Face shows LTX-2.5 video generation running on Trainium3.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/video-trainium3"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Hugging Face introduces a llama.cpp benchmark dashboard for AMD Ryzen and Radeon hardware.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Hugging Face covers Nemotron 3.5 Parse with open data, fine-tuning and faster inference.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Stable Gated DeltaNet-2 is a paper on reducing recurrent-state instability in linear-attention models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34051"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "OS-Omni is a new benchmark for computer-using agents on long workflows across web, mobile and desktop.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34232"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A paper argues coding agents reason about visual tasks better than video-generation models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34813"
+            }
+          ],
+          "date": "2026-11-28"
         }
       ]
     },

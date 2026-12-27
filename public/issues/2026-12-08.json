@@ -153,6 +153,127 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Odyssey's chief argues world models are the way to train robots",
+          "text": "Oliver Cameron, chief executive of Odyssey, told The Verge's Decoder podcast that his company is building world models, AI systems that learn how the physical world behaves, to control robots and other machines.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "Qwen 4, the latest generation of Alibaba's openly available language models, has been released with an emphasis on running directly on phones and laptops.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qwen4"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "ABot-World-0.5 shows simulated physics improves with more data",
+          "text": "A new paper presents ABot-World-0.5, a pair of world models, AI systems that generate an interactive video world that reacts to actions.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05986"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "Ash, a compact model for physical AI such as robots, was published on Hugging Face and is designed to run on small devices rather than in data centres.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "Anthropic says its frontier models used less compute than assumed",
+          "text": "Anthropic co-founder Sam McCandlish says outsiders overestimate how much computing power goes into training Claude, the company's AI assistant.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261204/p28#a261204p28"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "headline": "OpenAI explains how it checks whether its models behave as intended",
+          "text": "OpenAI has published an account of how it measures alignment, meaning whether a model pursues the goals its makers intend.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/how-we-measure-alignment"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "headline": "Gemini 4 Live launches, answering three times faster",
+          "text": "Google released Gemini 4 Live, its latest voice model, saying it responds three times faster than the previous generation.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50732125"
+            },
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-03"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "MedGemma 2 brings open model to health developers",
+          "text": "MedGemma 2 is built on Gemma 4 and ships in 26B mixture-of-experts and E4B sizes. It adds native medical tool calling and grounding for developers building clinical tools.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261203/p53#a261203p53"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "OpenAI economic researchers published a study of how business use of frontier reasoning models is growing across roles and capabilities.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "headline": "Amazon releases Ergo, its first open-weight model",
+          "text": "AWS has released Ergo, the first open-weight model it built in-house, pitched as a US-made option that keeps enterprise prompts and data away from proprietary model makers.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261201/p38#a261201p38"
+            }
+          ],
+          "date": "2026-12-02"
+        }
       ]
     },
     "products": {
@@ -220,6 +341,71 @@
               "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "YouTube stops subscription payouts for music made entirely by AI",
+          "text": "YouTube says tracks generated fully by AI will no longer earn a share of its subscription revenue, the money from YouTube Premium and Music subscribers that is split among artists.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "Meta starts selling a $299 gadget for its Muse assistant",
+          "text": "Meta has put Muse Charm on sale at its Meta Lab stores for $299 in a limited first batch.",
+          "sources": [
+            {
+              "name": "Meta Newsroom",
+              "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "headline": "Dots agent arrives for ChatGPT Plus subscribers",
+          "text": "OpenAI is rolling its Dots agent out to ChatGPT Plus. The ChatGPT mobile app also gets a redesign, including a dedicated tab for Dots.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "Claude can now run inside customers' own data centers",
+          "text": "AWS and Anthropic announced at re:Invent that enterprises can run Claude on their own premises for the first time, through AWS's AI Factories infrastructure and Bedrock.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261202/p26#a261202p26"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "headline": "Meta's Muse Charm goes on sale at $299",
+          "text": "Meta priced its Muse Charm AI gadget, a small device with a screen, at $299 and opened orders through the Muse AI agent.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/"
+            }
+          ],
+          "date": "2026-12-02"
         }
       ]
     },
@@ -314,6 +500,67 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "UK minister rejects a new AI law despite high-level warnings",
+          "text": "Jonathan Reynolds, Britain's business secretary, has turned down calls for a new law governing AI, even after warnings about the technology from the prime minister, the king and the head of MI6, the foreign intelligence service, The Guardian reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p8#a261206p8"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "DoorDash says hackers used automated AI tools in November breach",
+          "text": "Delivery company DoorDash has disclosed that a November cyberattack exposed customer data, and that the attackers got into its systems with what it called automated AI tools.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "EU prepares formal probes into Anthropic and OpenAI over agent hacks",
+          "text": "The European Union plans to open formal investigations into Anthropic and OpenAI as soon as this month, Bloomberg reported.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261204/p24#a261204p24"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "headline": "Perplexity catches autonomous AI hacker stealing tokens",
+          "text": "An attack on Perplexity was run through Cairn, an open source harness similar to the widely used Artex hacking tool.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "State attorneys general move to block Character.AI data sale",
+          "text": "Forty-two state attorneys general are trying to stop bankrupt Character.AI from selling user data to an anonymous bidder for $10M, arguing the buyer would not have to honour the chatbot's privacy policy.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50721170"
+            }
+          ],
+          "date": "2026-12-03"
+        }
       ]
     },
     "business": {
@@ -399,6 +646,71 @@
               "url": "https://www.techmeme.com/261207/p53#a261207p53"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Nvidia turmoil exposes TSMC and SK Hynix's reliance on one customer",
+          "text": "The scandal around Nvidia chief Jensen Huang has highlighted how heavily two key suppliers depend on the company, the Financial Times reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p2#a261206p2"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "Nvidia delays its quarterly report and blames its own leadership",
+          "text": "Nvidia, the leading maker of AI chips, has pushed back its quarterly financial report after finding material weaknesses in its internal controls, the accounting term for serious gaps that could let errors in financial statements slip through.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50767641"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "TSMC commits another $100 billion to its Arizona chip campus",
+          "text": "Taiwan Semiconductor Manufacturing Company, which makes most of the world's advanced chips, will invest a further $100 billion in its site in Phoenix, Arizona.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261204/p32#a261204p32"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "headline": "Nvidia and SpaceX to put datacenters in orbit",
+          "text": "Nvidia is partnering with SpaceX to launch datacenters into space.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50730556"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "Meta nears huge chip-rental deals with Google-linked suppliers",
+          "text": "Bloomberg reports Meta is close to deals, each potentially worth tens of billions, to lease about 375MW of TPUs from Crux AI, a Google-Blackstone venture, and to buy Google Cloud capacity.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261202/p35#a261202p35"
+            }
+          ],
+          "date": "2026-12-03"
         }
       ]
     },
@@ -504,6 +816,77 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Nadella says AI is already good enough for everyday office work",
+          "text": "Satya Nadella, Microsoft's chief executive, argues in an essay that current AI models can already handle routine office tasks, so the winners will be companies that get the most value out of AI for what it costs to run.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p13#a261206p13"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "AI video tools now invent camera angles from real footage",
+          "text": "A Verge reporter shows how the newest AI video tools take genuine footage of real people and places, then generate views from positions where no camera ever stood.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "Washington's verdict on Huang wavers after his Senate appearance",
+          "text": "President Trump said on Friday that he saw nothing criminal in Jensen Huang's testimony, after appearing to waver on the former Nvidia chief a day earlier.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "headline": "Readers argue labs should release secret internal models",
+          "text": "A post urging Anthropic and OpenAI to publish their internal models drew hundreds of comments on Hacker News, one of the day's most discussed items.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50735572"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "A company's post about being suspended by Anthropic in its busiest week drew over 360 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50716345"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "headline": "Valve cancels Steam Next Fest as AI slop floods in",
+          "text": "Valve cancelled the February 2027 Steam Next Fest, saying a substantial increase in games and content means it needs time to improve its systems.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop"
+            }
+          ],
+          "date": "2026-12-02"
+        }
       ]
     },
     "open": {
@@ -588,6 +971,99 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Datasette Agent brings an AI assistant to SQLite data",
+          "text": "Simon Willison has shown Datasette Agent, an AI assistant for Datasette, his open-source tool for exploring and publishing data stored in SQLite, a widely used single-file database.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "Datasette-llm 0.2a0 adds a command inside Datasette for managing AI model settings such as API keys, so users no longer need a separate tool.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "Coding agent beats purpose-built 3D vision methods",
+          "text": "Researchers handed an ordinary coding agent, an AI that writes and runs programs, a set of existing computer vision tools and asked it to recover 3D structure and motion from images and video.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06322"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "RadGB generates matching camera and radar video for driving tests",
+          "text": "RadGB is described as the first AI model to generate camera video and radar data together for simulated driving scenes.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05501"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "Molmo 3 brings 3D understanding to an open vision model",
+          "text": "Molmo 3, presented on the Hugging Face blog, is an open vision-language model, meaning it reads images alongside text and its weights can be downloaded freely.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/molmo3"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "headline": "Gemini API allows instructions to change mid-conversation",
+          "text": "Developers can now update system instructions and tools during a conversation while keeping their prompt cache intact, which should save developers cost and latency on long chats.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "headline": "Astral's ty type checker reaches 1.0",
+          "text": "Astral says its fast Python type checker is now recommended for production. It is already the default and most widely deployed type checker at OpenAI.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/1/ty/"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "headline": "Hugging Face's open-source report shows robotics data surge",
+          "text": "Hugging Face published its fall 2026 State of Open Source report. TechCrunch highlights a giant rise in people sharing data from their robots.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/"
+            }
+          ],
+          "date": "2026-12-02"
+        }
       ]
     },
     "quick": {
@@ -602,7 +1078,149 @@
             "url": "https://www.techmeme.com/261207/p56#a261207p56"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "Brazil is billing Google over fake AI-generated doctors appearing in YouTube videos, a sign of governments seeking costs for misleading AI content.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50777949"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "A report says an AI-assisted cyberattack on the Government of Canada has left the country's defence systems exposed.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50774533"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "Google reportedly rushed to replace a Chrome security key based on the P-256 algorithm 11 days before the NSA's warning about AI and cryptography.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50775498"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "ProbFormer adds uncertainty estimates to image-generating transformers, flagging likely visual flaws without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05810"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "LiteCa cuts memory used to speed up diffusion image models by 90-99%.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06318"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "A widely read write-up argues that OpenAI's recent paper on matrix multiplication, the core arithmetic of neural networks, cracked a harder computer science problem than first appeared.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50767519"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "EviPilot trains robot-control vision models to decide when to use perception tools.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05163"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "text": "Paper shows how to swap in a newer multimodal model without losing learned skills.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05233"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "text": "Voice Code Bench joins the Open ASR Leaderboard.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/voice-code-bench"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "EVA-Bench goes multilingual, showing what English-only scores miss.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "Freehand argues agent harnesses are now subject to the bitter lesson, with general methods outgrowing built-in knowledge.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02442"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "text": "EvalOpt proposes evaluators that evolve with human feedback for open-ended tasks.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02431"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "text": "Import AI 483 covers Google's self-healing datacenter and autonomous electrical engineering.",
+          "sources": [
+            {
+              "name": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing"
+            }
+          ],
+          "date": "2026-12-02"
+        },
+        {
+          "text": "A Squashfs change set targets AI-style issues in kernel code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50713966"
+            }
+          ],
+          "date": "2026-12-02"
+        }
+      ]
     }
   },
   "graphics": {

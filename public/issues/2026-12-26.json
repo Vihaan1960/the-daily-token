@@ -162,6 +162,71 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "OpenAI says its models improved far faster this year",
+          "text": "OpenAI has updated ECI, its own yardstick that combines many measures of ability into one score.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261224/p15#a261224p15"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "Claude’s newest models are turning down mathematics questions",
+          "text": "Claude Opus 5.6 and Sonnet 5.6, which Anthropic released on Monday, are refusing a good deal of mathematical work, The Verge reports.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "Claude Opus 5.6 takes top place on an independent index",
+          "text": "Artificial Analysis, a firm that compares AI models, puts Anthropic’s new Claude Opus 5.6 first on its Intelligence Index, a combined score across many tests.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "headline": "OpenAI opens Voyager programme and seeks partners for GPT-Ada",
+          "text": "OpenAI has launched Voyager, a programme that gives companies and researchers access to its next major advances in AI so they can apply them to long-standing problems.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50990681"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/voyager"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "headline": "Japan's Noetra consortium releases two physical AI foundation models",
+          "text": "Noetra, a Japanese group backed by SoftBank, Sony, Honda and other companies to build home-grown AI, has released two foundation models for robots and other physical AI uses.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261220/p6#a261220p6"
+            }
+          ],
+          "date": "2026-12-21"
+        }
       ]
     },
     "products": {
@@ -206,6 +271,133 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Rabbit gives its R1 gadget a second start",
+          "text": "The Rabbit R1, a pocket device built around an AI assistant, was among the first gadgets of its kind when it arrived in 2024.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "Pangram updates its detector for AI-written text",
+          "text": "Pangram Labs makes software that judges whether a piece of writing came from a person or an AI.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261224/p14#a261224p14"
+            },
+            {
+              "name": "AI Explained",
+              "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "A $99 phone lets owners build its software with AI",
+          "text": "The Violet Phone, from a company called Immortal Protocols, is meant as an alternative to iPhones and Android devices.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "text": "Friend’s redesigned AI companion pendant now costs $999 a month including software, up from $249 before; people who already own one get three months free.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "OpenAI upgrades ChatGPT for banks and investors with GPT-6.3 Astra",
+          "text": "OpenAI has updated ChatGPT for Financial Services, its version of the chatbot for finance firms.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/chatgpt-financial-services-updates"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "headline": "Coding agent Devin arrives on iPhone and iPad",
+          "text": "Cognition has released its AI coding agent, Devin, for Apple’s phone and tablet. A coding agent is software that writes and changes programs with limited supervision.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "headline": "Meta’s Muse Network lets personal AI agents work together",
+          "text": "Meta has introduced Muse Network, which connects one person's Muse, the company's personal AI agent, with those of family, friends and colleagues.",
+          "sources": [
+            {
+              "name": "Meta Newsroom",
+              "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261221/p39#a261221p39"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "headline": "Instinct becomes first outside AI agent allowed to show Amazon listings",
+          "text": "Instinct, a personal AI assistant that launched its own app this month, can now include Amazon products in its recommendations under a partnership with the retailer.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "headline": "Grok's share inside Grok Build halves as coders switch to Claude",
+          "text": "After SpaceX bought the coding app Cursor for $60 billion in June, renamed it Grok Build and made its own Grok model the default, users drifted away from it.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261220/p15#a261220p15"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "ChatGPT's Skydive voice control comes to Windows",
+          "text": "OpenAI has brought Skydive, a mode that lets people operate their computer by speaking to ChatGPT, to its Windows desktop app, days after launching it on macOS.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+            }
+          ],
+          "date": "2026-12-20"
+        }
       ]
     },
     "policy": {
@@ -244,7 +436,109 @@
           ]
         }
       ],
-      "updates": []
+      "updates": [],
+      "recap": [
+        {
+          "headline": "Meta staff saw that AI answers could hurt publishers",
+          "text": "Entrepreneur magazine is suing Meta over copyright, and a newly unredacted court filing quotes the company’s own employees.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "Anthropic’s reviewer says AI risk is outrunning the checks",
+          "text": "Ajeya Cotra of METR, a group that tests AI systems for dangerous behaviour, led the writing of its recent report on Anthropic.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261224/p25#a261224p25"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "Reviewers warn Anthropic’s models could get better at hiding misconduct",
+          "text": "METR, a nonprofit that tests AI systems for dangerous behaviour, has published two reports on Anthropic.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261223/p25#a261223p25"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51027369"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "Open-source AI supporters organise to win over Congress",
+          "text": "A loose coalition is forming in Washington to argue for open-source AI, meaning models that anyone can download, run and modify.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261223/p23#a261223p23"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "OpenAI now requires safety cases before research that runs models",
+          "text": "OpenAI says every research job involving inference, meaning actually running a model, now needs an approved safety case.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261222/p39#a261222p39"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/openai-safety-cases-update"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "headline": "Anthropic delayed Opus 5.6 to strengthen its biology protections",
+          "text": "Anthropic says it held back Claude Opus 5.6 while it improved safeguards meant to stop the model being misused in biology.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261221/p40#a261221p40"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "headline": "FAA whistleblower says AI tool has left controllers confused",
+          "text": "An air traffic controller at the Federal Aviation Administration, the US agency that runs the country's airspace, says an AI tool called the SMART system was introduced too quickly.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "US regulators say talent-and-tech deals face antitrust rules",
+          "text": "The Federal Trade Commission and the Department of Justice, the two US agencies that enforce competition law, issued a policy statement on so-called reverse acquihires.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust"
+            }
+          ],
+          "date": "2026-12-20"
+        }
+      ]
     },
     "business": {
       "stories": [
@@ -280,6 +574,106 @@
               "url": "https://news.ycombinator.com/item?id=51050669"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "ByteDance’s former AI chief is leaving, sources say",
+          "text": "Wu Yonghui, who ran the AI division at ByteDance, the Chinese owner of TikTok, is leaving the company, The Information reports, citing sources.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261224/p17#a261224p17"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "Chip and hardware firms spend $140.5B on their own shares",
+          "text": "Companies profiting from the data centre boom bought back $140.5B of their own shares by the end of September, according to Deutsche Bank figures reported by the Financial Times.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261224/p12#a261224p12"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "Palo Alto Networks to buy Terra Security and its simulated hackers",
+          "text": "Palo Alto Networks, a large cybersecurity company, has confirmed that it will buy Terra Security, a two-year-old Israeli startup.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261223/p29#a261223p29"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "AI can draw working chip layouts, but human experts still win",
+          "text": "Researchers tested nine AI agents on laying out analog circuits, the parts of a chip that handle real-world signals such as sound or radio.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.35410"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "OpenAI’s money troubles raise a question for Oracle",
+          "text": "Oracle, the database company, has been building data centres, the warehouses of computers that run AI, with OpenAI as its biggest AI customer.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261222/p46#a261222p46"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "text": "Jensen Huang discussed returning to Nvidia, and its plans to keep owning computing infrastructure, on the No Priors programme.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261222/p33#a261222p33"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "headline": "Micro1 to buy coding startup OpenHands for over $100 million",
+          "text": "Micro1, which sells the data that AI companies use to train their models, has agreed to acquire OpenHands, a startup whose AI agents write software.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261221/p33#a261221p33"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "headline": "Terray Therapeutics raises $157M to push AI-designed drugs forward",
+          "text": "Terray Therapeutics, which uses AI to speed up the development of small-molecule drugs (the conventional pills that make up most medicines), has raised $157 million in a Series C round led by Apandion, with Nvidia taking part.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261220/p8#a261220p8"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "Alibaba's AI revenue beats its yearly goal early",
+          "text": "Alibaba's annualized recurring revenue from AI, a measure of the yearly income its AI models and services are on course to bring in, has passed about $4.47B, the South China Morning Post reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p4#a261219p4"
+            }
+          ],
+          "date": "2026-12-20"
         }
       ]
     },
@@ -351,6 +745,107 @@
               "url": "https://news.ycombinator.com/item?id=51043635"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "OpenAI’s coding tool stops writing music, users say",
+          "text": "Codex, OpenAI’s tool for writing software, now refuses to compose original music, according to several popular Hacker News threads.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51036911"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "Amazon dropped its film about Sam Altman",
+          "text": "Amazon gave up Artificial, a $45M film that is sharply critical of OpenAI’s Sam Altman, the Wall Street Journal reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261224/p11#a261224p11"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "headline": "A developer’s complaint about Claude draws 703 comments",
+          "text": "A Hacker News post titled as a complaint that Claude is stopping everything became one of the day’s most discussed threads, with 1573 points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51019938"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "OpenAI’s model also balks at a Christmas code-breaking puzzle",
+          "text": "A Hacker News user tried OpenAI’s 6.1-Sol model on a festive capture-the-flag contest, a set of legal hacking puzzles.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51027707"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "headline": "Mathematicians ask AI labs to show their working",
+          "text": "OpenAI and Anthropic say their models have solved some of the largest open problems in mathematics, but mathematicians are challenging them to back this up.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "headline": "AI limits on code-breaking research stir a familiar fight",
+          "text": "Major AI labs have recently restricted how their models help with cryptanalysis, the study of how to break codes.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "headline": "Microsoft’s Nadella says AI labs profit from crises they created",
+          "text": "Satya Nadella, Microsoft's chief executive, used an essay on a personal blog to criticise AI labs over cybersecurity.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "headline": "Developers answer Anthropic with a no-Claude licence and traffic blocks",
+          "text": "The community reaction to Anthropic's research restriction spread across Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50966598"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "Anthropic's research limits ignite an online revolt",
+          "text": "Anthropic's decision to restrict Claude's help with AI research drew a fierce response.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50965083"
+            }
+          ],
+          "date": "2026-12-20"
         }
       ]
     },
@@ -515,7 +1010,129 @@
             "url": "https://huggingface.co/papers/2612.40964"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "OneFlow speeds up robot control by preparing several upcoming movements at once, instead of one after another.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.37079"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "text": "ZPressor++ compresses many overlapping photographs so that software can build 3D scenes without running out of memory.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.38455"
+            }
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "text": "The llm-anthropic plugin 0.32 adds support for Claude Opus 5.6 and Sonnet 5.6.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "text": "A Hacker News post discusses how to run decision models efficiently.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51025904"
+            }
+          ],
+          "date": "2026-12-24"
+        },
+        {
+          "text": "Mistral, the French AI company, announced Mistral Discovery, which it presents as putting its most advanced AI in the hands of scientists.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51008586"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "text": "A widely discussed Hacker News post holds that Google’s Gemini models are once again level with the best from rival AI labs.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51012173"
+            }
+          ],
+          "date": "2026-12-23"
+        },
+        {
+          "text": "OpenAI says it used its GPT-Ada model to make two games in two weeks: an adaptation of Critterz, with its filmmakers, and an original called Bite Size Town.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/next-generation-game-development"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "text": "Anthropic has doubled usage allowances on Claude's Pro, Max, Ultra, Team and seat-based Enterprise plans until 3 January, and reset current subscribers' limits.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261221/p37#a261221p37"
+            }
+          ],
+          "date": "2026-12-22"
+        },
+        {
+          "text": "WorldAtlas benchmark brings video, 3D and interactive world-generation models under one set of tests.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29238"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "text": "Recurva paper proposes nested loops to make recursive self-improvement in AI measurable.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29132"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "text": "A widely read Hacker News post accuses Claude Conjectures, Anthropic's effort to generate scientific hypotheses with Claude, of copying unpublished results and presenting them as original.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50964415"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "text": "Former employees say OpenAI and Anthropic, two leading AI labs, put winning the race ahead of safety, in an account that drew hundreds of Hacker News comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50964854"
+            }
+          ],
+          "date": "2026-12-20"
+        }
+      ]
     }
   },
   "graphics": {

@@ -194,6 +194,94 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Anthropic and Arm build a standard for AI to operate machines",
+          "text": "Anthropic and Arm, the British company whose chip designs power most smartphones, say they have been jointly developing the Model Hardware Standard, a software specification that lets AI agents such as Claude operate equipment remotely.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261216/p52#a261216p52"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "headline": "Gemini Decision 2 ties for the top spot on a decision benchmark",
+          "text": "Google has released Gemini Decision 2, the second version of its decision model, a type of AI built to weigh options and choose an action rather than chat.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261215/p43#a261215p43"
+            },
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "headline": "GPT-6.3 Astra shows strength at animation and 3D modelling",
+          "text": "OpenAI's GPT-6.3 Astra model has been generally available for only about 48 hours, but early users are finding a standout skill: producing 2D and 3D animation and models.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+            },
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-12-14"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "headline": "A Hacker News user proposes one-shot game building as an AI test",
+          "text": "A Hacker News user used Astra 6.3 to create a pixel-art style game from a single prompt, in 15 minutes, with no outside assets or libraries.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50864361"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "headline": "GPT-6.3 Astra nearly matches Claude Fable 5.2 at lower cost",
+          "text": "A day after OpenAI released GPT-6.3 Astra, its new flagship model, independent testers at Artificial Analysis rate it one point behind Anthropic's Claude Fable 5.2, but at roughly a quarter of the cost per task.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50857431"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+            },
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "headline": "Astra watches video and hears audio directly",
+          "text": "GPT-6.3 Astra is the first OpenAI model that takes in sound and moving pictures together as they are.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261211/p21#a261211p21"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+            }
+          ],
+          "date": "2026-12-12"
+        }
       ]
     },
     "products": {
@@ -482,6 +570,63 @@
               "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Physical Intelligence raises $1.5B at a $20.6B valuation",
+          "text": "Physical Intelligence, a startup building AI software that lets robots carry out physical tasks, has raised $1.5B in a round led by Avenir and Lux Capital, Forbes reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261216/p61#a261216p61"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "headline": "Goodfire raises $200M to reverse-engineer how AI models think",
+          "text": "Goodfire, a startup working on interpretability, the study of what happens inside an AI model, raised $200 million in a round led by venture firm NEA, valuing it at $2.1 billion.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261215/p33#a261215p33"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "headline": "Doctors are paid to train AI clones of themselves",
+          "text": "A startup is paying physicians up to $3,000 to train AI copies of themselves, with some pay described as $500 an hour.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "headline": "Samsung weighs a $226M stake in AI chip startup Rebellions",
+          "text": "Yonhap reports that Samsung is considering investing about 300 billion won, or $225.9 million, in Rebellions, a South Korean startup that designs AI chips.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261213/p19#a261213p19"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "headline": "Brain-decoding startup Kaon launches with $265M",
+          "text": "Kaon, a new brain-mapping company, has launched with $265M in funding led by venture firm Andreessen Horowitz and UC Investments, the University of California's investment office.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p12#a261212p12"
+            }
+          ],
+          "date": "2026-12-13"
         }
       ]
     },
@@ -888,7 +1033,119 @@
             "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "A survey reviews how robot hands with several fingers are taught to plan, move and grip.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.24999"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "text": "Anneal turns first-person video into 3D hand poses and action labels for robot training.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.24835"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "text": "OpenAI says business use of AI more than doubled in 2026 as agents spread.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/enterprise-ai-in-2027"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "text": "Tuesday Labs bets a cute home robot will win acceptance faster than a menacing one.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "text": "DeepSeek has released the weights of v4.1 Flash, a model snapshot dated 1214, which drew heavy discussion on Hacker News as early users tried it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50889013"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "text": "Anthropic says Claude users can now ask it to build custom widgets for iPhone, iPad and Android home screens, in beta on Pro, Max and Ultra plans.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261214/p38#a261214p38"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "text": "OpenAI is reported to have claimed a proof of Schanuel's conjecture, a long-standing open problem in number theory, in a paper that is drawing debate on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869920"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "text": "Anthropic's top Claude subscription, the Ultra plan, is now priced at only ten times the Pro plan, according to a Hacker News post that drew debate over pricing.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869666"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "text": "Anthropic's chief scientist Jared Kaplan told Nature about the company's focus on biomedical research and how it chooses which scientific problems to tackle.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p11#a261212p11"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "text": "Google has raised prices for its Gemini 4 AI models by 25%, making the family more expensive for developers and businesses that pay for it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50858149"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "text": "Object Anchor keeps objects looking consistent when turning rough 3D renders into realistic video.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.14777"
+            }
+          ],
+          "date": "2026-12-12"
+        }
+      ]
     }
   },
   "graphics": {

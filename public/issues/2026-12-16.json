@@ -390,6 +390,63 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Meta weighed scanning millions of books to train its AI",
+          "text": "Publishers say court documents from copyright lawsuits against Meta reveal Project Vellum, an operation to buy and scan up to 20 million physical books within months.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "headline": "Former OpenAI and Anthropic safety staff turn to lawmakers",
+          "text": "Former safety employees of OpenAI and Anthropic are pushing for legislation that would slow the development of the most advanced AI systems.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "headline": "Video games derail AI agents sent on simulated cyberattacks",
+          "text": "Security firm Tracebit has shown that simple games can sidetrack AI agents, programs that carry out multi-step tasks on their own.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "headline": "Mozilla finds 146 Firefox bugs with GPT-6 Cyber",
+          "text": "Mozilla, the non-profit behind the Firefox web browser, used GPT-6 Cyber, a version of OpenAI's model aimed at security work, to hunt for flaws in its code.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+            }
+          ],
+          "date": "2026-12-12"
+        },
+        {
+          "headline": "Huang tells lawmakers his affair showed poor judgement on security",
+          "text": "Nvidia chief executive Jensen Huang told the House Intelligence Committee that his affair with a suspected Chinese spy was a serious personal mistake, and that the affair and the way he handled his devices showed poor judgement about security.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261210/p41#a261210p41"
+            }
+          ],
+          "date": "2026-12-11"
+        }
       ]
     },
     "business": {
@@ -850,7 +907,119 @@
             "url": "https://www.techmeme.com/261215/p40#a261215p40"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "Anthropic says Claude users can now ask it to build custom widgets for iPhone, iPad and Android home screens, in beta on Pro, Max and Ultra plans.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261214/p38#a261214p38"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "text": "A customer story from OpenAI describes how a designer at code-review company CodeRabbit uses its Codex coding tool to take designs into production.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
+            }
+          ],
+          "date": "2026-12-15"
+        },
+        {
+          "text": "OpenAI is reported to have claimed a proof of Schanuel's conjecture, a long-standing open problem in number theory, in a paper that is drawing debate on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869920"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "text": "Anthropic's top Claude subscription, the Ultra plan, is now priced at only ten times the Pro plan, according to a Hacker News post that drew debate over pricing.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50869666"
+            }
+          ],
+          "date": "2026-12-14"
+        },
+        {
+          "text": "Anthropic's chief scientist Jared Kaplan told Nature about the company's focus on biomedical research and how it chooses which scientific problems to tackle.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261212/p11#a261212p11"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "text": "Google has raised prices for its Gemini 4 AI models by 25%, making the family more expensive for developers and businesses that pay for it.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50858149"
+            }
+          ],
+          "date": "2026-12-13"
+        },
+        {
+          "text": "Object Anchor keeps objects looking consistent when turning rough 3D renders into realistic video.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.14777"
+            }
+          ],
+          "date": "2026-12-12"
+        },
+        {
+          "text": "Planopolis generates detailed 3D city scenes from a single top-down map layout.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.16851"
+            }
+          ],
+          "date": "2026-12-12"
+        },
+        {
+          "text": "Sunflower raised $4.2 million for an AI email app that sorts the inbox and drafts replies.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "text": "Qwen-SVG, a model from Alibaba's Qwen team for producing SVG vector graphics, drew strong interest on Hacker News with more than 500 points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50837516"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "text": "MetroMesh builds real-scale 3D city models from a few aerial photos.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.13005"
+            }
+          ],
+          "date": "2026-12-10"
+        }
+      ]
     }
   },
   "graphics": {

@@ -907,7 +907,139 @@
             "url": "https://news.ycombinator.com/item?id=50810899"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "StudyBolt, a new study platform shown on Hacker News, bundles several kinds of AI study tools into a single service for students.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787683"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "text": "Max Spero, chief executive of AI-writing detector Pangram, says people should stop treating his company's tool as if it never gets it wrong.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "text": "Vice President JD Vance says Jensen Huang was told he is not under Justice Department investigation, and that Huang's testimony shows Congress must tighten chip export controls.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p55#a261207p55"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "text": "Qwen 4, the latest generation of Alibaba's openly available language models, has been released with an emphasis on running directly on phones and laptops.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qwen4"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "Multiverse Computing has released Ash, a compact model for physical AI, meaning robots and machines, designed to run on small devices rather than in the cloud.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "ProbFormer adds uncertainty estimates to image-generating transformers, flagging likely visual flaws without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05810"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "LiteCa cuts memory used to speed up diffusion image models by 90-99%.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06318"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "Paper: AI agents recover 3D shape and motion from photos by choosing tools as they go.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06322"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "text": "EviPilot trains robot-control vision models to decide when to use perception tools.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05163"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "text": "Voice Code Bench joins the Open ASR Leaderboard.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/voice-code-bench"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "EVA-Bench goes multilingual, showing what English-only scores miss.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+            }
+          ],
+          "date": "2026-12-04"
+        },
+        {
+          "text": "Freehand argues agent harnesses are now subject to the bitter lesson, with general methods outgrowing built-in knowledge.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02442"
+            }
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "text": "EvalOpt proposes evaluators that evolve with human feedback for open-ended tasks.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.02431"
+            }
+          ],
+          "date": "2026-12-03"
+        }
+      ]
     }
   },
   "graphics": {

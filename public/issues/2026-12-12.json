@@ -172,6 +172,68 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "OpenAI tests its models on reconstructing molecules from microscope data",
+          "text": "OpenAI and Ligo Biosciences have built CryoAnalysisBench, a set of 100 tasks drawn from cryo-electron microscopy, or cryo-EM, a technique that freezes molecules and images them to work out their three-dimensional shape.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "headline": "OpenAI estimates the energy and water behind ChatGPT queries",
+          "text": "OpenAI has published research estimating how much electricity and water are used, and how much pollution is emitted, to answer questions in ChatGPT, its chatbot, and Codex, its coding agent.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50828791"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "Google's Nano Banana 3 brings layered, step-by-step image editing",
+          "text": "Google has released Nano Banana 3, the latest version of its image generation model, and built it into Google Search and the Gemini app.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+            },
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "headline": "OpenAI's chief scientist calls for an agreed stopping point",
+          "text": "Jakub Pachocki, OpenAI's chief scientist, told MIT Technology Review that without slowdowns coordinated across companies and countries, AI could produce systems smarter than people that no one can control.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p45#a261207p45"
+            }
+          ],
+          "date": "2026-12-08"
+        }
       ]
     },
     "products": {
@@ -219,6 +281,104 @@
               "url": "https://www.therundown.ai/articles/apple-targets-2027-for-home-robot"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Claude Duet agent leaves research preview in over 150 countries",
+          "text": "Anthropic has made Claude Duet, an AI agent that carries out tasks for users, generally available with no waiting list.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261210/p42#a261210p42"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "headline": "Apple's HomeView display can now talk to ChatGPT, Claude and Gemini",
+          "text": "Apple has released HomeView 27.3, the first big software update for its recently launched smart display for the home.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261210/p47#a261210p47"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "headline": "ChatGPT tops Apple's US free iPhone app chart again",
+          "text": "Apple's annual list of the most downloaded apps of 2026 in the US puts OpenAI's ChatGPT first among free iPhone apps for the second year in a row.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261209/p45#a261209p45"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "Meta's Muse assistant arrives inside Messenger",
+          "text": "Meta is bringing Muse, its AI assistant, into Messenger, its chat app.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "Meta's Muse personal agent launches in the European Union",
+          "text": "Meta has made Muse, its personal AI agent, available in the European Union. An agent is an AI system that carries out tasks rather than only answering questions.",
+          "sources": [
+            {
+              "name": "Meta Newsroom",
+              "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "headline": "YouTube stops paying out on AI-generated music",
+          "text": "YouTube is removing the ability to earn advertising money from AI-generated music across its services, following streaming services Tidal and Deezer, which have pulled most fully AI-made tracks from their royalty pools.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "headline": "Pangram's chief warns against treating its AI detector as infallible",
+          "text": "Max Spero, chief executive of Pangram, a startup that sells software estimating whether a piece of writing was produced by AI, told TechCrunch that people should not treat its results as certain.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "YouTube stops subscription payouts for music made entirely by AI",
+          "text": "YouTube says tracks generated fully by AI will no longer earn a share of its subscription revenue, the money from YouTube Premium and Music subscribers that is split among artists.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+            }
+          ],
+          "date": "2026-12-06"
         }
       ]
     },
@@ -290,6 +450,60 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Huang tells lawmakers his affair showed poor judgement on security",
+          "text": "Nvidia chief executive Jensen Huang told the House Intelligence Committee that his affair with a suspected Chinese spy was a serious personal mistake, and that the affair and the way he handled his devices showed poor judgement about security.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261210/p41#a261210p41"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "headline": "UK regulator investigates Meta over blocking AI agents on WhatsApp",
+          "text": "Britain's Competition and Markets Authority, the country's competition watchdog, has opened an investigation into whether Meta abused a dominant position by blocking rival AI assistants and agents from WhatsApp, its messaging service.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261209/p42#a261209p42"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "NSA presses for stronger encryption as AI finds cracks in the maths",
+          "text": "The US National Security Agency is urging an immediate switch to stronger encryption after AI systems began finding weaknesses in the mathematics that keeps digital life secure, MIT Technology Review reports.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50812735"
+            },
+            {
+              "name": "AI Explained",
+              "url": "https://www.youtube.com/watch?v=S402tNrNeg4"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "headline": "Congress releases transcript of Nvidia lawyer's closed-door interview",
+          "text": "Two House committees, on foreign affairs and on China, have published a 183-page transcript of their hours-long interview with Tim Teter, Nvidia's general counsel.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p56#a261207p56"
+            }
+          ],
+          "date": "2026-12-08"
+        }
       ]
     },
     "business": {
@@ -348,6 +562,82 @@
               "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Rogo raises $400M for AI tools used by investment banks",
+          "text": "Rogo, which sells AI-powered financial analysis software to investment banks and other money managers, has raised a $400M Series E round at a $3.75B valuation.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261210/p50#a261210p50"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "headline": "Valkai raises $250M to speed drug trials with AI agents",
+          "text": "Valkai, a New York start-up that uses AI agents to speed up clinical trials and regulatory approval of new drugs, has raised $250M from Sequoia, a16z and Index at a $1.5B valuation.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261209/p34#a261209p34"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "Nvidia's secret deal with Beijing helped Chinese AI labs catch up",
+          "text": "Nvidia struck an agreement with Chinese regulators that was kept from the US government until last week, according to reports.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50797401"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "headline": "Viktor's valuation quadruples to $2B ten months after launch",
+          "text": "Viktor, a Polish startup building an AI agent that works like a virtual colleague, has raised $100M in a Series B round led by DST, an investment firm.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p44#a261207p44"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "headline": "Nvidia turmoil exposes TSMC and SK Hynix's reliance on one customer",
+          "text": "The scandal around Nvidia chief Jensen Huang has highlighted how heavily two key suppliers depend on the company, the Financial Times reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p2#a261206p2"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "Nvidia delays its quarterly report and blames its own leadership",
+          "text": "Nvidia, the leading maker of AI chips, has pushed back its quarterly financial report after finding material weaknesses in its internal controls, the accounting term for serious gaps that could let errors in financial statements slip through.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50767641"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+            }
+          ],
+          "date": "2026-12-06"
         }
       ]
     },
@@ -412,6 +702,108 @@
               "url": "https://news.ycombinator.com/item?id=50849320"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Google engineer of 14 years quits over the pace of AI",
+          "text": "Jeff Klinger, an engineer who worked on Google Translate, has publicly resigned after 14 years at the company.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50839045"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "headline": "The lawyer behind Anthropic's unusual corporate structure explains it",
+          "text": "Noah Feldman, the Harvard Law professor who helped design Anthropic's governance, discussed it in a Verge interview.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "headline": "Hacker News asks why AI executives are taken so seriously",
+          "text": "A post questioning why the public and politicians listen to AI company leaders drew close to 700 points and more than 650 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50822944"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "Report says Anthropic's chief approved pirated books for training",
+          "text": "A report that Anthropic's chief executive approved torrenting pirated books, meaning downloading them through file-sharing networks, to train the company's AI models drew nearly 300 points on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50826766"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "AI token use rose 25-fold in 2026, led by agents, OpenRouter says",
+          "text": "OpenRouter, a service that routes developers' requests to many different AI models, has published its review of 2026.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p41#a261208p41"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50810899"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "headline": "Developers catalogue the telltale signs of AI-designed interfaces",
+          "text": "A list of UI smells, recurring habits that give away a screen designed by an AI model, drew more than a thousand votes on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50783703"
+            },
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "headline": "Nadella says AI is already good enough for everyday office work",
+          "text": "Satya Nadella, Microsoft's chief executive, argues in an essay that current AI models can already handle routine office tasks, so the winners will be companies that get the most value out of AI for what it costs to run.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p13#a261206p13"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "AI video tools now invent camera angles from real footage",
+          "text": "A Verge reporter shows how the newest AI video tools take genuine footage of real people and places, then generate views from positions where no camera ever stood.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+            }
+          ],
+          "date": "2026-12-06"
         }
       ]
     },
@@ -604,7 +996,139 @@
             "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "Sunflower raised $4.2 million for an AI email app that sorts the inbox and drafts replies.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "text": "Qwen-SVG, a model from Alibaba's Qwen team for producing SVG vector graphics, drew strong interest on Hacker News with more than 500 points.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50837516"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "text": "Anthropic has published what 490k people said they want from AI, a large survey that prompted a lively discussion among developers.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50840859"
+            }
+          ],
+          "date": "2026-12-11"
+        },
+        {
+          "text": "MetroMesh builds real-scale 3D city models from a few aerial photos.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.13005"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "text": "EdenLive renders stylised video in real time from rough game-engine footage and a text prompt.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11880"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "text": "Minimail, a free open-source Gmail client, lets Claude or Codex read and draft email.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50807502"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "text": "Frostbyte, a lightweight project tracker, is built to work alongside Claude Code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50802246"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "text": "Google and Kaggle, its data-science community site, have opened registration for a five-day course on how to evaluate AI systems.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "text": "StudyBolt, a new study platform shown on Hacker News, bundles several kinds of AI study tools into a single service for students.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787683"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "text": "Qwen 4, the latest generation of Alibaba's openly available language models, has been released with an emphasis on running directly on phones and laptops.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qwen4"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "Multiverse Computing has released Ash, a compact model for physical AI, meaning robots and machines, designed to run on small devices rather than in the cloud.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "ProbFormer adds uncertainty estimates to image-generating transformers, flagging likely visual flaws without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05810"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "LiteCa cuts memory used to speed up diffusion image models by 90-99%.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06318"
+            }
+          ],
+          "date": "2026-12-06"
+        }
+      ]
     }
   },
   "graphics": {

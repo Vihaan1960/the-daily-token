@@ -187,6 +187,79 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "OpenAI estimates the energy and water behind ChatGPT queries",
+          "text": "OpenAI has published research estimating how much electricity and water are used, and how much pollution is emitted, to answer questions in ChatGPT, its chatbot, and Codex, its coding agent.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50828791"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "Google's Nano Banana 3 brings layered, step-by-step image editing",
+          "text": "Google has released Nano Banana 3, the latest version of its image generation model, and built it into Google Search and the Gemini app.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
+            },
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "headline": "OpenAI's chief scientist calls for an agreed stopping point",
+          "text": "Jakub Pachocki, OpenAI's chief scientist, told MIT Technology Review that without slowdowns coordinated across companies and countries, AI could produce systems smarter than people that no one can control.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+            },
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261207/p45#a261207p45"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "headline": "Odyssey's chief argues world models are the way to train robots",
+          "text": "Oliver Cameron, chief executive of Odyssey, told The Verge's Decoder podcast that his company is building world models, AI systems that learn how the physical world behaves, to control robots and other machines.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "ABot-World-0.5 shows simulated physics improves with more data",
+          "text": "A new paper presents ABot-World-0.5, a pair of world models, AI systems that generate an interactive video world that reacts to actions.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05986"
+            }
+          ],
+          "date": "2026-12-06"
+        }
       ]
     },
     "products": {
@@ -540,6 +613,97 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Hacker News asks why AI executives are taken so seriously",
+          "text": "A post questioning why the public and politicians listen to AI company leaders drew close to 700 points and more than 650 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50822944"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "Report says Anthropic's chief approved pirated books for training",
+          "text": "A report that Anthropic's chief executive approved torrenting pirated books, meaning downloading them through file-sharing networks, to train the company's AI models drew nearly 300 points on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50826766"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "headline": "AI token use rose 25-fold in 2026, led by agents, OpenRouter says",
+          "text": "OpenRouter, a service that routes developers' requests to many different AI models, has published its review of 2026.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261208/p41#a261208p41"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50810899"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "headline": "Developers catalogue the telltale signs of AI-designed interfaces",
+          "text": "A list of UI smells, recurring habits that give away a screen designed by an AI model, drew more than a thousand votes on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50783703"
+            },
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "headline": "Nadella says AI is already good enough for everyday office work",
+          "text": "Satya Nadella, Microsoft's chief executive, argues in an essay that current AI models can already handle routine office tasks, so the winners will be companies that get the most value out of AI for what it costs to run.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261206/p13#a261206p13"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "headline": "AI video tools now invent camera angles from real footage",
+          "text": "A Verge reporter shows how the newest AI video tools take genuine footage of real people and places, then generate views from positions where no camera ever stood.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "headline": "Washington's verdict on Huang wavers after his Senate appearance",
+          "text": "President Trump said on Friday that he saw nothing criminal in Jensen Huang's testimony, after appearing to waver on the former Nvidia chief a day earlier.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/"
+            }
+          ],
+          "date": "2026-12-05"
+        }
       ]
     },
     "open": {
@@ -712,7 +876,139 @@
             "url": "https://news.ycombinator.com/item?id=50842707"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "MetroMesh builds real-scale 3D city models from a few aerial photos.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.13005"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "text": "EdenLive renders stylised video in real time from rough game-engine footage and a text prompt.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.11880"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "text": "WearAct lets shoppers try on clothes virtually in live video, jacket-opening included.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.13700"
+            }
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "text": "Minimail, a free open-source Gmail client, lets Claude or Codex read and draft email.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50807502"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "text": "Frostbyte, a lightweight project tracker, is built to work alongside Claude Code.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50802246"
+            }
+          ],
+          "date": "2026-12-09"
+        },
+        {
+          "text": "Google and Kaggle, its data-science community site, have opened registration for a five-day course on how to evaluate AI systems.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "text": "StudyBolt, a new study platform shown on Hacker News, bundles several kinds of AI study tools into a single service for students.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50787683"
+            }
+          ],
+          "date": "2026-12-08"
+        },
+        {
+          "text": "Qwen 4, the latest generation of Alibaba's openly available language models, has been released with an emphasis on running directly on phones and laptops.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/qwen4"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "Multiverse Computing has released Ash, a compact model for physical AI, meaning robots and machines, designed to run on small devices rather than in the cloud.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+            }
+          ],
+          "date": "2026-12-07"
+        },
+        {
+          "text": "ProbFormer adds uncertainty estimates to image-generating transformers, flagging likely visual flaws without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05810"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "LiteCa cuts memory used to speed up diffusion image models by 90-99%.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06318"
+            }
+          ],
+          "date": "2026-12-06"
+        },
+        {
+          "text": "Paper: AI agents recover 3D shape and motion from photos by choosing tools as they go.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.06322"
+            }
+          ],
+          "date": "2026-12-05"
+        },
+        {
+          "text": "EviPilot trains robot-control vision models to decide when to use perception tools.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.05163"
+            }
+          ],
+          "date": "2026-12-05"
+        }
+      ]
     }
   },
   "graphics": {

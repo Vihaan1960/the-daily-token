@@ -115,7 +115,29 @@
           ]
         }
       ],
-      "updates": []
+      "updates": [],
+      "recap": [
+        {
+          "text": "A Hacker News post claims GPT 6.2 Astra solved a historical mystery; it drew 167 points but almost no discussion.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50667744"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "AI agents now control part of the compute DeepMind uses for Gemini experiments, according to a Hacker News report.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50661218"
+            }
+          ],
+          "date": "2026-11-28"
+        }
+      ]
     },
     "products": {
       "stories": [
@@ -153,7 +175,49 @@
           ]
         }
       ],
-      "updates": []
+      "updates": [],
+      "recap": [
+        {
+          "text": "Google is adding official Google AI plan support to the Pi coding agent.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50675069"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "The Verge tried Android's do-it-yourself widgets, building a bus-arrival widget through AI-assisted coding.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "The Rundown AI points to Nod, a personal agent from n8n that takes on jobs for the user.",
+          "sources": [
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/ai-takes-a-swing-at-physics-biggest-puzzle"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A new group-chat app is drawing attention for letting your AI talk behind your back.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50663595"
+            }
+          ],
+          "date": "2026-11-28"
+        }
+      ]
     },
     "policy": {
       "stories": [
@@ -191,7 +255,49 @@
           ]
         }
       ],
-      "updates": []
+      "updates": [],
+      "recap": [
+        {
+          "text": "Analysis argues the MATCH Act could backfire by barring ASML from servicing its roughly 350 immersion scanners in China.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261127/p16#a261127p16"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Mathematicians fear AI is close to making online security useless, according to a report.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50665488"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Experts warn AI labs are sitting on bombshell revelations, per a brief Hacker News item.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50675303"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "A woman was reportedly evicted after a landlord's AI assistant told her she could delay rent.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50673521"
+            }
+          ],
+          "date": "2026-11-28"
+        }
+      ]
     },
     "business": {
       "stories": [
@@ -227,6 +333,74 @@
               "url": "https://www.techmeme.com/261129/p6#a261129p6"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "headline": "Robotics startup Embo emerges from stealth with $110M seed",
+          "text": "Embo, which is building world models for robotics trained on large volumes of internet video, raised a $110M seed round led by a16z.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p1#a261128p1"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "headline": "AI data center boom squeezes US defense manufacturers",
+          "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power and factory space as AI data centers absorb resources, the Financial Times reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p7#a261128p7"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Power operators are using sensors and software to adjust grid safety limits dynamically, adding capacity for AI-driven demand.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p5#a261128p5"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "The Wall Street Journal profiles Jensen Huang as he returns as Nvidia's CEO; Sarah Guo argues the move was right.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p4#a261128p4"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50659532"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "Banks are reportedly looking to offload AI-related debt.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50671559"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A new study suggests an AI bubble may burst, with a major market collapse to follow.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50662153"
+            }
+          ],
+          "date": "2026-11-28"
         }
       ]
     },
@@ -289,6 +463,68 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "text": "Michael Nielsen took down his book on neural networks, prompting 479 comments on Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50670757"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "A Hacker News thread asks who will buy things if AI takes every job.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50679023"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Researchers Ege Erdil and Daniel Kokotajlo discuss the odds of an intelligence explosion before 2029 on the Dwarkesh Podcast.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261127/p13#a261127p13"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "A widely read essay titled I'm Scared of AI drew over 240 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50669561"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "Hacker News is debating what Claude's fursona would be, in a thread of light and odd questions.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50662933"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A post saying AI made self-hosting fun again was the day's most-upvoted Hacker News item.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50660180"
+            }
+          ],
+          "date": "2026-11-28"
+        }
       ]
     },
     "open": {
@@ -334,6 +570,68 @@
               "url": "https://news.ycombinator.com/item?id=50677861"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "text": "Hugging Face shows LTX-2.5 video generation running on Trainium3.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/video-trainium3"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Hugging Face introduces a llama.cpp benchmark dashboard for AMD Ryzen and Radeon hardware.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Hugging Face covers Nemotron 3.5 Parse with open data, fine-tuning and faster inference.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Stable Gated DeltaNet-2 is a paper on reducing recurrent-state instability in linear-attention models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34051"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "OS-Omni is a new benchmark for computer-using agents on long workflows across web, mobile and desktop.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34232"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A paper argues coding agents reason about visual tasks better than video-generation models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34813"
+            }
+          ],
+          "date": "2026-11-28"
         }
       ]
     },
@@ -420,7 +718,69 @@
             "url": "https://news.ycombinator.com/item?id=50690625"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "Q.ANT's chief executive discusses photonic AI processors that could be built on 90nm nodes.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261128/p6#a261128p6"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Hugging Face publishes a guide to building, training and evaluating multi-agent systems.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/training-swarms"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "Fleetlayer, a Show HN framework, runs many AI agents across multiple machines.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50675831"
+            }
+          ],
+          "date": "2026-11-29"
+        },
+        {
+          "text": "SessionGraph visualises all of a user's coding-agent sessions in one interactive graph.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50671651"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A Hugging Face post looks at where scientists draw the line on AI agents.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "Hugging Face showed an Indic voice agent built with CUGA.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga"
+            }
+          ],
+          "date": "2026-11-28"
+        }
+      ]
     }
   },
   "graphics": {

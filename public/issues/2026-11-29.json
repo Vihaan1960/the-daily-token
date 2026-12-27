@@ -118,6 +118,18 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "text": "AI agents now control part of the compute DeepMind uses for Gemini experiments, according to a Hacker News report.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50661218"
+            }
+          ],
+          "date": "2026-11-28"
+        }
       ]
     },
     "products": {
@@ -149,6 +161,28 @@
               "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "text": "A new group-chat app is drawing attention for letting your AI talk behind your back.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50663595"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "TLDR AI's issue covers OpenAI cost controls, measuring recursive self-improvement and looped transformers.",
+          "sources": [
+            {
+              "name": "TLDR AI",
+              "url": "https://tldr.tech/ai/2026-11-27"
+            }
+          ],
+          "date": "2026-11-28"
         }
       ]
     },
@@ -267,6 +301,28 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "text": "A new study suggests an AI bubble may burst, with a major market collapse to follow.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50662153"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "The New York Times reports that US restrictions pushed Huawei toward self-reliance, making it central to China's AI ambitions.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261127/p7#a261127p7"
+            }
+          ],
+          "date": "2026-11-28"
+        }
       ]
     },
     "buzz": {
@@ -337,6 +393,38 @@
               "url": "https://www.therundown.ai/articles/ai-takes-a-swing-at-physics-biggest-puzzle"
             }
           ]
+        }
+      ],
+      "recap": [
+        {
+          "text": "Hacker News is debating what Claude's fursona would be, in a thread of light and odd questions.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50662933"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A post saying AI made self-hosting fun again was the day's most-upvoted Hacker News item.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50660180"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "An ECB survey finds 18% of employed EU consumers use AI daily, above US levels.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261127/p10#a261127p10"
+            }
+          ],
+          "date": "2026-11-28"
         }
       ]
     },
@@ -442,6 +530,38 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "text": "Stable Gated DeltaNet-2 is a paper on reducing recurrent-state instability in linear-attention models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34051"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "OS-Omni is a new benchmark for computer-using agents on long workflows across web, mobile and desktop.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34232"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "A paper argues coding agents reason about visual tasks better than video-generation models.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34813"
+            }
+          ],
+          "date": "2026-11-28"
+        }
       ]
     },
     "quick": {
@@ -456,7 +576,39 @@
             "url": "https://news.ycombinator.com/item?id=50676752"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "A Hugging Face post looks at where scientists draw the line on AI agents.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "Hugging Face showed an Indic voice agent built with CUGA.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga"
+            }
+          ],
+          "date": "2026-11-28"
+        },
+        {
+          "text": "ProxyGenBench benchmarks video generation guided by structural proxies such as 3D blockouts.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2611.34457"
+            }
+          ],
+          "date": "2026-11-28"
+        }
+      ]
     }
   },
   "graphics": {

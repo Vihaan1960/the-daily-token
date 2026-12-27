@@ -195,6 +195,60 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Japan's Noetra consortium releases two physical AI foundation models",
+          "text": "Noetra, a Japanese group backed by SoftBank, Sony, Honda and other companies to build home-grown AI, has released two foundation models for robots and other physical AI uses.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261220/p6#a261220p6"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "Anthropic staff debated whether AI could deserve moral rights",
+          "text": "People at Anthropic, the maker of the Claude models, have discussed whether a sentient AI, one able to have experiences, might one day be owed moral rights and consideration for its welfare, the Financial Times reports, citing sources.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p5#a261219p5"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "headline": "Anthropic asks scientists to test Claude's biology hypotheses",
+          "text": "Anthropic says teams of thousands of its Claude AI agents combed through public genomics data, the records of organisms' genetic code, and proposed tens of thousands of possible biological findings, which the company calls conjectures.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50938868"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
+            },
+            {
+              "name": "The Rundown AI",
+              "url": "https://www.therundown.ai/articles/claude-digs-up-biology-s-hidden-secrets"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "headline": "Meta memo sets out 2027 plans for Muse, devices and WhatsApp agents",
+          "text": "An internal memo from Meta's chief product officer, Chris Cox, reported by The Information, lays out the company's AI agenda for 2027.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p54#a261217p54"
+            }
+          ],
+          "date": "2026-12-18"
+        }
       ]
     },
     "products": {
@@ -343,6 +397,56 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "FAA whistleblower says AI tool has left controllers confused",
+          "text": "An air traffic controller at the Federal Aviation Administration, the US agency that runs the country's airspace, says an AI tool called the SMART system was introduced too quickly.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "US regulators say talent-and-tech deals face antitrust rules",
+          "text": "The Federal Trade Commission and the Department of Justice, the two US agencies that enforce competition law, issued a policy statement on so-called reverse acquihires.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "headline": "OpenAI's research chief retakes control of safety teams",
+          "text": "OpenAI said Mark Chen, its chief research officer, will again directly oversee the company's safety teams, undoing a change made earlier in the summer.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p36#a261218p36"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "headline": "Google to pay $1B and let schools opt out of AI search",
+          "text": "In a settlement with the Federal Trade Commission, the US consumer protection agency, Google will pay $1B and drop its rule that school-focused products must include AI features.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50921426"
+            },
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
+            }
+          ],
+          "date": "2026-12-18"
+        }
       ]
     },
     "business": {
@@ -415,6 +519,56 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Terray Therapeutics raises $157M to push AI-designed drugs forward",
+          "text": "Terray Therapeutics, which uses AI to speed up the development of small-molecule drugs (the conventional pills that make up most medicines), has raised $157 million in a Series C round led by Apandion, with Nvidia taking part.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261220/p8#a261220p8"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "Alibaba's AI revenue beats its yearly goal early",
+          "text": "Alibaba's annualized recurring revenue from AI, a measure of the yearly income its AI models and services are on course to bring in, has passed about $4.47B, the South China Morning Post reports.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261219/p4#a261219p4"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "headline": "Anthropic's market value passes $2 trillion",
+          "text": "Shares of Anthropic, the maker of the Claude models, closed up almost 13 percent on Friday, lifting its market value above $2 trillion for the first time.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261218/p37#a261218p37"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "headline": "Nvidia pitches a rental model to cloud providers outside the US",
+          "text": "Nvidia has begun proposing a business model to non-US cloud providers under which it would keep ownership of its chips, according to Bloomberg.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261217/p50#a261217p50"
+            }
+          ],
+          "date": "2026-12-18"
+        }
       ]
     },
     "buzz": {
@@ -474,6 +628,67 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Developers answer Anthropic with a no-Claude licence and traffic blocks",
+          "text": "The community reaction to Anthropic's research restriction spread across Hacker News.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50966598"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "Anthropic's research limits ignite an online revolt",
+          "text": "Anthropic's decision to restrict Claude's help with AI research drew a fierce response.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50965083"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "headline": "Viral clips show GPT-6.3 Astra uncovering private details",
+          "text": "Users are sharing clips of OpenAI's newest flagship model, GPT-6.3 Astra, appearing to guess PINs, read lips, piece together shredded documents and work out handwriting from the movement of a pen.",
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+            },
+            {
+              "name": "AI Explained",
+              "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "headline": "A plea against forwarded Claude output strikes a nerve",
+          "text": "A blunt post complaining about colleagues who paste long walls of AI-generated text from Claude into conversations became the day's most discussed thread on Hacker News, with almost 800 comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50927814"
+            }
+          ],
+          "date": "2026-12-18"
+        },
+        {
+          "headline": "Bots now make up most web traffic, Cloudflare finds",
+          "text": "For the first time, bots account for roughly three in five requests on the web, according to the annual internet review from Cloudflare, whose network sits in front of a large share of the world's websites.",
+          "sources": [
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
+            }
+          ],
+          "date": "2026-12-17"
+        }
       ]
     },
     "open": {
@@ -524,6 +739,127 @@
             }
           ]
         }
+      ],
+      "recap": [
+        {
+          "headline": "Bun 1.5 compiler cuts Claude Code's memory and CPU use by 40%",
+          "text": "Bun, an open-source JavaScript runtime (the engine that runs JavaScript programs outside a browser) that Anthropic acquired last year, has shipped version 1.5.",
+          "sources": [
+            {
+              "name": "Techmeme",
+              "url": "https://www.techmeme.com/261220/p16#a261220p16"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "headline": "ARC-AGI-3D tests whether agents can act on vague goals in 3D",
+          "text": "Researchers released ARC-AGI-3D, a test for AI agents that must carry out tasks inside simulated 3D worlds with realistic physics.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.28817"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "text": "Google released an open-source tool that cuts the number of tokens, the units of text models process, that AI coding agents consume.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50967147"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "text": "Manifold open-sourced Chicane, a tool meant to help organisations defend against cyberattacks carried out with AI.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50967788"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "headline": "Researchers run a 1.6-trillion-parameter model on a laptop",
+          "text": "A research team describes ESPA, a personal assistant that runs very large AI models entirely on consumer devices, keeping private data off the cloud.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29160"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "headline": "Frontier models can build their own computer vision systems",
+          "text": "AutoCV-Bench tests whether frontier AI models can build working computer vision systems, software that interprets images, for 46 practical problems. On average the models matched human expert solutions.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29408"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "headline": "PixVerse-Omni generates 90-second videos at 2K resolution",
+          "text": "Researchers behind PixVerse-Omni say it is the first video model to generate 90-second clips at 2K resolution natively, rather than stitching shorter clips together.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.25958"
+            }
+          ],
+          "date": "2026-12-18"
+        },
+        {
+          "headline": "Apriel Agent Preview offers an open enterprise agent on a modest budget",
+          "text": "Apriel Agent Preview is an open-weight AI agent for business tasks, built by further training Google's Gemma 4 model.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.25636"
+            }
+          ],
+          "date": "2026-12-18"
+        },
+        {
+          "headline": "AI Science Navigator maps where AI could still advance science",
+          "text": "Researchers have built AI Science Navigator, a system that searches the scientific literature for open questions where AI could push knowledge forward, rather than tackling tasks set in advance.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.23625"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "headline": "InnovatorVL-v2 brings a 9B model to scientific images and text",
+          "text": "Researchers have released InnovatorVL-v2, a multimodal model, meaning one that handles images as well as text, with 9 billion parameters, built on Alibaba's Qwen3.5-9B-Base.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.21257"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "headline": "AMDA claims to run Nvidia CUDA programs on AMD chips",
+          "text": "A developer has released AMDA, a small open-source tool written in Rust that aims to run programs built for CUDA, Nvidia's GPU software platform, on AMD graphics chips.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50906026"
+            }
+          ],
+          "date": "2026-12-16"
+        }
       ]
     },
     "quick": {
@@ -542,7 +878,149 @@
             "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
           }
         ]
-      }
+      },
+      "recap": [
+        {
+          "text": "WorldAtlas benchmark brings video, 3D and interactive world-generation models under one set of tests.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29238"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "text": "PEAR-Go trains robot-controlling agents more cheaply with richer rewards than pass or fail.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29072"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "text": "StereoGraft turns existing text-to-video models into 3D stereo video generators without retraining.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29130"
+            }
+          ],
+          "date": "2026-12-21"
+        },
+        {
+          "text": "A widely read Hacker News post accuses Claude Conjectures, Anthropic's effort to generate scientific hypotheses with Claude, of copying unpublished results and presenting them as original.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50964415"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "text": "Former employees say OpenAI and Anthropic, two leading AI labs, put winning the race ahead of safety, in an account that drew hundreds of Hacker News comments.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50964854"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "text": "Martin Casado, a prominent AI investor at venture firm Andreessen Horowitz, argues that cybersecurity is not among the AI risks that worry him.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/"
+            }
+          ],
+          "date": "2026-12-20"
+        },
+        {
+          "text": "Recurva paper makes recursive self-improvement explicit, separating a better system from a better improver.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29132"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "text": "SubtleLens trains AI agents to notice fleeting nonverbal shifts in two-person conversations.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.29005"
+            }
+          ],
+          "date": "2026-12-19"
+        },
+        {
+          "text": "Hugging Face post covers building robust, domain-adapted tabular foundation models.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/ibm-research/rad-tfm"
+            }
+          ],
+          "date": "2026-12-18"
+        },
+        {
+          "text": "Hugging Face maps the AI evaluation ecosystem by expertise, access and openness.",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+            }
+          ],
+          "date": "2026-12-18"
+        },
+        {
+          "text": "A survey reviews how robot hands with several fingers are taught to plan, move and grip.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.24999"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "text": "Anneal turns first-person video into 3D hand poses and action labels for robot training.",
+          "sources": [
+            {
+              "name": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.24835"
+            }
+          ],
+          "date": "2026-12-17"
+        },
+        {
+          "text": "OpenAI says business use of AI more than doubled in 2026 as agents spread.",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/enterprise-ai-in-2027"
+            }
+          ],
+          "date": "2026-12-16"
+        },
+        {
+          "text": "Tuesday Labs bets a cute home robot will win acceptance faster than a menacing one.",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+            }
+          ],
+          "date": "2026-12-16"
+        }
+      ]
     }
   },
   "graphics": {
