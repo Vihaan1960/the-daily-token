@@ -546,8 +546,10 @@ export const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ is
   // reach moves on a beat after a turn lands, so painting the new page never snags the landing.
   const [reach, setReach] = useState(0);
   useEffect(() => whenStill(() => setReach(index), 350), [index]);
-  const lo = Math.max(0, reach - 1);
-  const hi = Math.min(PAGE_COUNT - 1, reach + 2);
+  // (`reach` lags a turn, so the page under the sheet and the one before it are always in reach:
+  // a second turn begun right after the first must never show the bare desk)
+  const lo = Math.max(0, Math.min(reach, index) - 1);
+  const hi = Math.min(PAGE_COUNT - 1, Math.max(reach + 2, index + 1));
   return (
     <div
       className={`reader${hidden ? ' reader--hidden' : ''}${crisp ? ' reader--crisp' : ''}`}

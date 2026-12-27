@@ -6,6 +6,8 @@ const utcDate = (date: string) => new Date(`${date}T00:00:00Z`);
 export const longDate = (date: string) =>
   utcDate(date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
+export const shortDate = (date: string) => utcDate(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
 export const tabDate = (date: string) => {
   const d = utcDate(date);
   return {

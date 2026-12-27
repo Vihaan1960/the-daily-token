@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Issue } from '../lib/types';
+import { PAGE_KEYS, type Issue } from '../lib/types';
 import { PAGE_H, PAGE_W } from '../tokens';
 import { Page } from '../paper/Page';
 
@@ -19,6 +19,19 @@ export function Proof({ issue, index, zoom = 1 }: { issue: Issue; index: number;
           <Page issue={issue} index={index} />
         </div>
       </div>
+    </div>
+  );
+}
+
+/** #/audit: all eight pages of an edition, flat, one under another, so a script can measure each. */
+export function Audit({ issue }: { issue: Issue }) {
+  return (
+    <div className="audit" style={{ position: 'absolute', inset: 0, overflow: 'auto', background: '#222' }}>
+      {PAGE_KEYS.map((k, i) => (
+        <div key={k} data-audit={k} style={{ width: PAGE_W, height: PAGE_H, margin: '0 auto 24px' }}>
+          <Page issue={issue} index={i} />
+        </div>
+      ))}
     </div>
   );
 }

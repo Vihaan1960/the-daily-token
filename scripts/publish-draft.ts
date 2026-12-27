@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DRAFT, fail, MATERIAL, numberFor, publishedAtFor, readIndex, writeIssue } from './edition';
 import type { Draft, Material } from './draft';
 import { issueFromDraft } from './pipeline';
+import { addRecaps, readEditions } from './recap';
 
 function read<T>(path: string, what: string): T {
   if (!existsSync(path)) fail(`${what} is missing (${path}).`);
@@ -38,7 +39,11 @@ if (!issue) {
   for (const e of errors) console.error(`    ${e.path}: ${e.message}`);
   fail('Fix editor/draft.json and run npm run publish-draft again.');
 }
-writeIssue(issue, index);
+// a quiet page is filled from the last few editions ("Earlier this week"), never with invented text
+const printed = addRecaps(issue, readEditions());
+const recapped = [...Object.entries(printed.pages)].filter(([, p]) => (p as { recap?: unknown[] }).recap?.length);
+if (recapped.length) console.log(`  earlier this week added to: ${recapped.map(([k, p]) => `${k}(${(p as { recap?: unknown[] }).recap!.length})`).join(', ')}`);
+writeIssue(printed, index);
 const cov = issue.meta.coverage!;
 console.log(`  coverage: ${cov.printed} of ${cov.candidates} stories printed, ${cov.omitted.length} left out`);
 for (const o of cov.omitted) console.log(`    left out: "${o.title.slice(0, 80)}" (${o.source}): ${o.reason}`);

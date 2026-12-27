@@ -89,6 +89,19 @@ function checkUpdate(path: string, u: Update | undefined, errs: ValidationError[
 export const sectionLoad = (stories: Story[], updates: Update[]) =>
   stories.reduce((a, s) => a + wordCount(s.body ?? '') + STORY_EXTRA, 0) + updates.reduce((a, u) => a + wordCount(u.text ?? '') + UPDATE_EXTRA, 0);
 
+/** A recap (earlier items on a quiet page) only has to be well formed: the page trims it to fit. */
+function checkRecap(path: string, recap: unknown, errs: ValidationError[]) {
+  if (recap == null) return;
+  if (!Array.isArray(recap)) {
+    errs.push({ path, message: 'recap must be a list', kind: 'structure' });
+    return;
+  }
+  recap.forEach((r, i) => {
+    if (!r || typeof r.text !== 'string' || !r.text.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(r.date ?? '')) errs.push({ path: `${path}[${i}]`, message: 'needs text and a date', kind: 'structure' });
+    else checkSources(`${path}[${i}]`, r, errs);
+  });
+}
+
 /** Validates the editorial part of an issue. Returns [] when it is fit to print. */
 export function validatePages(p: IssuePages | undefined): ValidationError[] {
   const errs: ValidationError[] = [];
@@ -117,6 +130,7 @@ export function validatePages(p: IssuePages | undefined): ValidationError[] {
       errs.push({ path: key, message: 'needs stories[] and updates[] (either may be empty)', kind: 'structure' });
       continue;
     }
+    checkRecap(`${key}.recap`, sec.recap, errs);
     sec.stories.forEach((s, i) => checkStory(`${key}.stories[${i}]`, s, BUDGETS.story.min, BUDGETS.story.max, errs));
     sec.updates.forEach((u, i) => checkUpdate(`${key}.updates[${i}]`, u, errs));
     const load = sectionLoad(sec.stories, sec.updates);
@@ -135,6 +149,7 @@ export function validatePages(p: IssuePages | undefined): ValidationError[] {
     const load = q.updates.length * UPDATE_LOAD;
     if (load > CAPACITY.quick) errs.push({ path: 'quick', message: `Quick Hits is over capacity (${q.updates.length} lines, max ${Math.floor(CAPACITY.quick / UPDATE_LOAD)}): the day does not fit in 8 pages`, kind: 'capacity' });
   }
+  checkRecap('quick.recap', q?.recap, errs);
   if (q?.number) {
     const n = q.number;
     if (!n.figure?.trim() || !n.label?.trim()) errs.push({ path: 'quick.number', message: 'needs figure and label', kind: 'structure' });

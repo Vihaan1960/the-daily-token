@@ -37,7 +37,69 @@ export function fitText(el: HTMLElement, key: string, min: number, max: number, 
   return result;
 }
 
-export const clearFitCache = () => cache.clear();
+const flowCache = new Map<string, { keep: number; fit: number }>();
+
+/**
+ * Fits a column flow to its box. First the earlier-this-week lines are trimmed to as many as
+ * fit at the normal size, then the type of the whole flow is scaled up (never down) until the
+ * columns are full, so a quiet page is set larger instead of left empty. Cached like fitText.
+ */
+export function fitFlow(el: HTMLElement, key: string, recap: HTMLElement[], over: () => boolean, max: number) {
+  const apply = (keep: number, fit: number) => {
+    recap.forEach((r, i) => (r.style.display = i < keep ? '' : 'none'));
+    const box = el.querySelector<HTMLElement>('[data-recap-box]');
+    if (box) box.style.display = keep > 0 ? '' : 'none';
+    el.style.setProperty('--fit', fit.toFixed(3));
+  };
+  const hit = flowCache.get(key);
+  if (hit) {
+    apply(hit.keep, hit.fit);
+    return hit;
+  }
+  if (!el.clientWidth || el.offsetParent === null) return null; // not laid out yet: never cache a guess
+  let keep = recap.length;
+  apply(keep, 1);
+  if (over()) {
+    let lo = 0;
+    let hi = keep - 1;
+    keep = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      apply(mid, 1);
+      if (over()) hi = mid - 1;
+      else {
+        keep = mid;
+        lo = mid + 1;
+      }
+    }
+    apply(keep, 1);
+  }
+  let fit = 1;
+  if (!over()) {
+    apply(keep, max);
+    if (!over()) fit = max;
+    else {
+      let lo = 1;
+      let hi = max;
+      for (let i = 0; i < 7; i++) {
+        const mid = (lo + hi) / 2;
+        apply(keep, mid);
+        if (over()) hi = mid;
+        else lo = mid;
+      }
+      fit = lo;
+    }
+  }
+  apply(keep, fit);
+  const result = { keep, fit };
+  flowCache.set(key, result);
+  return result;
+}
+
+export const clearFitCache = () => {
+  cache.clear();
+  flowCache.clear();
+};
 
 /**
  * Conservative soft-hyphenation. Browsers hyphenate with `hyphens: auto` where a dictionary

@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { PAGE_KEYS, PAGE_TITLES, SECTION_KEYS, type Issue, type SectionKey, type SourceRef } from '../lib/types';
-import { longDate } from '../lib/time';
+import { PAGE_KEYS, PAGE_TITLES, SECTION_KEYS, type Issue, type Recap, type SectionKey, type SourceRef } from '../lib/types';
+import { longDate, shortDate } from '../lib/time';
 import { creditList } from '../lib/schema';
 
 /**
  * A story, opened large. Stories on the page carry `data-story` addresses:
- *   "front:lead" · "front:s:2" · "<section>:s:0" · "<section>:u:3" · "quick:u:5" · "quick:number"
+ *   "front:lead" · "front:s:2" · "<section>:s:0" · "<section>:u:3" · "<page>:r:1" (earlier this week) · "quick:u:5" · "quick:number"
  */
 export interface CardContent {
   section: string;
@@ -42,10 +42,15 @@ export function resolveStory(issue: Issue, path: string): CardContent | null {
       list: credits.map((c) => ({ name: c.name, url: c.url, note: `${c.count} item${c.count === 1 ? '' : 's'}` })),
     };
   }
+  const earlier = (r: Recap | undefined, where: string): CardContent | null => (r ? { section: `${where} · From ${shortDate(r.date)}`, headline: r.headline, body: r.text, sources: r.sources } : null);
   const title = PAGE_KEYS.includes(page as never) ? PAGE_TITLES[page as keyof typeof PAGE_TITLES] : '';
   if (page === 'front') {
     const s = kind === 'lead' ? p.front.lead : p.front.stories[i];
     return s ? { section: title, kicker: s.kicker, headline: s.headline, deck: s.deck, body: s.body, sources: s.sources } : null;
+  }
+  if (kind === 'r' && (page === 'quick' || SECTION_KEYS.includes(page as SectionKey))) {
+    const list = page === 'quick' ? p.quick.recap : p[page as SectionKey].recap;
+    return earlier(list?.[i], title);
   }
   if (page === 'quick') {
     if (kind === 'number' && p.quick.number) {

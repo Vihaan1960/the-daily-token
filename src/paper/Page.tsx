@@ -1,8 +1,8 @@
 import { createContext, memo, useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { PAGE_COUNT, PAGE_KEYS, PAGE_SCOPE, PAGE_TITLES, SECTION_KEYS, type Issue, type PageKey, type SectionKey, type SourceRef, type Story as StoryT, type Update } from '../lib/types';
+import { PAGE_COUNT, PAGE_KEYS, PAGE_SCOPE, PAGE_TITLES, SECTION_KEYS, type Issue, type PageKey, type Recap, type SectionKey, type SourceRef, type Story as StoryT, type Update } from '../lib/types';
 import { creditList } from '../lib/schema';
-import { longDate } from '../lib/time';
-import { fitText, hyphenate } from './fit';
+import { longDate, shortDate } from '../lib/time';
+import { fitFlow, fitText, hyphenate } from './fit';
 import { GraphicSlot } from './Graphics';
 
 /**
@@ -128,26 +128,22 @@ function SectionHead({ pageKey }: { pageKey: PageKey }) {
 }
 
 /**
- * Columns of copy in a fixed box, at the one body size used on every page. Columns are
- * balanced, so a quiet page is simply shorter. Copy that does not fit is flagged (red outline
- * and a console warning), never shrunk: the editor's capacity checks keep it from happening.
+ * A flow sets its type to the box: any "Earlier this week" lines are cut back to what fits at the
+ * normal size, then the whole flow is scaled up (to `grow` times) until the columns are full.
  */
-function useOverflowFlag<T extends HTMLElement>(slot: string) {
+function Flow({ slot, cols = 3, grow = 1.5, className = '', children }: { slot: string; cols?: number; grow?: number; className?: string; children: ReactNode }) {
   const ctx = useContext(FitCtx);
-  const ref = useRef<T>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    fitFlow(el, `${ctx}:${slot}`, [...el.querySelectorAll<HTMLElement>('[data-recap]')], () => overflows(el), grow);
     if (overflows(el)) {
       el.dataset.overflow = '1';
       console.warn(`[page] ${ctx}:${slot} does not fit; move items to one-line updates`);
     } else delete el.dataset.overflow;
-  });
-  return ref;
-}
-
-function Flow({ slot, cols = 3, className = '', children }: { slot: string; cols?: number; className?: string; children: ReactNode }) {
-  const ref = useOverflowFlag<HTMLDivElement>(slot);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ctx, slot]);
   return (
     <div className={`flow flow--${cols} ${className}`} ref={ref}>
       {children}
@@ -155,11 +151,29 @@ function Flow({ slot, cols = 3, className = '', children }: { slot: string; cols
   );
 }
 
+/** Items from the last few editions that fill a quiet page; each links to its own sources. */
+function EarlierThisWeek({ recap, page }: { recap?: Recap[]; page: string }) {
+  if (!recap?.length) return null;
+  return (
+    <section className="also also--recap" data-recap-box>
+      <div className="also__label">Earlier this week</div>
+      <ul>
+        {recap.map((r, i) => (
+          <li className="upd upd--recap" key={i} data-recap data-story={`${page}:r:${i}`}>
+            {r.headline && <b className="upd__hl">{hyphenate(r.headline)}{/[.?!”"]$/.test(r.headline) ? '' : '.'} </b>}
+            <span className="upd__text">{hyphenate(r.text)}</span> <span className="upd__when">{shortDate(r.date)}</span> <Sources sources={r.sources} inline />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /* ───────────────────────────── templates ───────────────────────────── */
 
 function Front({ issue }: { issue: Issue }) {
   const { lead, stories, sixty } = issue.pages.front;
-  const lower = useOverflowFlag<HTMLDivElement>('lower');
+  const lower = useFit<HTMLDivElement>('lower', 1, 1.35, overflows, (el) => (overflows(el) ? (el.dataset.overflow = '1') : delete el.dataset.overflow)); // quiet days set the row larger
   const list = useFit<HTMLOListElement>('sixty', 0.7, 1, overflows); // a long list sets a size smaller
   return (
     <>
@@ -198,8 +212,8 @@ function Front({ issue }: { issue: Issue }) {
 }
 
 function SectionPage({ issue, pageKey }: { issue: Issue; pageKey: SectionKey }) {
-  const { stories, updates } = issue.pages[pageKey];
-  if (!stories.length && !updates.length) {
+  const { stories, updates, recap } = issue.pages[pageKey];
+  if (!stories.length && !updates.length && !recap?.length) {
     return (
       <div className="quiet">
         <p>A quiet day for {PAGE_TITLES[pageKey].toLowerCase()}: nothing new was reported in the window.</p>
@@ -223,13 +237,14 @@ function SectionPage({ issue, pageKey }: { issue: Issue; pageKey: SectionKey }) 
             </ul>
           </section>
         )}
+        <EarlierThisWeek recap={recap} page={pageKey} />
       </Flow>
     </>
   );
 }
 
 function Quick({ issue }: { issue: Issue }) {
-  const { updates, number } = issue.pages.quick;
+  const { updates, number, recap } = issue.pages.quick;
   const credits = creditList(issue);
   const generated = new Date(issue.meta.generatedAt);
   const cov = issue.meta.coverage;
@@ -242,7 +257,7 @@ function Quick({ issue }: { issue: Issue }) {
     <>
       <GraphicSlot issue={issue} page="quick" />
       <Flow slot="quick">
-        {updates.length === 0 && <p className="quiet__inline">Every update of the day made it onto its section page.</p>}
+        {updates.length === 0 && !recap?.length && <p className="quiet__inline">Every update of the day made it onto its section page.</p>}
         {[...groups].map(([label, list]) => (
           <section className="also also--group" key={label}>
             <div className="also__label">{label}</div>
@@ -253,6 +268,7 @@ function Quick({ issue }: { issue: Issue }) {
             </ul>
           </section>
         ))}
+        <EarlierThisWeek recap={recap} page="quick" />
       </Flow>
       <div className="quick__lower">
         {number && (

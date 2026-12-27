@@ -7,7 +7,7 @@ import { InkDefs } from './paper/InkDefs';
 import { Cursor } from './scene/Cursor';
 import { Desk } from './scene/Desk';
 import { Intro } from './scene/Intro';
-import { Proof } from './scene/Proof';
+import { Audit, Proof } from './scene/Proof';
 import { Phone } from './scene/Phone';
 
 interface Boot {
@@ -19,7 +19,9 @@ interface Boot {
 
 /** Phones, upright or on their side, and narrow windows: the paper without the desk. */
 const NARROW = '(max-width: 899px), (max-height: 520px) and (pointer: coarse)';
-const proofMatch = () => /#\/proof\/(\d)(?:\/(\d(?:\.\d+)?))?/.exec(location.hash);
+const proofMatch = () => /#\/proof\/(\d)(?:\/(\d(?:\.\d+)?))?(?:\/(\d{4}-\d\d-\d\d))?/.exec(location.hash);
+/** #/audit[/date]: every page of an edition, flat (development only; see scene/Proof.tsx). */
+const auditMatch = () => (import.meta.env.DEV ? /#\/audit(?:\/(\d{4}-\d\d-\d\d))?/.exec(location.hash) : null);
 
 /** Older editions that were never filed go straight to the drawer, marked unread. */
 function autoArchive(entries: IndexEntry[]) {
@@ -39,6 +41,7 @@ export function App() {
   const [proofIssue, setProofIssue] = useState<Issue | null>(null);
   const initialDate = useRef(deepLinkDate()).current;
   const proof = useRef(proofMatch()).current;
+  const audit = useRef(auditMatch()).current;
 
   const refresh = useCallback(async () => {
     try {
@@ -58,7 +61,7 @@ export function App() {
   useEffect(() => {
     void Promise.all([loadFonts(), buildTextures()]).then(() => setAssets(true));
     void refresh().then((entries) => {
-      if (proof && entries[0]) void loadIssue(entries[0].date).then(setProofIssue);
+      if ((proof || audit) && entries[0]) void loadIssue((proof ? proof[3] : audit?.[1]) ?? entries[0].date).then(setProofIssue);
     });
     const mq = window.matchMedia(NARROW);
     const onMq = () => setNarrow(mq.matches);
@@ -76,6 +79,15 @@ export function App() {
     const id = window.setTimeout(onStaged, 6000);
     return () => clearTimeout(id);
   }, [curtain, onStaged]);
+
+  if (audit) {
+    return (
+      <>
+        <InkDefs />
+        {assets && proofIssue && <Audit issue={proofIssue} />}
+      </>
+    );
+  }
 
   if (proof) {
     return (

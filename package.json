@@ -13,6 +13,7 @@
     "generate": "tsx scripts/generate-issue.ts",
     "gather": "tsx scripts/gather.ts",
     "publish-draft": "tsx scripts/publish-draft.ts",
+    "recap": "tsx scripts/recap.ts",
     "validate": "tsx scripts/validate.ts",
     "assets": "electron scripts/make-assets.cjs",
     "electron": "electron .",

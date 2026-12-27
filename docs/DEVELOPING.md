@@ -13,6 +13,7 @@ npm run dev                           # http://localhost:5173
 | `npm run dev` | Dev server with the editions in `public/issues/` |
 | `npm run gather` | Fetches every feed in `sources.json`, merges duplicates, ranks, filters for AI, and writes `editor/material.json` (every story in the window, each with an id). No model call |
 | `npm run publish-draft` | Reads the editor's `editor/draft.json`, attaches source links by id, checks coverage, budgets and graphics, and writes `public/issues/<date>.json` and `index.json`. No model call |
+| `npm run recap` | Rebuilds the "Earlier this week" lines on thin pages of every published edition from the editions before it (`-- --check` only lists what would change). `publish-draft` does this for the new edition itself |
 | `npm run validate` | Checks every published edition (run by the deploy workflow) |
 | `npm run generate -- --mock` | A specimen edition for today (IST). `--days N`, `--date YYYY-MM-DD`, `--stress` (fills every page to capacity) |
 | `npm run generate -- --check-sources` | Fetches every source and prints a report |

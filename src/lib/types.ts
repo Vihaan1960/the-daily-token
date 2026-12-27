@@ -32,9 +32,21 @@ export interface NumberOfDay {
   sources: SourceRef[];
 }
 
+/**
+ * An item from an earlier edition, set on a quiet page as "Earlier this week" (see scripts/recap.ts):
+ * its headline (if it was a story), the first sentence or two, its date and its own source links.
+ */
+export interface Recap {
+  date: string;
+  headline?: string;
+  text: string;
+  sources: SourceRef[];
+}
+
 export interface Section {
   stories: Story[];
   updates: Update[];
+  recap?: Recap[];
 }
 
 export const SECTION_KEYS = ['models', 'products', 'policy', 'business', 'buzz', 'open'] as const;
@@ -48,7 +60,7 @@ export interface IssuePages {
   business: Section;
   buzz: Section;
   open: Section;
-  quick: { updates: (Update & { section?: SectionKey })[]; number?: NumberOfDay };
+  quick: { updates: (Update & { section?: SectionKey })[]; number?: NumberOfDay; recap?: Recap[] };
 }
 
 /**
