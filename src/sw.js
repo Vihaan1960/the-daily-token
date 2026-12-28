@@ -48,3 +48,51 @@ self.addEventListener('fetch', (e) => {
   else if (request.mode === 'navigate') e.respondWith(networkFirst(request, SHELL, './'));
   else e.respondWith(cacheFirst(request));
 });
+
+/*
+ * "Tell me when a new edition is out". There is no server to push from, so this relies on the
+ * browser's periodic background sync (installed Chrome and Edge, Android and desktop; iOS has
+ * none). The page tells the worker the newest edition it has shown ("seen"); on each periodic
+ * check the worker reads index.json and, if a newer edition has been published, shows a
+ * notification. Without the permission or the sync, nothing here runs.
+ */
+const META = 'dt-meta';
+
+self.addEventListener('message', (e) => {
+  if (e.data?.type !== 'seen' || typeof e.data.date !== 'string') return;
+  e.waitUntil(caches.open(META).then((c) => c.put('latest', new Response(e.data.date))));
+});
+
+async function checkForEdition() {
+  const meta = await caches.open(META);
+  const known = await meta.match('latest').then((r) => (r ? r.text() : ''));
+  const res = await fetch(new URL('issues/index.json', self.registration.scope), { cache: 'no-cache' });
+  if (!res.ok) return;
+  const list = (await res.json()).filter((x) => x && x.date && Date.parse(x.publishedAt) <= Date.now()).sort((a, b) => (a.date < b.date ? 1 : -1));
+  const top = list[0];
+  if (!top) return;
+  await meta.put('latest', new Response(top.date));
+  if (!known || top.date <= known) return;
+  await self.registration.showNotification('The Daily Token', {
+    body: top.headline,
+    tag: `edition-${top.date}`,
+    icon: new URL('icons/icon-192.png', self.registration.scope).href,
+    data: { date: top.date },
+  });
+}
+
+self.addEventListener('periodicsync', (e) => {
+  if (e.tag === 'dt-edition') e.waitUntil(checkForEdition().catch(() => {}));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL(`./#/issue/${e.notification.data?.date ?? ''}`, self.registration.scope).href;
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((all) => {
+      const open = all[0];
+      if (open) return open.navigate(url).then((c) => (c || open).focus());
+      return self.clients.openWindow(url);
+    }),
+  );
+});

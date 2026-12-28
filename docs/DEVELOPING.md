@@ -59,3 +59,10 @@ For testing, `DT_SMOKE=1 npm run electron` loads the app, checks that the desk r
 - **Title font:** Manufacturing Consent. The app icon is a "DT" monogram, because a lone blackletter T in this face reads as another newspaper's icon.
 - **Anthropic** publishes no official feed, so its news reaches the paper through other outlets' coverage; no site is scraped. Superhuman, The Neuron, Reuters, The Batch and the Meta AI blog are disabled in `sources.json`, each with the reason.
 - **Inner pages** use lighter paper with no ageing, so the news reads first. Evening lighting dims the desk, never the page.
+
+## Reading features (phone)
+
+- **Read** (button beside Editions): the printed items set in one column. Tabs: Today (with a spoken briefing from the device's own voice), Week (leads of the last seven editions), Search (every edition, in the browser), Saved. Code: `src/scene/Read.tsx`, `src/lib/stories.ts`, `src/lib/speak.ts`.
+- **Save** and **Share card** are on every reading card and in Read. Saved items live in this browser only (`saved` in `src/lib/store.ts`). The share card is drawn on a canvas (`src/lib/shareCard.ts`).
+- **Tap a line in "Today in 60 Seconds"** on the paper to turn to its page (`src/lib/goto.ts`).
+- **Edition alerts** use the browser's periodic background sync from the service worker (`src/sw.js`, `src/lib/alerts.ts`): installed Chrome/Edge only. There is no push server, so iOS cannot be alerted in the background.

@@ -7,6 +7,9 @@ import { longDate } from '../lib/time';
 import { PAGE_H, PAGE_W } from '../tokens';
 import { Reader, type ReaderHandle } from './Reader';
 import { ReadingCard } from './ReadingCard';
+import { Read } from './Read';
+import { goTo } from '../lib/goto';
+import { tellSeen } from '../lib/alerts';
 
 /**
  * The paper on a phone: the same printed pages and the same turning sheet, without the desk.
@@ -45,6 +48,9 @@ export function Phone({ entries, offline, initialDate, error, onRefresh, onStage
   const [zoomed, setZoomed] = useState(false);
   const [card, setCard] = useState<string | null>(null);
   const [list, setList] = useState(false);
+  const [reading_, setReadingView] = useState(false);
+  const indexRef = useRef(0);
+  const walk = useRef<() => void>(() => {});
   const [toast, setToast] = useState('');
   const [fresh, setFresh] = useState('');
 
@@ -287,16 +293,42 @@ export function Phone({ entries, offline, initialDate, error, onRefresh, onStage
     }
   };
 
-  const onIndex = useCallback((i: number) => setIndex(i), []);
-  const onStory = useCallback((path: string) => {
-    seeHint('phone');
-    setCard(path);
+  const onIndex = useCallback((i: number) => {
+    indexRef.current = i;
+    setIndex(i);
   }, []);
+
+  /** Turn the paper to a 1-based page, sheet by sheet. */
+  const toPage = useCallback((page: number) => {
+    walk.current();
+    if (zoomedRef.current) home(false);
+    walk.current = goTo(
+      (d) => reader.current?.turn(d),
+      () => indexRef.current,
+      page - 1,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => () => walk.current(), []);
+
+  const onStory = useCallback(
+    (path: string) => {
+      seeHint('phone');
+      if (path.startsWith('jump:')) return toPage(Number(path.slice(5)));
+      setCard(path);
+    },
+    [toPage],
+  );
+
+  // tell the background worker which edition has been shown, so only a newer one alerts
+  useEffect(() => {
+    if (latest) tellSeen(latest);
+  }, [latest]);
 
   const broken = failed || (!!error && entries.length === 0);
 
   return (
-    <main className={`phone${zoomed ? ' phone--zoom' : ''}`} onKeyDown={(e) => e.key === 'Escape' && (setCard(null), setList(false))}>
+    <main className={`phone${zoomed ? ' phone--zoom' : ''}`} onKeyDown={(e) => e.key === 'Escape' && (setCard(null), setList(false), setReadingView(false))}>
       <header className="phone__top">
         <div>
           <div className="phone__name">The Daily Token</div>
@@ -305,14 +337,19 @@ export function Phone({ entries, offline, initialDate, error, onRefresh, onStage
             {offline && <b> · Offline</b>}
           </div>
         </div>
-        <button className="btn" onClick={() => setList(true)} disabled={!entries.length}>
-          Editions
-        </button>
+        <div className="phone__tools">
+          <button className="btn" onClick={() => setReadingView(true)} disabled={!issue}>
+            Read
+          </button>
+          <button className="btn" onClick={() => setList(true)} disabled={!entries.length}>
+            Editions
+          </button>
+        </div>
       </header>
 
       <div className="phone__stage" ref={stage}>
         <div className="rig" ref={rig}>
-          {issue && <Reader key={issue.date} ref={reader} issue={issue} hidden={false} locked={!!card || list} crisp={zoomed} onIndex={onIndex} onZoom={toggleZoom} onPan={onPan} onStory={onStory} span={0.8} />}
+          {issue && <Reader key={issue.date} ref={reader} issue={issue} hidden={false} locked={!!card || list || reading_} crisp={zoomed} onIndex={onIndex} onZoom={toggleZoom} onPan={onPan} onStory={onStory} span={0.8} />}
         </div>
         {!issue && !broken && <p className="phone__note">Setting type…</p>}
         {broken && (
@@ -381,6 +418,22 @@ export function Phone({ entries, offline, initialDate, error, onRefresh, onStage
             })}
           </ol>
         </div>
+      )}
+
+      {reading_ && issue && (
+        <Read
+          issue={issue}
+          entries={entries}
+          onClose={() => setReadingView(false)}
+          onOpen={(d) => {
+            setReadingView(false);
+            open(d);
+          }}
+          onPage={(p) => {
+            setReadingView(false);
+            window.setTimeout(() => toPage(p), 120);
+          }}
+        />
       )}
 
       {card && issue && <ReadingCard issue={issue} path={card} onClose={() => setCard(null)} />}

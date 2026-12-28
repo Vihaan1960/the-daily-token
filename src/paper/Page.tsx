@@ -192,7 +192,7 @@ function Front({ issue }: { issue: Issue }) {
           <div className="sixty__label">Today in 60 Seconds</div>
           <ol ref={list}>
             {sixty.map((l, i) => (
-              <li key={i}>
+              <li key={i} data-story={`jump:${l.page}`}>
                 <span>{l.text}</span>
                 <i>{l.page === 1 ? 'p. 1' : `p. ${l.page}`}</i>
               </li>

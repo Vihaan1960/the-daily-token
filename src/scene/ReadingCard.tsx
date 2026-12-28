@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PAGE_KEYS, PAGE_TITLES, SECTION_KEYS, type Issue, type Recap, type SectionKey, type SourceRef } from '../lib/types';
 import { longDate, shortDate } from '../lib/time';
 import { creditList } from '../lib/schema';
+import { toggleSaved, useStore } from '../lib/store';
+import { sendCard } from '../lib/shareCard';
 
 /**
  * A story, opened large. Stories on the page carry `data-story` addresses:
@@ -72,6 +74,8 @@ export function resolveStory(issue: Issue, path: string): CardContent | null {
 
 export function ReadingCard({ issue, path, onClose }: { issue: Issue; path: string; onClose(): void }) {
   const c = resolveStory(issue, path);
+  const persist = useStore();
+  const [sent, setSent] = useState('');
   const sheet = useRef<HTMLElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -120,9 +124,29 @@ export function ReadingCard({ issue, path, onClose }: { issue: Issue; path: stri
             ))}
           </footer>
         )}
-        <button className="rcard__close btn btn--ink" onClick={onClose}>
-          Close <kbd>Esc</kbd>
-        </button>
+        <div className="rcard__acts">
+          {!c.list && (
+            <>
+              <button className="btn btn--ink" aria-pressed={`${issue.date}|${path}` in persist.saved} onClick={() => toggleSaved(`${issue.date}|${path}`)}>
+                {`${issue.date}|${path}` in persist.saved ? 'Saved ✓' : 'Save'}
+              </button>
+              <button
+                className="btn btn--ink"
+                onClick={() =>
+                  void sendCard({ id: `${issue.date}|${path}`, date: issue.date, path, section: c.section, kicker: c.kicker, headline: c.headline, deck: c.deck, body: c.body, sources: c.sources, story: !!c.headline })
+                    .then((r) => setSent(r === 'saved' ? 'Picture saved' : ''))
+                    .catch(() => setSent('Could not make the picture'))
+                }
+              >
+                Share card
+              </button>
+            </>
+          )}
+          <button className="rcard__close btn btn--ink" onClick={onClose}>
+            Close <kbd>Esc</kbd>
+          </button>
+        </div>
+        {sent && <div className="rcard__sent">{sent}</div>}
       </article>
     </div>
   );

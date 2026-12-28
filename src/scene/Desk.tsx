@@ -532,7 +532,14 @@ export function Desk({ entries, offline, initialDate, staging, onStaged, reveale
   const onBack = useCallback(() => api.current.fileIt(true), []);
   const onShare = useCallback(() => void share(), []); // eslint-disable-line react-hooks/exhaustive-deps
   const onPan = useCallback((dx: number, dy: number) => api.current.pan(dx, dy, true), []);
-  const onStory = useCallback((path: string) => setCard(path), []);
+  const onStory = useCallback((path: string) => {
+    if (path.startsWith('jump:')) {
+      const page = Number(path.slice(5)) - 1;
+      void import('../lib/goto').then(({ goTo }) => goTo((d) => reader.current?.turn(d), () => live.current.pageIndex, page));
+      return;
+    }
+    setCard(path);
+  }, []);
   const onCloseCard = useCallback(() => setCard(null), []);
 
   const date = onDesk?.issue.date;

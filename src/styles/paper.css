@@ -324,3 +324,4 @@
 .gfx--on-quick .bars { gap: 4px; }
 .gfx--on-quick .bars__row { font-size: 17px; }
 .gfx--on-quick .bars__track { height: 15px; }
+.sixty li[data-story] { cursor: pointer; }

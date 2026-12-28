@@ -8,10 +8,14 @@ export interface Persist {
   progress: Record<string, number>;
   sound: boolean;
   hints: Record<string, boolean>;
+  /** `<date>|<address>` -> when it was saved for later (see lib/stories.ts). */
+  saved: Record<string, number>;
+  /** Tell me when a new edition is out (needs the browser's permission). */
+  alerts: boolean;
 }
 
 const KEY = 'dt:state:v1';
-const blank = (): Persist => ({ filed: {}, progress: {}, sound: false, hints: {} });
+const blank = (): Persist => ({ filed: {}, progress: {}, sound: false, hints: {}, saved: {}, alerts: false });
 
 function read(): Persist {
   try {
@@ -29,7 +33,7 @@ const listeners = new Set<() => void>();
 export const store = {
   get: () => state,
   update(fn: (draft: Persist) => void) {
-    const next: Persist = { ...state, filed: { ...state.filed }, progress: { ...state.progress }, hints: { ...state.hints } };
+    const next: Persist = { ...state, filed: { ...state.filed }, progress: { ...state.progress }, hints: { ...state.hints }, saved: { ...state.saved } };
     fn(next);
     state = next;
     try {
@@ -64,3 +68,11 @@ export const markProgress = (date: string, pagesRead: number) => {
 export const seeHint = (name: string) => {
   if (!state.hints[name]) store.update((s) => void (s.hints[name] = true));
 };
+
+export const isSaved = (id: string) => id in state.saved;
+export const toggleSaved = (id: string) =>
+  store.update((s) => {
+    if (id in s.saved) delete s.saved[id];
+    else s.saved[id] = Date.now();
+  });
+export const setAlerts = (on: boolean) => store.update((s) => void (s.alerts = on));
