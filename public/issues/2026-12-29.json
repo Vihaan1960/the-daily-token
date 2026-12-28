@@ -8,7 +8,7 @@
         "kicker": "Chip exports",
         "headline": "Trump won't sign AI chip export bill, but will let it stand",
         "deck": "Congress passed the Export Controls Modernization Act unanimously; the president calls it misguided but is not blocking it.",
-        "body": "President Donald Trump says he will not sign a bill that tightens limits on China's access to advanced AI chips, but will allow it to become law anyway. A US bill can take effect without a signature if the president neither signs nor vetoes it in the time allowed.\n\nThe Export Controls Modernization Act of 2026 bans the sale to China of Blackwell, Nvidia's most advanced line of AI chips, among other rules. Worry about chip smuggling helped drive it through Congress last week. Trump wrote on Sunday that it would badly hurt relations with China.\n\nIt matters because these chips are what the largest AI models are trained and run on. A ban written into law is also harder for a president to loosen than one set by officials.",
+        "body": "President Donald Trump says he will not sign a bill that tightens limits on China's access to advanced AI chips, but will allow it to become law anyway. A US bill can take effect without a signature if the president neither signs nor vetoes it in the time allowed.\n\nThe Export Controls Modernization Act of 2026 bans the sale to China of Nvidia's most advanced Blackwell AI chips, among other rules. Worry about chip smuggling helped drive it through Congress last week. Trump wrote on Sunday that it would badly hurt relations with China.\n\nIt matters because these chips are what the largest AI models are trained and run on. A ban written into law is also harder for a president to loosen than one set by officials.",
         "sources": [
           {
             "name": "The Verge",
@@ -1334,7 +1334,7 @@
     }
   },
   "meta": {
-    "generatedAt": "2026-12-28T23:34:10.959Z",
+    "generatedAt": "2026-12-28T23:34:27.976Z",
     "model": "Claude (scheduled task)",
     "sourcesUsed": [
       {
@@ -1475,7 +1475,7 @@
           "title": "Time for Anthropic to Build the Tower",
           "source": "Hacker News",
           "url": "https://news.ycombinator.com/item?id=51081568",
-          "reason": "Not news: an opinion piece, with no detail in the feed"
+          "reason": "Too thin to print: the feed gives only an unexplained title"
         },
         {
           "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
