@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-31",
+    "number": 34,
+    "publishedAt": "2026-12-30T23:30:00.000Z",
+    "headline": "SpaceX secretly used Anthropic’s AI to train Grok, sources say"
+  },
+  {
     "date": "2026-12-30",
     "number": 33,
     "publishedAt": "2026-12-29T23:30:00.000Z",
