@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "number": 35,
+    "publishedAt": "2026-12-31T23:30:00.000Z",
+    "headline": "OpenAI app uploaded private code even when users opted out"
+  },
+  {
     "date": "2026-12-31",
     "number": 34,
     "publishedAt": "2026-12-30T23:30:00.000Z",
