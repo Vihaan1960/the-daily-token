@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-02",
+    "number": 36,
+    "publishedAt": "2027-01-01T23:30:00.000Z",
+    "headline": "Anthropic admits sending Claude chat titles to an outside company"
+  },
+  {
     "date": "2027-01-01",
     "number": 35,
     "publishedAt": "2026-12-31T23:30:00.000Z",
